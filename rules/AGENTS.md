@@ -24,7 +24,7 @@ alwaysApply: true
 - Before UI work, read the project's `DESIGN.md` or similar design files (a design system, tokens, a style guide) when they exist, and take colors, typography, spacing and component styles from them.
 
 ## Browser
-- Use `agent-browser` for every browser task, over built-in browser automation and other browser tools. Use Aside only when the user asks for it.
+- Use `agent-browser` for every browser task, over built-in browser automation and other browser tools, and to read a page that a web fetch could not. Use Aside only when the user asks for it.
 - For a site behind a login, launch with `--state ~/.agent-browser/auth.json`. When that login is missing or expired, ask the user to sign in to the site in Chrome, then run `agent-browser-import-logins`, which copies Chrome's logins there without the password manager's cookies.
 
 ## Code quality
