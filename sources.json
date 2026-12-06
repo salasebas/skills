@@ -5,8 +5,8 @@
       "source": "vercel-labs/agent-browser",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "skillPath": "skills/agent-browser/SKILL.md",
-      "skillFolderHash": "aee3afd3dd9c879a14816dd6dca77c938f8c9c10",
-      "updatedAt": "2026-10-30T05:48:27.967Z"
+      "skillFolderHash": "d75a393c9a371295c6d6be46c34938e76ef21184",
+      "updatedAt": "2026-11-15T02:53:31.055Z"
     },
     "animation-vocabulary": {
       "source": "emilkowalski/skills",
