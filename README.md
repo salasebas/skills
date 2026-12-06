@@ -2,10 +2,6 @@
 
 My setup for coding agents: the global rules, the skills I keep, and the skills I install from other people.
 
-## Set up
-
-Ask your agent to install or update this setup. It follows the steps in [`AGENTS.md`](./AGENTS.md).
-
 ## Skills kept here
 
 | Skill | What it does |
@@ -54,9 +50,7 @@ The Comments section is the list of allowed comments from pstack's Comment Sicko
 
 ## Skills installed from other people
 
-These are not copied here. [`sources.json`](./sources.json) links each one to its folder on GitHub, in groups: `always`, `frontend`, `writing`, and `other`. Install one with `pnpx skills add <link> -g`.
-
-`animate-expo`, also from `emilkowalski/skills`, is installed per project in Expo projects: `pnpx skills add emilkowalski/skills -s animate-expo`.
+These are not copied here. [`SOURCES.md`](./SOURCES.md) links each one to its folder on GitHub.
 
 ## Links
 
