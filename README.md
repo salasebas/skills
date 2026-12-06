@@ -81,6 +81,7 @@ npx skills add salasebas/skills -g -s '*'
 | Codex | `~/.codex/AGENTS.md`, a symlink to `~/.agents/AGENTS.md` |
 | Grok | `~/.grok/AGENTS.md`, a symlink to `~/.agents/AGENTS.md` |
 | Claude Code | `~/.claude/CLAUDE.md`, a symlink to `~/.agents/AGENTS.md` |
+| Antigravity | `~/.gemini/AGENTS.md`, a symlink to `~/.agents/AGENTS.md` |
 | Cursor | `~/.cursor/rules/agents.mdc`, a symlink to `~/.agents/AGENTS.md`. The frontmatter at the top of the file is for Cursor. |
 
 The Comments section is the list of allowed comments from pstack's Comment Sicko ([`comment-sicko.md`](./skills/no-comments/references/comment-sicko.md)), without the persona or the review flow. It stops comments from being written; `/no-comments` removes the ones that got through.
