@@ -27,6 +27,9 @@ alwaysApply: true
 - Use `agent-browser` for every browser task, over built-in browser automation and other browser tools, and to read a page that a web fetch could not. Use Aside only when the user asks for it.
 - For a site behind a login, launch with `--state ~/.agent-browser/auth.json`. When that login is missing or expired, ask the user to sign in to the site in Chrome, then run `agent-browser-import-logins`, which copies Chrome's logins there without the password manager's cookies.
 
+## Dev servers
+- In Claude Code on macOS, start a process that must outlive your turn, such as a dev server, as a launchd job, because Claude Code kills the processes its Bash calls started (anthropics/claude-code#88071): `launchctl submit -l <label> -o <log> -e <log> -- /bin/sh -c "cd <dir> && exec <command>"`. Use absolute binary paths, because the job does not get your shell's `PATH`. Stop it with `launchctl remove <label>`.
+
 ## Code quality
 - Prefer the version that deletes complexity over one that moves it around: when behavior can stay the same with fewer branches, helpers, modes, or layers, write that version.
 - Put logic in the module that owns the concept and reuse the project's existing helpers. Keep feature checks out of shared paths, and add no special-case branches to flows the change is not about.
