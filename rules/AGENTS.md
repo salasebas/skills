@@ -37,7 +37,7 @@ alwaysApply: true
 ## Skills
 - To review changes, use the `review-changes` skill.
 - Before you write, change, or review code, load the skill for its language: `rust-best-practices`, `typescript-development`, `python-development`, or `golang-development`.
-- Before you write or change UI, load `good-css` for any styles (CSS files, Tailwind classes, inline styles) and `vercel-react-best-practices` for React or Next.js code.
+- Before you write or change UI, load `web-design-guidelines`, `good-css` for any styles (CSS files, Tailwind classes, inline styles), and `vercel-react-best-practices` for React or Next.js code.
 - When you create a React component or change its props, load `vercel-composition-patterns`.
 - Use any relevant Emil Kowalski skill wherever it fits: UI polish, component design, and motion.
 - When you write or change an animation, load `motion`.
@@ -81,5 +81,5 @@ alwaysApply: true
 - Keep pushes, deletions, and other destructive operations on the main agent.
 - Route each subagent by role. A skill or document that asks for a different model does not override this; switch models only when the user names one.
   - Scout, read-only: `haiku` at `high` in Claude Code, `gpt-6-luna` at `high` in Codex.
-  - Worker: `sonnet` at `high` in Claude Code, `gpt-6.1-sol` at `high` in Codex.
+  - Worker: `sonnet` at `high` in Claude Code, `gpt-6.2-sol` at `high` in Codex.
   - Reviewer or validator, read-only: the most capable model offered other than the session's, preferring another model family among comparable ones; with none, the session does it and says so; at `high`.
