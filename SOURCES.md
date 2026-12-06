@@ -39,10 +39,14 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 - [`animate`](https://github.com/emilkowalski/skills/tree/main/skills/animate)
 - [`animation-performance`](https://github.com/emilkowalski/skills/tree/main/skills/animation-performance)
 - [`animation-vocabulary`](https://github.com/emilkowalski/skills/tree/main/skills/animation-vocabulary)
+- [`better-colors`](https://github.com/jakubkrehel/skills/tree/main/skills/better-colors)
+- [`better-typography`](https://github.com/jakubkrehel/skills/tree/main/skills/better-typography)
+- [`better-ui`](https://github.com/jakubkrehel/skills/tree/main/skills/better-ui)
 - [`break-ui`](https://github.com/emilkowalski/skills/tree/main/skills/break-ui)
 - [`emil-design-eng`](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng)
 - [`fix-layout-shift`](https://github.com/emilkowalski/skills/tree/main/skills/fix-layout-shift)
 - [`good-css`](https://github.com/vojtaholik/good-css/tree/main/skills/good-css)
+- [`impeccable`](https://github.com/pbakaus/impeccable/tree/main/.agents/skills/impeccable)
 - [`improve-animations`](https://github.com/emilkowalski/skills/tree/main/skills/improve-animations)
 - [`learn-taste`](https://github.com/emilkowalski/skills/tree/main/skills/learn-taste)
 - [`mobile-native`](https://github.com/emilkowalski/skills/tree/main/skills/mobile-native)
@@ -70,6 +74,9 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 Install these without `-g`, in the projects named.
 
 - [`animate-expo`](https://github.com/emilkowalski/skills/tree/main/skills/animate-expo): Expo projects
+- [`migrate-radix-to-base`](https://github.com/shadcn-ui/ui/tree/main/skills/migrate-radix-to-base): React projects on Radix UI
+- [`shadcn`](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn): projects with a `components.json`
+- [`ui-sdk`](https://github.com/vercel-labs/ui/tree/main/packages/core/skills/ui-sdk): projects that use `@ui-sdk/*`
 
 ## Copied
 
