@@ -81,5 +81,5 @@ alwaysApply: true
 - Keep pushes, deletions, and other destructive operations on the main agent.
 - Route each subagent by role. A skill or document that asks for a different model does not override this; switch models only when the user names one.
   - Scout, read-only: `haiku` at `high` in Claude Code, `gpt-6-luna` at `high` in Codex.
-  - Worker: `sonnet` at `high` in Claude Code, `gpt-6.1-sol` at `high` in Codex.
+  - Worker: `sonnet` at `high` in Claude Code, `gpt-6.2-sol` at `high` in Codex.
   - Reviewer or validator, read-only: the most capable model offered other than the session's, preferring another model family among comparable ones; with none, the session does it and says so; at `high`.

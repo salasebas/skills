@@ -18,7 +18,7 @@ Follow these steps when the user asks to install or update this setup. The same 
    curl -fsSL https://raw.githubusercontent.com/salasebas/skills/main/rules/AGENTS.md -o /tmp/AGENTS.md
    ```
 
-   If `~/.agents/AGENTS.md` exists and differs, show the user the differences and ask which local changes to keep. Merge those into the new file, then copy it to `~/.agents/AGENTS.md`. Create the links in the README's [Global rules](README.md#global-rules) table that are missing.
+   If `~/.agents/AGENTS.md` exists and differs, show the user the differences and ask which local changes to keep. Merge those into the new file. Drop each rule that needs a tool this machine lacks, such as a CLI missing from `PATH`, a harness that is not installed, or `launchctl` off macOS, and drop a section left empty. Then copy the file to `~/.agents/AGENTS.md`. Create the links in the README's [Global rules](README.md#global-rules) table that are missing.
 
 2. Install the skills kept here:
 
@@ -34,7 +34,12 @@ Follow these steps when the user asks to install or update this setup. The same 
    pnpx skills update -g
    ```
 
-5. Check: `pnpx skills list -g` shows the skills, and `cmp /tmp/AGENTS.md ~/.agents/AGENTS.md` is silent unless the user kept local changes. An error saying PromptScript does not support global installation is harmless.
+5. Compare the machine with the repo: `diff /tmp/AGENTS.md ~/.agents/AGENTS.md`, and `pnpx skills list -g` against `skills/` and `SOURCES.md`. An error saying PromptScript does not support global installation is harmless.
+
+6. Report every difference to the user:
+   - rules dropped for a missing tool, and local rules kept
+   - skills from the repo that are not installed, and installed skills the repo does not list
+   - each tool a rule or skill needs that the machine lacks, with what it blocks
 
 ## Change the skill lists
 
