@@ -20,3 +20,5 @@ Each copy's description is rewritten to say when to use the skill and what it do
 The copies from `sammcj/agentic-coding` are under Apache-2.0, and the rest under MIT. The licence texts are in [`LICENSES/Apache-2.0.txt`](../LICENSES/Apache-2.0.txt), [`LICENSES/MIT-pstack.txt`](../LICENSES/MIT-pstack.txt), [`LICENSES/MIT-beautifulrust.txt`](../LICENSES/MIT-beautifulrust.txt), and [`LICENSES/MIT-web-interface-guidelines.txt`](../LICENSES/MIT-web-interface-guidelines.txt).
 
 `review-changes` is assembled from several skills. Its sources are in [`review-changes/SOURCES.md`](./review-changes/SOURCES.md).
+
+The Comments section of [`rules/AGENTS.md`](../rules/AGENTS.md) is the list of allowed comments from pstack's Comment Sicko ([`comment-sicko.md`](./no-comments/references/comment-sicko.md)), without the persona or the review flow.

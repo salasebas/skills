@@ -18,7 +18,19 @@ Follow these steps when the user asks to install or update this setup. The same 
    curl -fsSL https://raw.githubusercontent.com/salasebas/skills/main/rules/AGENTS.md -o /tmp/AGENTS.md
    ```
 
-   If `~/.agents/AGENTS.md` exists and differs, show the user the differences and ask which local changes to keep. Merge those into the new file. Drop each rule that needs a tool this machine lacks, such as a CLI missing from `PATH`, a harness that is not installed, or `launchctl` off macOS, and drop a section left empty. Then copy the file to `~/.agents/AGENTS.md`. Create the links in the README's [Global rules](README.md#global-rules) table that are missing.
+   If `~/.agents/AGENTS.md` exists and differs, show the user the differences and ask which local changes to keep. Merge those into the new file. Drop each rule that needs a tool this machine lacks, such as a CLI missing from `PATH`, a harness that is not installed, or `launchctl` off macOS, and drop a section left empty. Then copy the file to `~/.agents/AGENTS.md`.
+
+   Find the harnesses installed on the machine, and symlink each one's global rules file to `~/.agents/AGENTS.md`:
+
+   | Harness | Global rules file |
+   | --- | --- |
+   | Claude Code | `~/.claude/CLAUDE.md` |
+   | Codex | `~/.codex/AGENTS.md` |
+   | Cursor | `~/.cursor/rules/agents.mdc`, which reads the frontmatter at the top of the file |
+   | Antigravity | `~/.gemini/AGENTS.md` |
+   | Grok | `~/.grok/AGENTS.md` |
+
+   For a harness not in the table, find where it reads global rules in its documentation.
 
 2. Install the skills kept here:
 
@@ -26,7 +38,7 @@ Follow these steps when the user asks to install or update this setup. The same 
    pnpx skills add salasebas/skills -g -s '*' -y
    ```
 
-3. Ask which groups in [`SOURCES.md`](https://github.com/salasebas/skills/blob/main/SOURCES.md) the user wants, other than Per project. The Always group is required, because skills here call `pr`, `tdd`, and `babysit-pr`. For each link in those groups, run `pnpx skills add <link> -g -y`.
+3. Ask which groups in [`SOURCES.md`](https://github.com/salasebas/skills/blob/main/SOURCES.md) the user wants, other than Per project and Links. The Always group is required, because skills here call `pr`, `tdd`, and `babysit-pr`. For each link in those groups, run `pnpx skills add <link> -g -y`.
 
 4. Refresh every installed skill to its source's latest version:
 
@@ -50,3 +62,5 @@ A skill kept here replaces an installed skill with the same name. When you keep 
 ## Update a copied skill
 
 To update a skill listed in `skills/THIRD_PARTY.md`, read its upstream files on the default branch, bring in the new text, keep the changes its Changes column lists, and set Commit to the upstream commit you copied.
+
+`review-changes` is assembled from several skills. To update it, follow [`skills/review-changes/SOURCES.md`](skills/review-changes/SOURCES.md).

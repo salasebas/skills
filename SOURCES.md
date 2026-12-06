@@ -61,3 +61,11 @@ Skills installed from other people, each linked to its folder on GitHub. Install
 Install these without `-g`, in the projects named.
 
 - [`animate-expo`](https://github.com/emilkowalski/skills/tree/main/skills/animate-expo): Expo projects
+
+## Links
+
+Not installed. References for writing a project's `DESIGN.md`, which the UI rule in `rules/AGENTS.md` reads.
+
+- [`google-labs-code/design.md`](https://github.com/google-labs-code/design.md): the `DESIGN.md` format, design tokens in YAML front matter and the reasoning in prose. `pnpx @google/design.md lint DESIGN.md` validates a file.
+- [`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md): `DESIGN.md` files modelled on the design systems of well-known brands, to copy and adjust.
+- [vercel.com/design.md](https://vercel.com/design.md): Vercel's own `DESIGN.md`, as a worked example.
