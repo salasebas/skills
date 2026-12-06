@@ -24,9 +24,8 @@ alwaysApply: true
 - Before UI work, read the project's `DESIGN.md` or similar design files (a design system, tokens, a style guide) when they exist, and take colors, typography, spacing and component styles from them.
 
 ## Browser
-- Drive web pages with `agent-browser`: local apps, debugging (console, network, traces), browser extensions, and checks on sites the user is signed in to. Pick it over built-in browser tools and other browser skills unless the user names a tool; this rule outranks a browser skill's own claim to go first.
-- For a signed-in site, attach to the user's browser once and reuse that `--session` for every later command, since each new attach asks the user to approve it. For Brave, pass `--cdp ws://127.0.0.1:<port><path>` built from the two lines of `DevToolsActivePort` in Brave's user data directory; `--auto-connect` reads only Chrome's.
-- Hand Aside (`aside exec`) a task in the user's own accounts, such as Gmail, Slack, Stripe or Notion, when the user wants the outcome rather than the steps.
+- Use `agent-browser` for every browser task, over built-in browser automation and other browser tools. Use Aside only when the user asks for it.
+- For a site behind a login, launch with `--state ~/.agent-browser/auth.json`. When that login is missing or expired, open the site with `--headed` (and that `--state` if the file exists), let the user sign in, then run `state save ~/.agent-browser/auth.json`.
 
 ## Code quality
 - Prefer the version that deletes complexity over one that moves it around: when behavior can stay the same with fewer branches, helpers, modes, or layers, write that version.
