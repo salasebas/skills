@@ -7,16 +7,16 @@ My setup for coding agents: global rules, the skills I keep, and the skills I in
 The skills kept here:
 
 ```bash
-pnpx skills add salasebas/skills -g -s '*'
+npx skills add salasebas/skills -g -s '*'
 ```
 
 One skill:
 
 ```bash
-pnpx skills add salasebas/skills -g -s review-changes
+npx skills add salasebas/skills -g -s review-changes
 ```
 
-The whole setup, with the rules and the other skills: ask your agent to set up `github.com/salasebas/skills`. It follows [`AGENTS.md`](./AGENTS.md) and reports what differs on your machine.
+The whole setup, with the rules and the other skills: ask your agent to set up `github.com/salasebas/skills`.
 
 ## Skills
 
@@ -32,12 +32,20 @@ The whole setup, with the rules and the other skills: ask your agent to set up `
 - **[human-writer](./skills/human-writer/SKILL.md)**: Rewrite text so it reads like a person wrote it. Run `/human-writer`.
 - **[no-comments](./skills/no-comments/SKILL.md)**: Remove the comments from a diff and fix the code they excused. Run `/no-comments`.
 
-Some are copies of other people's skills. [`skills/THIRD_PARTY.md`](./skills/THIRD_PARTY.md) credits them.
+### Other skills
+
+The skills I install from other people, and the credits for the copies above: [`SOURCES.md`](./SOURCES.md).
 
 ## Rules
 
 [`rules/AGENTS.md`](./rules/AGENTS.md) holds the rules every session loads. Setup installs it to `~/.agents/AGENTS.md` and links each harness to it.
 
-## Skills from other people
+## Links
 
-[`SOURCES.md`](./SOURCES.md)
+Things I come back to. None of them is installed by this repo.
+
+| Link | What it is |
+| --- | --- |
+| [`google-labs-code/design.md`](https://github.com/google-labs-code/design.md) | The `DESIGN.md` format: design tokens in YAML front matter, the reasoning in prose. `npx @google/design.md lint DESIGN.md` validates the file. |
+| [`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md) | `DESIGN.md` files modelled on the design systems of well-known brands, to copy and adjust. |
+| [vercel.com/design.md](https://vercel.com/design.md) | Vercel's own `DESIGN.md`, as a worked example. |
