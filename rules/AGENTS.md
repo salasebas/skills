@@ -23,6 +23,10 @@ alwaysApply: true
 ## UI
 - Before UI work, read the project's `DESIGN.md` or similar design files (a design system, tokens, a style guide) when they exist, and take colors, typography, spacing and component styles from them.
 
+## Browser
+- Use `agent-browser` for every browser task, over built-in browser automation and other browser tools. Use Aside only when the user asks for it.
+- For a site behind a login, launch with `--state ~/.agent-browser/auth.json`. When that login is missing or expired, ask the user to sign in to the site in Chrome, then run `agent-browser --auto-connect state save ~/.agent-browser/auth.json`.
+
 ## Code quality
 - Prefer the version that deletes complexity over one that moves it around: when behavior can stay the same with fewer branches, helpers, modes, or layers, write that version.
 - Put logic in the module that owns the concept and reuse the project's existing helpers. Keep feature checks out of shared paths, and add no special-case branches to flows the change is not about.
