@@ -12,7 +12,7 @@ Follow these steps when the user asks to install or update this setup. The same 
    curl -fsSL https://raw.githubusercontent.com/salasebas/skills/main/rules/AGENTS.md -o /tmp/AGENTS.md
    ```
 
-   If `~/.agents/AGENTS.md` exists and differs, show the user the differences and ask which local changes to keep. Merge those into the new file, then copy it to `~/.agents/AGENTS.md`. Create the links in [Global rules](#global-rules) that are missing.
+   If `~/.agents/AGENTS.md` exists and differs, show the user the differences and ask which local changes to keep. Merge those into the new file, then copy it to `~/.agents/AGENTS.md`. Create the parent directories and any missing links in [Global rules](#global-rules). Preserve existing files and links. If a path points to different rules, report the conflict.
 
 2. **Skills kept here.**
 
@@ -39,7 +39,11 @@ Follow these steps when the user asks to install or update this setup. The same 
 
    It compares each skill's folder with the source repo, so it picks up fixes without a version bump.
 
-5. **Check.** `npx skills list -g` shows the skills, and `cmp` on the file from step 1 and `~/.agents/AGENTS.md` is silent unless the user kept local changes. An error saying PromptScript does not support global installation is harmless.
+5. **Antigravity skills.** After installing or updating skills, create `~/.gemini/config` if needed. If `~/.gemini/config/skills` is free, symlink it to `~/.agents/skills`. If the path already exists and Antigravity loads the shared skills there, keep it. Otherwise, preserve the path and add the absolute path to `~/.agents/skills` to the [global skills manifest](https://antigravity.google/docs/customization-discovery/#share-customizations-across-projects). Keep existing entries and add the shared path only once. If the manifest is unavailable or the shared skills still do not load, report the conflict.
+
+6. **Check.** `npx skills list -g` shows the skills, and `cmp` on the file from step 1 and `~/.agents/AGENTS.md` is silent unless the user kept local changes. An error saying PromptScript does not support global installation is harmless.
+
+   In `agy`, run `/skills` and look for `review-changes`. In the Antigravity App, open **Settings**, select the project, and look for the global `AGENTS.md` under **Customizations → Rules**.
 
 ## Skills kept here
 
@@ -81,6 +85,7 @@ npx skills add salasebas/skills -g -s '*'
 | Codex | `~/.codex/AGENTS.md`, a symlink to `~/.agents/AGENTS.md` |
 | Grok | `~/.grok/AGENTS.md`, a symlink to `~/.agents/AGENTS.md` |
 | Claude Code | `~/.claude/CLAUDE.md`, a symlink to `~/.agents/AGENTS.md` |
+| Antigravity | `~/.gemini/AGENTS.md`, a symlink to `~/.agents/AGENTS.md` |
 | Cursor | `~/.cursor/rules/agents.mdc`, a symlink to `~/.agents/AGENTS.md`. The frontmatter at the top of the file is for Cursor. |
 
 The Comments section is the list of allowed comments from pstack's Comment Sicko ([`comment-sicko.md`](./skills/no-comments/references/comment-sicko.md)), without the persona or the review flow. It stops comments from being written; `/no-comments` removes the ones that got through.
