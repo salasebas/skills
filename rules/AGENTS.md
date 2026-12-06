@@ -37,8 +37,7 @@ alwaysApply: true
 ## Skills
 - To review changes, use the `review-changes` skill.
 - Before you write, change, or review code, load the skill for its language: `rust-best-practices`, `typescript-development`, `python-development`, or `golang-development`.
-- Before you write or change UI, load `web-interface-guidelines`, `good-css` for any styles (CSS files, Tailwind classes, inline styles), and `vercel-react-best-practices` for React or Next.js code.
-- Before calling UI work done, review the UI you changed with `web-design-guidelines`. Apply its Vercel copy rules (Title Case, `&` over "and") only when the project follows them.
+- Before you write or change UI, load `web-design-guidelines`, `good-css` for any styles (CSS files, Tailwind classes, inline styles), and `vercel-react-best-practices` for React or Next.js code.
 - When you create a React component or change its props, load `vercel-composition-patterns`.
 - Use any relevant Emil Kowalski skill wherever it fits: UI polish, component design, and motion.
 - When you write or change an animation, load `motion`.

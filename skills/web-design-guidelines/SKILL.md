@@ -1,11 +1,13 @@
 ---
-name: web-interface-guidelines
-description: "Use whenever you build, change, or design a web UI: rules for interactions, forms, animation, layout, content, accessibility, performance, and visual design."
+name: web-design-guidelines
+description: "Use whenever you build, change, or review a web UI: rules for interactions, forms, animation, layout, content, accessibility, performance, visual design, and copy."
 ---
 
-# Web interface guidelines
+# Web design guidelines
 
 Concise rules for building accessible, fast, delightful UIs. Use MUST/SHOULD/NEVER to guide decisions.
+
+To review UI code, also read [`references/review.md`](references/review.md).
 
 ## Interactions
 
@@ -35,6 +37,8 @@ Concise rules for building accessible, fast, delightful UIs. Use MUST/SHOULD/NEV
 - MUST: Allow incomplete form submission to surface validation
 - MUST: Errors inline next to fields; on submit, focus first error
 - MUST: `autocomplete` + meaningful `name`; correct `type` and `inputmode`
+- MUST: Labels clickable (`htmlFor` or wrapping control)
+- SHOULD: `autocomplete="off"` on non-auth fields to avoid password manager triggers
 - SHOULD: Disable spellcheck for emails/codes/usernames
 - SHOULD: Placeholders end with `…` and show example pattern
 - MUST: Warn on unsaved changes before navigation
@@ -109,8 +113,10 @@ Concise rules for building accessible, fast, delightful UIs. Use MUST/SHOULD/NEV
 - MUST: `scroll-margin-top` on headings; "Skip to content" link; hierarchical `<h1>`–`<h6>`
 - MUST: Resilient to user-generated content (short/avg/very long)
 - MUST: Locale-aware dates/times/numbers (`Intl.DateTimeFormat`, `Intl.NumberFormat`)
+- MUST: Detect language via `Accept-Language` / `navigator.languages`, not IP
 - SHOULD: `translate="no"` on brand names, code tokens, & identifiers to prevent garbled auto-translation
 - MUST: Accurate `aria-label`; decorative elements `aria-hidden`
+- MUST: Images have `alt` (`alt=""` if decorative)
 - MUST: Icon-only buttons have descriptive `aria-label`
 - MUST: Prefer native semantics (`button`, `a`, `label`, `table`) before ARIA
 - MUST: Media has captions/transcripts/descriptions as applicable; controls are keyboard-operable; decorative media hidden from assistive tech
@@ -129,6 +135,7 @@ Concise rules for building accessible, fast, delightful UIs. Use MUST/SHOULD/NEV
 - MUST: Track and minimize re-renders (React DevTools/React Scan)
 - MUST: Profile with CPU/network throttling
 - MUST: Batch layout reads/writes; avoid reflows/repaints
+- NEVER: Layout reads in render (`getBoundingClientRect`, `offsetHeight`, `offsetWidth`, `scrollTop`)
 - MUST: Mutations (`POST`/`PATCH`/`DELETE`) target <500ms
 - SHOULD: Prefer uncontrolled inputs; controlled inputs cheap per keystroke
 - MUST: Virtualize large lists (>50 items)
@@ -149,6 +156,7 @@ Concise rules for building accessible, fast, delightful UIs. Use MUST/SHOULD/NEV
 
 - MUST: Inputs with `value` need `onChange` (or use `defaultValue`)
 - SHOULD: Guard date/time rendering against hydration mismatch
+- SHOULD: `suppressHydrationWarning` only where truly needed
 
 ## Design
 
@@ -158,6 +166,19 @@ Concise rules for building accessible, fast, delightful UIs. Use MUST/SHOULD/NEV
 - SHOULD: Hue consistency: tint borders/shadows/text toward bg hue
 - MUST: Accessible charts (color-blind-friendly palettes)
 - MUST: Meet contrast—prefer [APCA](https://apcacontrast.com/) over WCAG 2
+- MUST: Buttons/links have a `hover:` state
 - MUST: Increase contrast on `:hover`/`:active`/`:focus`
 - SHOULD: Match browser UI to bg
 - SHOULD: Avoid dark color gradient banding (use background images when needed)
+
+## Copy
+
+Vercel's house style. Apply it only when the project follows it.
+
+- SHOULD: Active voice: "Install the CLI" not "The CLI will be installed"
+- SHOULD: Title Case for headings/buttons (Chicago style)
+- SHOULD: Numerals for counts: "8 deployments" not "eight"
+- SHOULD: Specific button labels: "Save API Key" not "Continue"
+- SHOULD: Error messages include fix/next step, not just problem
+- SHOULD: Second person; avoid first person
+- SHOULD: `&` over "and" where space-constrained

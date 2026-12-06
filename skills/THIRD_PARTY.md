@@ -13,7 +13,7 @@ These skills are copies of other people's work, kept here so they stay available
 | `typescript-development` | `sammcj/agentic-coding` `Skills/typescript-development` | `2f25cede7b08` | Apache-2.0 | Adds the `pnpm` line |
 | `typescript-development`, the Types table and `references/patterns.md` | [`cursor/plugins`](https://github.com/cursor/plugins) `pstack/skills/typescript-best-practices` | `23e4138daa01` | MIT | Drops the pointers to pstack's principle skills, which are not installed here |
 | `golang-development` | `sammcj/agentic-coding` `Skills/golang-development` | `2f25cede7b08` | Apache-2.0 | Drops the line that copies a golangci config from the author's machine |
-| `web-interface-guidelines` | [`vercel-labs/web-interface-guidelines`](https://github.com/vercel-labs/web-interface-guidelines) `AGENTS.md` | `434b7f913646` | MIT | Upstream ships the rules as a project `AGENTS.md`; here they become a skill so they load only for UI work. The rules are unchanged |
+| `web-design-guidelines` | [`vercel-labs/web-interface-guidelines`](https://github.com/vercel-labs/web-interface-guidelines) `AGENTS.md` and `command.md` | `434b7f913646` | MIT | Merges the two files, as the root `AGENTS.md` describes. `command.md`'s copy rules apply only when the project follows them |
 
 Each copy's description is rewritten to say when to use the skill and what it does.
 
