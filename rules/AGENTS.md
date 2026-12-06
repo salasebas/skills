@@ -25,7 +25,7 @@ alwaysApply: true
 
 ## Browser
 - Use `agent-browser` for every browser task, over built-in browser automation and other browser tools. Use Aside only when the user asks for it.
-- For a site behind a login, launch with `--state ~/.agent-browser/auth.json`. When that login is missing or expired, ask the user to sign in to the site in Chrome, then run `agent-browser --auto-connect state save ~/.agent-browser/auth.json`.
+- For a site behind a login, launch with `--state ~/.agent-browser/auth.json`. When that login is missing or expired, ask the user to sign in to the site in Chrome, then run `agent-browser-import-logins`, which copies Chrome's logins there without the password manager's cookies.
 
 ## Code quality
 - Prefer the version that deletes complexity over one that moves it around: when behavior can stay the same with fewer branches, helpers, modes, or layers, write that version.
