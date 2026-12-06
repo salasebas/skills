@@ -12,10 +12,13 @@ of scope creep and don't be scared to push back.
 - Extend to 5 only for security, permissions, auth, data loss, or
   state/concurrency, while a Must fix or Should fix stays open with evidence. Or when
   the user asks.
-- Stop early if a round returns only Nice to have findings. Declined findings and comment,
-  doc, or format-only fixes need no new round.
+- Stop when no validated Must fix or Should fix remains. Optional tests, fixture
+  cleanup, style, declined findings, and comment, doc, or format-only fixes
+  need no new round.
 - One reviewer only. The reviewer must not start subagents or reviewers.
-- Keep a ledger: id, severity, outcome. Never guess it.
+- Keep a ledger: id, reviewer severity, validated severity, status
+  (`confirmed`, `unverified`, `disproved`), outcome. When the severities
+  differ, say why in one sentence. Never guess it.
 
 ## 1. Scope
 
@@ -27,8 +30,8 @@ Start one every round as in [Reviewer](../SKILL.md#reviewer).
 
 ## 3. Answer findings
 
-Check each finding and severity yourself. Another path, rare case, or
-small cost is Nice to have, whatever label it came with.
+Check each finding and its severity yourself, as in
+[Validate](../SKILL.md#validate).
 
 - Agree: root-cause fix, least code. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
@@ -41,7 +44,7 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a Must fix or Should fix is open, behavior code
+Start one only if budget remains and a validated Must fix or Should fix is open, behavior code
 changed, or approval does not cover the current behavior diff. Send the brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
 diff, and the change since last round. Tell the reviewer: open ids and changed code only.
