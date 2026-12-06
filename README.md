@@ -53,6 +53,7 @@ Follow these steps when the user asks to install or update this setup. The same 
 | [`typescript-development`](./skills/typescript-development/SKILL.md) | Conventions for TypeScript and JavaScript projects: strict mode, `pnpm`, `oxlint`, and rules for modelling types. |
 | [`rust-best-practices`](./skills/rust-best-practices/SKILL.md) | Rules for writing Rust: ownership, API design, errors, crates, docs, and tests, with a review checklist and a digest of each source guide. The repository's own conventions win over it. From [`morganlinton/BeautifulRust`](https://github.com/morganlinton/BeautifulRust). |
 | [`golang-development`](./skills/golang-development/SKILL.md) | Conventions for Go projects, with a testing reference. |
+| [`web-interface-guidelines`](./skills/web-interface-guidelines/SKILL.md) | Vercel's rules for building a web UI: interactions, forms, animation, layout, content, accessibility, performance, and visual design. Loads while the UI is written; `web-design-guidelines` reviews the result. From [`vercel-labs/web-interface-guidelines`](https://github.com/vercel-labs/web-interface-guidelines). |
 | [`human-writer`](./skills/human-writer/SKILL.md) | Rewrites text, or writes it, so it reads like a person wrote it: short sentences in ASD-STE100 Simplified Technical English, with the same intent. Runs when you type `/human-writer`. |
 | [`no-comments`](./skills/no-comments/SKILL.md) | Removes comments from a diff with a fresh-context subagent and fixes the code the comments were excusing. Runs when you type `/no-comments`. |
 
