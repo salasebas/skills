@@ -18,7 +18,7 @@ Use a reviewer when this session wrote the change, and in every round of [Loop](
 
 Use the model the user names; if no route runs it, report the blocker. Unnamed: the most capable model offered other than the session's, preferring another model family among comparable ones; with none, review in this session and say so. Default effort is `high`.
 
-State intent and out-of-scope in 1-2 sentences, run covering checks, and note missing or failing ones in the brief (the reviewer gets no history):
+Send the brief below verbatim, filling in only the `<...>` fields. Its first line is what keeps the reviewer read-only. State intent and out-of-scope in 1-2 sentences, run covering checks, and note missing or failing ones in the brief (the reviewer gets no history):
 
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents. Run only read-only git and gh commands.
