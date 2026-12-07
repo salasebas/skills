@@ -30,7 +30,7 @@ VERDICT: APPROVE or CHANGES
 S1 [Must fix|Should fix|Nice to have] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 ```
 
-Do not edit scoped files while the review runs. Wait for the notice; do not poll or start a second reviewer. Timeout, error, or no reply is not approval. Check each finding yourself, then report.
+Do not edit scoped files while the review runs. Wait for the notice; do not poll. Start one reviewer, or two in round 1 of [Loop](#loop) when the user names two models. Timeout, error, or no reply is not approval. Check each finding yourself, then report.
 
 Any other change, review in this session. A reviewer never starts a reviewer.
 

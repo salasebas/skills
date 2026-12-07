@@ -47,6 +47,7 @@ These are the only places where the text differs from upstream, beyond deleted s
 - The three quoting bullets drop gstack's confidence score. An unverified finding follows the existing completion rule: it is dropped or named under `Not checked`.
 - "Reviewer" lets the review run read-only `git` and `gh`, where the brief forbade all network commands while the PR scope and discussion steps need `gh`.
 - In "Loop", Sol reads "the reviewer" and the blocker / should / nit labels read Must fix / Should fix / Nice to have. The T3 tool details (`orchestrator_capabilities`, IDs, `clientRequestId`), the Sol default, the `git fetch` base rules and usage reporting are gone. "Scope" points to this skill's Scope, and "Reviewer" holds the routes and the model order: see "Reviewer model". The brief asks for this skill's Workflow where `sol-loop` gives its own review rules, and the report adds that fixes after the last round are unreviewed.
+- In "Loop", `sol-loop`'s "One reviewer only" allows two reviewer models in round 1 when the user names two. See "Loop changes from #104".
 
 Written for this repo, with no upstream: the scope commands and the rule for a revision that is not checked out, the concrete case for a structure finding, the validation completion rule, Workflow steps 6 and 7, the "Coverage" and moved-code sentences in `references/bugs.md`, the lines around the brief in "Reviewer", the end of a single pass under "Loop" (from [#72](https://github.com/salasebas/skills/issues/72)), and the opening, the `gh api` line and the payload notes in "Post to GitHub".
 
@@ -68,6 +69,12 @@ Standards 0 to 6 of `thermo-nuclear-code-quality-review`, and gstack's "Enum & V
 ## Convergence
 
 Step 5's one finding per class of bug comes from the Claude Code team's [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/) (2026-10-15), written in this repo's words. The same post caps review at three rounds and re-reviews only the diff after the first, as `sol-loop` does: the team saw an agent author and an agent reviewer run more than fifty rounds on one pull request, and about 59% of what the reviewer kept flagging was code it had already seen on the first pass.
+
+## Loop changes from #104
+
+[#104](https://github.com/salasebas/skills/issues/104) comes from seven `better-auth-rb` pull requests (#302 to #309) reviewed in loop mode on 2026-11-25: 14 rounds with Claude Opus 5.5 and 30 with GPT-6.2 Astra, one model after the other. Written for this repo:
+
+- Round 1 runs both reviewer models at once when the user names two. Sequential loops spent 126 of 358 agent-minutes waiting on reviewers, and the second model found 35 problems in code the first had approved.
 
 ## Left out on purpose
 

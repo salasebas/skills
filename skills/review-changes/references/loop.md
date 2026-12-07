@@ -15,7 +15,10 @@ of scope creep and don't be scared to push back.
 - Stop when no validated Must fix or Should fix remains. Optional tests, fixture
   cleanup, style, declined findings, and comment, doc, or format-only fixes
   need no new round.
-- One reviewer only. The reviewer must not start subagents or reviewers.
+- One reviewer per round. When the user names two reviewer models, start
+  both for round 1 at the same time, wait for both, and fix their findings
+  in one pass. Later rounds use the first model named. The reviewer must not
+  start subagents or reviewers.
 - Keep a ledger: id, reviewer severity, validated severity, status
   (`confirmed`, `unverified`, `disproved`), outcome. When the severities
   differ, say why in one sentence. Never guess it.
