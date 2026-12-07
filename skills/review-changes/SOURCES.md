@@ -47,6 +47,7 @@ These are the only places where the text differs from upstream, beyond deleted s
 - The three quoting bullets drop gstack's confidence score. An unverified finding follows the existing completion rule: it is dropped or named under `Not checked`.
 - "Reviewer" lets the review run read-only `git` and `gh`, where the brief forbade all network commands while the PR scope and discussion steps need `gh`.
 - In "Loop", Sol reads "the reviewer" and the blocker / should / nit labels read Must fix / Should fix / Nice to have. The T3 tool details (`orchestrator_capabilities`, IDs, `clientRequestId`), the Sol default, the `git fetch` base rules and usage reporting are gone. "Scope" points to this skill's Scope, and "Reviewer" holds the routes and the model order: see "Reviewer model". The brief asks for this skill's Workflow where `sol-loop` gives its own review rules, and the report adds that fixes after the last round are unreviewed.
+- In "Loop", the ledger gains a line per round and the report leads with the ledger. See "Loop changes from #104".
 
 Written for this repo, with no upstream: the scope commands and the rule for a revision that is not checked out, the concrete case for a structure finding, the validation completion rule, Workflow steps 6 and 7, the "Coverage" and moved-code sentences in `references/bugs.md`, the lines around the brief in "Reviewer", the end of a single pass under "Loop" (from [#72](https://github.com/salasebas/skills/issues/72)), and the opening, the `gh api` line and the payload notes in "Post to GitHub".
 
@@ -75,6 +76,7 @@ Step 5's one finding per class of bug comes from the Claude Code team's [How the
 
 - "Reviewer" sends the brief verbatim. Agents that reworded it dropped "Run only read-only git and gh commands", and the Opus reviewers then ran tests, linters, and probe scripts in 5 of the 7 changes.
 - "Chasing" in `references/loop.md` stops a loop whose fixes keep producing the next finding, and "Next round" starts none while it holds. On #309, five of the second reviewer's six later findings were in code the fix before had added, and the budget ended with two open.
+- The ledger records each round's model, minutes, and verdict, and goes in the report, because the per-round data had to be read out of reviewer transcripts.
 
 ## Left out on purpose
 
