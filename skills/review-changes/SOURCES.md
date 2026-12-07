@@ -69,6 +69,12 @@ Standards 0 to 6 of `thermo-nuclear-code-quality-review`, and gstack's "Enum & V
 
 Step 5's one finding per class of bug comes from the Claude Code team's [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/) (2026-10-15), written in this repo's words. The same post caps review at three rounds and re-reviews only the diff after the first, as `sol-loop` does: the team saw an agent author and an agent reviewer run more than fifty rounds on one pull request, and about 59% of what the reviewer kept flagging was code it had already seen on the first pass.
 
+## Loop changes from #104
+
+[#104](https://github.com/salasebas/skills/issues/104) comes from seven `better-auth-rb` pull requests (#302 to #309) reviewed in loop mode on 2026-11-25: 14 rounds with Claude Opus 5.5 and 30 with GPT-6.2 Astra, one model after the other. Written for this repo:
+
+- "Reviewer" sends the brief verbatim. Agents that reworded it dropped "Run only read-only git and gh commands", and the Opus reviewers then ran tests, linters, and probe scripts in 5 of the 7 changes.
+
 ## Left out on purpose
 
 - From `code-review-and-quality`: the five review axes and their question lists, tests first, verify the verification, change sizing, dead code hygiene, dependency discipline, the multi-model review pattern, review speed, handling disagreements, change descriptions, the severity prefix table, the review checklist, common rationalisations, red flags, and the `references/` checklists. See "Why the reviewers are short".
