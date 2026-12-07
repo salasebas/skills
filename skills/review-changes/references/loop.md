@@ -15,10 +15,14 @@ of scope creep and don't be scared to push back.
 - Stop when no validated Must fix or Should fix remains. Optional tests, fixture
   cleanup, style, declined findings, and comment, doc, or format-only fixes
   need no new round.
-- One reviewer only. The reviewer must not start subagents or reviewers.
-- Keep a ledger: id, reviewer severity, validated severity, status
-  (`confirmed`, `unverified`, `disproved`), outcome. When the severities
-  differ, say why in one sentence. Never guess it.
+- One reviewer per round. When the user names two reviewer models, start
+  both for round 1 at the same time, wait for both, and fix their findings
+  in one pass. Later rounds use the first model named. The reviewer must not
+  start subagents or reviewers.
+- Keep a ledger. Per round: model, minutes, verdict. Per finding: id, round,
+  model, reviewer severity, validated severity, status (`confirmed`, `unverified`,
+  `disproved`), outcome. When the severities differ, say why in one
+  sentence. Never guess it.
 
 ## 1. Scope
 
@@ -44,7 +48,8 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a validated Must fix or Should fix is open, behavior code
+Start one only if budget remains, the loop is not chasing (see 5), and one of
+these holds: a validated Must fix or Should fix is open, behavior code
 changed, or approval does not cover the current behavior diff. Send the brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
 diff, and the change since last round. Tell the reviewer: open ids and changed code only.
@@ -57,8 +62,13 @@ no concern of your own. Stuck: an item stays disputed after two replies,
 or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end is not approval.
 
+Chasing: two rounds in a row found a Must fix or Should fix in code the
+previous fix added. Stop patching. Show the user those findings with the
+fixes they landed in, and propose a design that removes the whole class of
+case. The user decides.
+
 Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR.
 
-Report: rounds, model, what the reviewer changed, diff size before/after, fixed and
+Report: the ledger, what the reviewer changed, diff size before/after, fixed and
 declined findings with reasons, pushed or not. Fixes made after the last round have not been reviewed: say so, and never present them as reviewed.

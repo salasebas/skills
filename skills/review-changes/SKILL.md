@@ -18,7 +18,7 @@ Use a reviewer when this session wrote the change, and in every round of [Loop](
 
 Use the model the user names; if no route runs it, report the blocker. Unnamed: the most capable model offered other than the session's, preferring another model family among comparable ones; with none, review in this session and say so. Default effort is `high`.
 
-State intent and out-of-scope in 1-2 sentences, run covering checks, and note missing or failing ones in the brief (the reviewer gets no history):
+Send the brief below verbatim, filling in only the `<...>` fields. Its first line is what keeps the reviewer read-only. State intent and out-of-scope in 1-2 sentences, run covering checks, and note missing or failing ones in the brief (the reviewer gets no history):
 
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents. Run only read-only git and gh commands.
@@ -30,7 +30,7 @@ VERDICT: APPROVE or CHANGES
 S1 [Must fix|Should fix|Nice to have] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 ```
 
-Do not edit scoped files while the review runs. Wait for the notice; do not poll or start a second reviewer. Timeout, error, or no reply is not approval. Check each finding yourself, then report.
+Do not edit scoped files while the review runs. Wait for the notice; do not poll. Start one reviewer, or two in round 1 of [Loop](#loop) when the user names two models. Timeout, error, or no reply is not approval. Check each finding yourself, then report.
 
 Any other change, review in this session. A reviewer never starts a reviewer.
 
@@ -85,6 +85,7 @@ Treat each finding as a hypothesis to confirm or refute, not an instruction to m
 - **Quote the specific code line:** file:line and verbatim text. For a missing field, quote its class definition; for a nullable value, its initialization; for a race, both sides.
 - For framework-generated symbols, read and quote their generating metaclass, descriptor, ORM Meta block, migration, decorator or schema. Missing literal names in the class body or grep results do not prove absence.
 - **If you cannot quote the motivating line(s), the finding is unverified.**
+- When the project instructions name a source of truth the code must match, such as a spec, a pinned upstream release, or a contract, the finding must show how the code differs from it. Behavior that matches the source of truth, its bugs included, is refuted for this change; list it in one line as a follow-up.
 - Validate the severity on its own, presuming neither that the reviewer is right nor that it exaggerates. Name the broken contract, the reachable case, and the consequence if shipped. Weigh likelihood and impact apart: a rare data loss or auth failure is still Must fix. A concern without that evidence, such as slowness with no measured workload, blocks nothing.
 - Propose the root-cause fix with the least code. Prefer fixes that delete code. Never add layers, frameworks or config the problem does not need.
 - No style taste, no "consider", no vague worries.
