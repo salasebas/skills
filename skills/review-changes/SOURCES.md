@@ -37,6 +37,7 @@ Each row is one upstream file, the commit that last changed it when it was copie
 These are the only places where the text differs from upstream, beyond deleted sentences. Reapply them after every update and add no others.
 
 - Heading levels are shifted so each file has one title.
+- "Workflow" step 3 adds a line that sends the UI part of a change to the installed design review skills, because none of the upstream reviews covers interface design.
 - Where upstream asks for the smallest or most minimal fix (the "Validate" bullet in `SKILL.md`, and "Loop"), the text asks for the root-cause fix with the least code. Lauren Tan [warned on 2026-11-14](https://x.com/poteto/status/2121646643124809848) that asking agents for the smallest change produces band-aids that later agents copy.
 - "Reviewer" in `SKILL.md` holds what every path needs: when to start a reviewer, the routes, the model and the brief. The reviewers stay in `references/`, so a session that only starts a reviewer does not load them.
 - In "Report", "Very simple English" reads "Very simple language".

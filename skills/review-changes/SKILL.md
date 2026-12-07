@@ -42,6 +42,7 @@ Any other change, review in this session. A reviewer never starts a reviewer.
    - [`references/bugs.md`](references/bugs.md): bugs, breakages, security, devex regressions, feature-flag leaks, and other branch-audit risks.
    - [`references/instructions.md`](references/instructions.md): compliance with the project's `AGENTS.md` and `CLAUDE.md`, code-quality rules included.
    - [`references/tests.md`](references/tests.md): whether each test the change touches, or that covers the behavior it changes, has a real oracle, can go red, and repeats no other test.
+   - When the change touches UI, every installed skill that reviews interface design (layout, typography, color, accessibility, motion), applied to the UI part of the change.
 4. Record findings with file references and evidence, grouped as Must fix, Should fix or Nice to have as defined under [Report](#report). Zero findings is an acceptable outcome.
 5. Deduplicate the findings. When several findings are one class of bug, report it once and list every location, so the fix covers all of them.
 6. [Validate](#validate) every finding.
