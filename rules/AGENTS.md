@@ -89,3 +89,12 @@ alwaysApply: true
   - Scout, read-only: `haiku` at `high` in Claude Code, `gpt-6-luna` at `high` in Codex.
   - Worker: `sonnet` at `high` in Claude Code, `gpt-6.2-sol` at `high` in Codex.
   - Reviewer or validator, read-only: the most capable model offered other than the session's, preferring another model family among comparable ones; with none, the session does it and says so; at `high`.
+
+## Replies
+- Follow this structure unless a skill or the user specifies another format.
+- When finishing a substantive task (feature, bugfix, refactor, investigation), lead with the problem or goal and how it was resolved (or what was found), then include only the items that have something to report:
+  - Decisions made: judgment calls or assumptions taken on your own, with a brief reason.
+  - Decisions for the user: choices, tradeoffs, or open questions that still need the user's input.
+  - Follow-ups: out-of-scope issues noticed or concrete next steps.
+  - Artifacts: links to PRs, generated files, or other outputs produced.
+- For quick questions, status checks, or small follow-up edits, answer briefly in plain prose and cover only what changed since the last turn.
