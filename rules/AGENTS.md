@@ -22,7 +22,7 @@ alwaysApply: true
 
 ## UI
 - Before UI work, read the project's `DESIGN.md` or similar design files (a design system, tokens, a style guide) when they exist, and take colors, typography, spacing and component styles from them. When the project has none, offer to write one with `impeccable document`.
-- Show every UI change in screenshots of the running app, taken with `agent-browser` at 1440 and 390 pixels wide, in light and dark mode when the app has both. For a screen that already exists, take the before shots before you edit. Save the shots outside the repository, put them in your reply as Markdown images with absolute paths, and attach them to the PR with `gh`'s `--attach`.
+- Show every UI change in screenshots of the running app, taken with `agent-browser` at 1440 and 390 pixels wide, in light and dark mode when the app has both. For a screen that already exists, take the before shots before you edit. For a change to an interaction or an animation, also record it with `agent-browser record`. Save the shots and recordings outside the repository, put them in your reply as Markdown images with absolute paths, and attach them to the PR with `gh`'s `--attach`.
 
 ## Browser
 - Use `agent-browser` for every browser task, over built-in browser automation and other browser tools, and to read a page that a web fetch could not. Use Aside only when the user asks for it.
