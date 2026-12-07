@@ -13,7 +13,7 @@ To review UI code, also read [`references/review.md`](references/review.md).
 
 ### Keyboard
 
-- MUST: Full keyboard support per [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/)
+- MUST: Full keyboard support per [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/); custom interactive elements handle `onKeyDown`/`onKeyUp`
 - MUST: Visible, unobscured focus rings (`:focus-visible`; group with `:focus-within`); sticky/fixed elements never cover focus
 - MUST: Manage focus (trap, move, return) per APG patterns
 - NEVER: `outline: none` without visible focus replacement
@@ -39,16 +39,16 @@ To review UI code, also read [`references/review.md`](references/review.md).
 - MUST: `autocomplete` + meaningful `name`; correct `type` and `inputmode`
 - MUST: Labels clickable (`htmlFor` or wrapping control)
 - SHOULD: `autocomplete="off"` on non-auth fields to avoid password manager triggers
-- SHOULD: Disable spellcheck for emails/codes/usernames
+- SHOULD: Disable spellcheck for emails/codes/usernames (`spellCheck={false}`)
 - SHOULD: Placeholders end with `…` and show example pattern
-- MUST: Warn on unsaved changes before navigation
+- MUST: Warn on unsaved changes before navigation (`beforeunload` or router guard)
 - MUST: Compatible with password managers & 2FA; allow pasting codes
 - MUST: Trim values to handle text expansion trailing spaces
 - MUST: No dead zones on checkboxes/radios; label+control share one hit target
 
 ### State & Navigation
 
-- MUST: URL reflects state (deep-link filters/tabs/pagination/expanded panels)
+- MUST: URL reflects state (deep-link filters/tabs/pagination/expanded panels); sync stateful UI held in `useState` to the URL via nuqs or similar
 - MUST: Back/Forward restores scroll position
 - MUST: Links use `<a>`/`<Link>` for navigation (support Cmd/Ctrl/middle-click)
 - NEVER: Use `<div onClick>` for navigation
@@ -76,7 +76,7 @@ To review UI code, also read [`references/review.md`](references/review.md).
 
 ## Animation
 
-- MUST: Honor `prefers-reduced-motion` (provide reduced variant or disable)
+- MUST: Honor `prefers-reduced-motion` (provide reduced variant or disable); muted decorative loops stop under it
 - SHOULD: Prefer CSS > Web Animations API > JS libraries
 - MUST: Animate compositor-friendly props (`transform`, `opacity`) only
 - NEVER: Animate layout props (`top`, `left`, `width`, `height`)
@@ -86,7 +86,7 @@ To review UI code, also read [`references/review.md`](references/review.md).
 - MUST: Animations interruptible and input-driven; autoplay only for muted, non-essential loops
 - MUST: Autoplay motion >5s alongside other content has pause, stop, or hide controls
 - MUST: Correct `transform-origin` (motion starts where it "physically" should)
-- MUST: SVG transforms on `<g>` wrapper with `transform-box: fill-box`
+- MUST: SVG transforms on `<g>` wrapper with `transform-box: fill-box; transform-origin: center`
 
 ## Layout
 
@@ -105,7 +105,7 @@ To review UI code, also read [`references/review.md`](references/review.md).
 - MUST: `<title>` matches current context
 - MUST: No dead ends; always offer next step/recovery
 - MUST: Design empty/sparse/dense/error states
-- SHOULD: Curly quotes (“ ”); avoid widows/orphans (`text-wrap: balance`)
+- SHOULD: Curly quotes (“ ”); avoid widows/orphans (`text-wrap: balance` or `pretty` on headings)
 - MUST: `font-variant-numeric: tabular-nums` for number comparisons
 - MUST: Redundant status cues (not color-only); icons have text labels
 - MUST: Accessible names exist even when visuals omit labels
@@ -138,8 +138,8 @@ To review UI code, also read [`references/review.md`](references/review.md).
 - NEVER: Layout reads in render (`getBoundingClientRect`, `offsetHeight`, `offsetWidth`, `scrollTop`)
 - MUST: Mutations (`POST`/`PATCH`/`DELETE`) target <500ms
 - SHOULD: Prefer uncontrolled inputs; controlled inputs cheap per keystroke
-- MUST: Virtualize large lists (>50 items)
-- MUST: Preload above-fold images; lazy-load the rest
+- MUST: Virtualize large lists (>50 items) (`virtua`, `content-visibility: auto`)
+- MUST: Preload above-fold critical images (`fetchpriority="high"` or `priority`); `loading="lazy"` on the rest
 - MUST: Prevent CLS (explicit image dimensions)
 - SHOULD: `<link rel="preconnect">` for CDN domains
 - SHOULD: Critical fonts: `<link rel="preload" as="font">` with `font-display: swap`
