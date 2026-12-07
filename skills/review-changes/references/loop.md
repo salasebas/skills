@@ -44,7 +44,8 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a validated Must fix or Should fix is open, behavior code
+Start one only if budget remains, the loop is not chasing (see 5), and one of
+these holds: a validated Must fix or Should fix is open, behavior code
 changed, or approval does not cover the current behavior diff. Send the brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
 diff, and the change since last round. Tell the reviewer: open ids and changed code only.
@@ -56,6 +57,11 @@ Agreed: APPROVE on the current behavior diff, no Must fix or Should fix open,
 no concern of your own. Stuck: an item stays disputed after two replies,
 or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end is not approval.
+
+Chasing: two rounds in a row found a Must fix or Should fix in code the
+previous fix added. Stop patching. Show the user those findings with the
+fixes they landed in, and propose a design that removes the whole class of
+case. The user decides.
 
 Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR.

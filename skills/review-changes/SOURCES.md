@@ -74,6 +74,7 @@ Step 5's one finding per class of bug comes from the Claude Code team's [How the
 [#104](https://github.com/salasebas/skills/issues/104) comes from seven `better-auth-rb` pull requests (#302 to #309) reviewed in loop mode on 2026-11-25: 14 rounds with Claude Opus 5.5 and 30 with GPT-6.2 Astra, one model after the other. Written for this repo:
 
 - "Reviewer" sends the brief verbatim. Agents that reworded it dropped "Run only read-only git and gh commands", and the Opus reviewers then ran tests, linters, and probe scripts in 5 of the 7 changes.
+- "Chasing" in `references/loop.md` stops a loop whose fixes keep producing the next finding, and "Next round" starts none while it holds. On #309, five of the second reviewer's six later findings were in code the fix before had added, and the budget ended with two open.
 
 ## Left out on purpose
 
