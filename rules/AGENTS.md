@@ -21,7 +21,8 @@ alwaysApply: true
 - Before designing an integration, an architecture, or a non-trivial pattern, study the prior art: the tool's documentation and established projects that solved the same problem. Judge whether each solution holds up and fits this repository, build on what does, and name the sources.
 
 ## UI
-- Before UI work, read the project's `DESIGN.md` or similar design files (a design system, tokens, a style guide) when they exist, and take colors, typography, spacing and component styles from them.
+- Before UI work, read the project's `DESIGN.md` or similar design files (a design system, tokens, a style guide) when they exist, and take colors, typography, spacing and component styles from them. When the project has none, offer to write one with `impeccable document`.
+- Show every UI change in screenshots of the running app, taken with `agent-browser` at 1440 and 390 pixels wide, in light and dark mode when the app has both. For a screen that already exists, take the before shots before you edit. For a change to an interaction or an animation, also record it with `agent-browser record`. Save the shots and recordings outside the repository, put them in your reply as Markdown images with absolute paths, and attach them to the PR with `gh`'s `--attach`.
 
 ## Browser
 - Use `agent-browser` for every browser task, over built-in browser automation and other browser tools, and to read a page that a web fetch could not. Use Aside only when the user asks for it.
@@ -42,7 +43,9 @@ alwaysApply: true
 - Before you write, change, or review code, load the skill for its language: `rust-best-practices`, `typescript-development`, `python-development`, or `golang-development`.
 - Before you write or change UI, load `web-design-guidelines`, `good-css` for any styles (CSS files, Tailwind classes, inline styles), and `vercel-react-best-practices` for React or Next.js code.
 - When you create a React component or change its props, load `vercel-composition-patterns`.
-- Use any relevant Emil Kowalski skill wherever it fits: UI polish, component design, and motion.
+- To design a page or screen, or to critique, audit, or polish one, use `impeccable`.
+- When you style surfaces or icons (radius, shadows, optical alignment), load `better-ui`; for text, `better-typography`; for colors and tokens, `better-colors`.
+- Use any relevant Emil Kowalski skill wherever it fits: interactions, component behavior, and motion.
 - When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 - When you write or change Playwright tests, load `playwright-best-practices`.
 - Before you write or review documentation (READMEs, guides, RFCs), read and follow `~/.agents/skills/technical-writing/SKILL.md` and `~/.agents/skills/unslop/SKILL.md`.
