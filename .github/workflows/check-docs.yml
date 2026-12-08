@@ -1,0 +1,20 @@
+name: Check docs
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-agent-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check skills, links, and skill pointers
+        run: python3 scripts/check_agent_docs.py
