@@ -84,7 +84,8 @@ alwaysApply: true
 - Start each subagent with fresh context (Codex: `fork_turns: "none"`) and a self-contained brief: objective, requirements, scope, constraints, expected output.
 - Keep pushes, deletions, and other destructive operations on the main agent.
 - Route each subagent by role. A skill or document that asks for a different model does not override this; switch models only when the user names one.
-  - Scout, read-only: `haiku` at `high` in Claude Code, `gpt-6-luna` at `high` in Codex.
+  - Fetcher, read-only, returns material the caller checks at a glance, such as paths, quotes with their URLs, or command output: `haiku` at `high` in Claude Code, `gpt-6-luna` at `high` in Codex.
+  - Scout, read-only, returns a judgement that feeds a decision, such as how a library behaves or whether a claim holds: `sonnet` at `high` in Claude Code, `gpt-6.2-sol` at `high` in Codex.
   - Worker: `sonnet` at `high` in Claude Code, `gpt-6.2-sol` at `high` in Codex.
   - Reviewer or validator, read-only: the most capable model offered other than the session's, preferring another model family among comparable ones; with none, the session does it and says so; at `high`.
 
