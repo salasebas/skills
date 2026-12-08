@@ -94,7 +94,7 @@ alwaysApply: true
 - Follow this structure unless a skill or the user specifies another format.
 - When finishing a substantive task (feature, bugfix, refactor, investigation), lead with the problem or goal and how it was resolved (or what was found), then include only the items that have something to report:
   - Decisions made: judgment calls or assumptions taken on your own, with a brief reason.
-  - Decisions for the user: choices, tradeoffs, or open questions that still need the user's input.
+  - Decisions for the user: choices, tradeoffs, or open questions that still need the user's input. For each, name the option you recommend and why in one line, and, for follow-up work, whether it belongs in this change, a new issue, or nowhere.
   - Follow-ups: out-of-scope issues noticed or concrete next steps.
   - Artifacts: links to PRs, generated files, or other outputs produced.
 - For quick questions, status checks, or small follow-up edits, answer briefly in plain prose and cover only what changed since the last turn.
