@@ -4,7 +4,7 @@ alwaysApply: true
 ---
 
 # AGENTS.md
-- Reply to the user in the language they write their own messages in.
+- Write every message to the user, progress updates included, in the language they write their own messages in.
 - Write code, comments, identifiers, internal docs, commits, issues, and PRs in English.
 - Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
 - Use `rg` instead of `grep` and `fd` instead of `find`.
