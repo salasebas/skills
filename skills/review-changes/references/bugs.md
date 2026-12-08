@@ -8,7 +8,7 @@ Often simple code changes in one place have subtle interactions that break funct
 
 Correctness, edge cases and error paths, security, and performance.
 
-Flag code, tests, or guards the intent does not need. Do not flag issues that a linter will catch.
+Flag code, guards, or low-value/redundant tests the intent does not need (name the fix: delete, trim, or fold). Do not flag issues that a linter will catch.
 
 Check moved or extracted code for a dropped guard, and config defaults that flipped.
 
