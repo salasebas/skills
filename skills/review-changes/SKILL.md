@@ -43,12 +43,12 @@ Any other change, review in this session. A reviewer never starts a reviewer.
    - [`references/instructions.md`](references/instructions.md): compliance with the project's `AGENTS.md` and `CLAUDE.md`, code-quality rules included.
    - [`references/tests.md`](references/tests.md): whether each test the change touches, or that covers the behavior it changes, has a real oracle, can go red, and repeats no other test.
    - When the change touches UI, every installed skill that reviews interface design (layout, typography, color, accessibility, motion), applied to the UI part of the change.
-4. Record findings with file references and evidence, grouped as Must fix, Should fix or Nice to have as defined under [Report](#report). Zero findings is an acceptable outcome.
+4. Record findings with file references and evidence, grouped as Must fix, Should fix or Nice to have as defined under [Report](#report).
 5. Deduplicate the findings. When several findings are one class of bug, report it once and list every location, so the fix covers all of them.
 6. [Validate](#validate) every finding.
 7. [Report](#report).
 
-The review changes no code and runs only read-only git and gh commands, except [Post to GitHub](#post-to-github) when the user asks for it. [Loop](#loop) is the one mode that edits.
+The review changes no code and runs only read-only git and gh commands, except posting to GitHub when the user asks for it: see [`references/post-to-github.md`](references/post-to-github.md). [Loop](#loop) is the one mode that edits.
 
 ## Scope
 
@@ -126,22 +126,6 @@ on what you checked.
 - **Don't soften real issues.** "This might be a minor concern" when it's a bug that will hit production is dishonest.
 - **Quantify problems when possible.** "This N+1 query will add ~50ms per item in the list" is better than "this could be slow."
 - **Accept override gracefully.** If the author has full context and disagrees, defer to their judgment.
-
-### Post to GitHub
-
-Only when the user asks to post the review on the PR, and from the session, not the reviewer. After validation, post one review with a comment on the line of each finding:
-
-```bash
-gh api repos/<owner>/<repo>/pulls/<number>/reviews --input - <<'JSON'
-<the review>
-JSON
-```
-
-The review is JSON with `commit_id` (the PR's head SHA), `event` set to `COMMENT`, `body`, and `comments`, each with `path`, `line`, `side` set to `RIGHT`, and `body`. A `line` must be in the PR's diff, or GitHub rejects the whole review, so a finding outside the diff goes in the top-level `body`. A comment across several lines adds `start_line` and `start_side`.
-
-- For small, self-contained fixes, include a committable suggestion block (a fenced `suggestion` block that replaces the commented lines).
-- Never post a committable suggestion UNLESS committing the suggestion fixes the issue entirely.
-- Only post ONE comment per unique issue.
 
 ## Loop
 

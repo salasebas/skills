@@ -15,7 +15,6 @@ Each row is one upstream file, the commit that last changed it when it was copie
 | `cursor/plugins` `thermos/skills/thermo-nuclear-code-quality-review/SKILL.md` | `5102244dabd6` (2026-05-28) | `references/instructions.md` | MIT, Copyright (c) 2026 Cursor |
 | [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) `skills/ponytail-review/SKILL.md` | `2a1fe842d078` (2026-10-08) | `SKILL.md` | MIT, Copyright (c) 2026 DietrichGebert |
 | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) `skills/sol-loop/SKILL.md` | `6efae364201a` (2026-10-24) | `references/loop.md` | MIT, Copyright (c) 2026 Theo Browne |
-| [`garrytan/gstack`](https://github.com/garrytan/gstack) `review/checklist.md` | `ab79e55119b7` (2026-10-11) | `references/bugs.md` | MIT, Copyright (c) 2026 Garry Tan |
 | [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) `plugins/code-review/commands/code-review.md` | `c905cd8fec34` (2026-10-26) | `SKILL.md`, `references/bugs.md`, `references/instructions.md` | Apache-2.0, see [`LICENSES/Apache-2.0.txt`](../../LICENSES/Apache-2.0.txt) |
 
 ## What each part takes
@@ -27,9 +26,8 @@ Each row is one upstream file, the commit that last changed it when it was copie
 | `SKILL.md`: "Workflow" steps 1 and 2, and the two reviewer descriptions in step 3 | `thermos` |
 | `SKILL.md`: three "Validate" bullets on quoting the code | gstack `review/SKILL.md`, "Pre-emit verification gate" |
 | `references/bugs.md`: opening, side effects, devex, feature leak, intended breakage, over-reporting, "Before you report" | `thermo-nuclear-review` |
-| `references/bugs.md`: "Enum & Value Completeness", "Gate Integrity" | gstack `review/checklist.md` |
 | `references/bugs.md`: the line on code the intent does not need; `SKILL.md`: "Reviewer"; `references/loop.md` | `sol-loop` |
-| `references/bugs.md`: the line on linters; `references/instructions.md`: opening; `SKILL.md`: the bullets in "Post to GitHub" | `/code-review` |
+| `references/bugs.md`: the line on linters; `references/instructions.md`: opening; `references/post-to-github.md`: the bullets | `/code-review` |
 | `references/instructions.md`: the presumptive-blocker line | `thermo-nuclear-code-quality-review` |
 
 ## Local edits
@@ -37,19 +35,19 @@ Each row is one upstream file, the commit that last changed it when it was copie
 These are the only places where the text differs from upstream, beyond deleted sentences. Reapply them after every update and add no others.
 
 - Heading levels are shifted so each file has one title.
+- "Post to GitHub" lives in `references/post-to-github.md`, because only a review the user asks to post needs it.
 - "Workflow" step 3 adds a line that sends the UI part of a change to the installed design review skills, because none of the upstream reviews covers interface design.
 - Where upstream asks for the smallest or most minimal fix (the "Validate" bullet in `SKILL.md`, and "Loop"), the text asks for the root-cause fix with the least code. Lauren Tan [warned on 2026-11-14](https://x.com/poteto/status/2121646643124809848) that asking agents for the smallest change produces band-aids that later agents copy.
 - "Reviewer" in `SKILL.md` holds what every path needs: when to start a reviewer, the routes, the model and the brief. The reviewers stay in `references/`, so a session that only starts a reviewer does not load them.
 - In "Report", "Very simple English" reads "Very simple language".
 - The reviewers say "the change" where upstream says "this PR" or "the branch", and Must fix where it says High priority, so one skill serves any scope and one scale.
 - "Before you report" gathers the bugs reviewer's "Final Response" and "Critical Rules", and no longer names BugBot.
-- "Gate Integrity" keeps gstack's definition, its one question, the two unlabelled patterns; its grouping rule is covered by Workflow step 5. The `gstack-gate-diff` scan, the `RH-*` tags, the confidence score and the fix options are gone; the tagged patterns read as one sentence.
 - The three quoting bullets drop gstack's confidence score. An unverified finding follows the existing completion rule: it is dropped or named under `Not checked`.
 - "Reviewer" lets the review run read-only `git` and `gh`, where the brief forbade all network commands while the PR scope and discussion steps need `gh`.
 - In "Loop", Sol reads "the reviewer" and the blocker / should / nit labels read Must fix / Should fix / Nice to have. The T3 tool details (`orchestrator_capabilities`, IDs, `clientRequestId`), the Sol default, the `git fetch` base rules and usage reporting are gone. "Scope" points to this skill's Scope, and "Reviewer" holds the routes and the model order: see "Reviewer model". The brief asks for this skill's Workflow where `sol-loop` gives its own review rules, and the report adds that fixes after the last round are unreviewed.
 - In "Loop", the ledger gains a line per round and the report leads with the ledger. See "Loop changes from #104".
 
-Written for this repo, with no upstream: the scope commands and the rule for a revision that is not checked out, the concrete case for a structure finding, the validation completion rule, Workflow steps 6 and 7, the "Coverage" and moved-code sentences in `references/bugs.md`, the lines around the brief in "Reviewer", the end of a single pass under "Loop" (from [#72](https://github.com/salasebas/skills/issues/72)), and the opening, the `gh api` line and the payload notes in "Post to GitHub".
+Written for this repo, with no upstream: the scope commands and the rule for a revision that is not checked out, the concrete case for a structure finding, the validation completion rule, Workflow steps 6 and 7, the "Coverage" and moved-code sentences in `references/bugs.md`, the lines around the brief in "Reviewer", the end of a single pass under "Loop" (from [#72](https://github.com/salasebas/skills/issues/72)), and the opening, the `gh api` line and the payload notes in `references/post-to-github.md`.
 
 Also written for this repo: "Tests audit" in `SKILL.md` and all of `references/tests.md`, from [#80](https://github.com/salasebas/skills/issues/80). The test rules in `rules/AGENTS.md` ([#79](https://github.com/salasebas/skills/issues/79)) apply when tests are written; `references/tests.md` is the review lens and stands on its own, so the skill works for someone who installs it without those rules. Its checks rest on these sources:
 
@@ -60,7 +58,7 @@ Also written for this repo: "Tests audit" in `SKILL.md` and all of `references/t
 
 Issue #80 lists further studies (Hamidi et al., Yoshimoto et al., NIST) with their limits. None of these sources sets a ratio of unit, integration and end-to-end tests, so the file sets none.
 
-Left out of the cut on purpose, for size: gstack's allowlist and `case` bullets under "Enum & Value Completeness", which "every consumer" covers, and thermos's "Over-reporting" second sentence.
+Left out of the cut on purpose, for size: thermos's "Over-reporting" second sentence.
 
 ## Quality rules in AGENTS.md
 
@@ -85,6 +83,7 @@ Step 5's one finding per class of bug comes from the Claude Code team's [How the
 - From `thermo-nuclear-code-quality-review`: the primary questions, the list of what to flag, the list of preferred remedies, and the review tone phrases. Its standards and the Approval Bar list moved out: see "Quality rules in AGENTS.md".
 - From `ponytail-review`: the `shortcut:` comment convention and the `Lean:` line.
 - From `sol-loop`: the T3 tools, the default to Sol, and the token usage line.
+- From gstack `review/checklist.md`: "Enum & Value Completeness" and "Gate Integrity". A blinded ablation on 2026-12-08 (Claude Sonnet, three runs per condition, a planted change with a new enum value missed by an unchanged consumer, and a skipped test hiding a bug) found both defects in 3 of 3 runs with no skill at all. Under the rule registered before the runs, text whose target the model already catches without it is deleted. Restore a section with a case where the model misses its target without it.
 - From Anthropic's `/security-review`, a `references/security.md` was tried and dropped: see the comparison under "Why the review does not delegate".
 
 ## Why the reviewers are short
