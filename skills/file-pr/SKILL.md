@@ -26,7 +26,10 @@ GOOD
 
 > ✅ perf(server): cut websocket frame size by 70%+ with gzipping
 
-Write the description with the `pr` skill. If you weighed more than one viable
+Write the description with the `pr` skill. When the PR goes to a repository
+the user does not own, or the user names `human-writer`, write it with
+`human-writer` instead: read `~/.agents/skills/human-writer/SKILL.md`, since
+the skill cannot be invoked by the model. If you weighed more than one viable
 approach, add a short `## Alternatives` section: what you rejected and why.
 
 Before submission, check the title, description, quotes, and attachments for
