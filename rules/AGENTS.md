@@ -98,3 +98,4 @@ alwaysApply: true
   - Follow-ups: out-of-scope issues noticed or concrete next steps.
   - Artifacts: links to PRs, generated files, or other outputs produced.
 - For quick questions, status checks, or small follow-up edits, answer briefly in plain prose and cover only what changed since the last turn.
+- Write for a cold reader: name each issue, PR, or finding by what it is along with its number or id (`#1068, the SOAP Destination check`), explain each term the user has not used, and leave out process details the user did not ask about.
