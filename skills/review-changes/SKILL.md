@@ -85,6 +85,7 @@ Treat each finding as a hypothesis to confirm or refute, not an instruction to m
 - **Quote the specific code line:** file:line and verbatim text. For a missing field, quote its class definition; for a nullable value, its initialization; for a race, both sides.
 - For framework-generated symbols, read and quote their generating metaclass, descriptor, ORM Meta block, migration, decorator or schema. Missing literal names in the class body or grep results do not prove absence.
 - **If you cannot quote the motivating line(s), the finding is unverified.**
+- When the project instructions name a source of truth the code must match, such as a spec, a pinned upstream release, or a contract, the finding must show how the code differs from it. Behavior that matches the source of truth, its bugs included, is refuted for this change; list it in one line as a follow-up.
 - Validate the severity on its own, presuming neither that the reviewer is right nor that it exaggerates. Name the broken contract, the reachable case, and the consequence if shipped. Weigh likelihood and impact apart: a rare data loss or auth failure is still Must fix. A concern without that evidence, such as slowness with no measured workload, blocks nothing.
 - Propose the root-cause fix with the least code. Prefer fixes that delete code. Never add layers, frameworks or config the problem does not need.
 - No style taste, no "consider", no vague worries.
