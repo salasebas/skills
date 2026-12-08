@@ -13,8 +13,8 @@ of scope creep and don't be scared to push back.
   state/concurrency, while a Must fix or Should fix stays open with evidence. Or when
   the user asks.
 - Stop when no validated Must fix or Should fix remains. Optional tests, fixture
-  cleanup, style, declined findings, and comment, doc, or format-only fixes
-  need no new round.
+  cleanup, style, declined findings, comment, doc, or format-only fixes, and
+  deleting or trimming low-value tests need no new round.
 - One reviewer only. The reviewer must not start subagents or reviewers.
 - Keep a ledger. Per round: model and verdict. Per finding: id, what it is
   in a few words, validated severity, and outcome (`fixed`, `declined`,
@@ -35,8 +35,10 @@ Check each finding and its severity yourself, as in
 [Validate](../SKILL.md#validate).
 
 - Agree: root-cause fix, least code. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix, if intent needs it.
+  helper, or option. Fix the case that happened and prove the fix (repro,
+  throwaway test, or runtime check). Commit a permanent test only if it
+  clears the repo's testing bar; delete throwaway repro tests after
+  verifying. Never add tests to satisfy a Nice to have or optional suggestion.
 - Disagree: say why, with evidence (file:line, test, output).
 - Out of scope or Nice to have: decline in one line. List as follow-up.
 

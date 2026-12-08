@@ -14,7 +14,7 @@ Each row is one upstream file, the commit that last changed it when it was copie
 | `cursor/plugins` `thermos/skills/thermo-nuclear-review/SKILL.md` | `5102244dabd6` (2026-05-28) | `references/bugs.md` | MIT, Copyright (c) 2026 Cursor |
 | `cursor/plugins` `thermos/skills/thermo-nuclear-code-quality-review/SKILL.md` | `5102244dabd6` (2026-05-28) | `references/instructions.md` | MIT, Copyright (c) 2026 Cursor |
 | [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) `skills/ponytail-review/SKILL.md` | `2a1fe842d078` (2026-10-08) | `SKILL.md` | MIT, Copyright (c) 2026 DietrichGebert |
-| [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) `skills/sol-loop/SKILL.md` | `6efae364201a` (2026-10-24) | `references/loop.md` | MIT, Copyright (c) 2026 Theo Browne |
+| [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) `skills/sol-loop/SKILL.md` | `1a1d7b076a63` (2026-12-05) | `references/loop.md` | MIT, Copyright (c) 2026 Theo Browne |
 | [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) `plugins/code-review/commands/code-review.md` | `c905cd8fec34` (2026-10-26) | `SKILL.md`, `references/bugs.md`, `references/instructions.md` | Apache-2.0, see [`LICENSES/Apache-2.0.txt`](../../LICENSES/Apache-2.0.txt) |
 
 ## What each part takes
@@ -82,7 +82,7 @@ Step 5's one finding per class of bug comes from the Claude Code team's [How the
 - From `code-review-and-quality`: the five review axes and their question lists, tests first, verify the verification, change sizing, dead code hygiene, dependency discipline, the multi-model review pattern, review speed, handling disagreements, change descriptions, the severity prefix table, the review checklist, common rationalisations, red flags, and the `references/` checklists. See "Why the reviewers are short".
 - From `thermo-nuclear-code-quality-review`: the primary questions, the list of what to flag, the list of preferred remedies, and the review tone phrases. Its standards and the Approval Bar list moved out: see "Quality rules in AGENTS.md".
 - From `ponytail-review`: the `shortcut:` comment convention and the `Lean:` line.
-- From `sol-loop`: the T3 tools, the default to Sol, and the token usage line.
+- From `sol-loop`: the T3 tools, the default to Sol, and the token usage line. From its 2026-12-05 update, the brief's line against asking for permanent tests on rare cases, and the rule that a bare "add a test" ask is a nit: `references/tests.md` already makes a missing test Should fix only when it protects a named regression or contract that existing assertions miss.
 - From gstack `review/checklist.md`: "Enum & Value Completeness" and "Gate Integrity". A blinded ablation on 2026-12-08 (Claude Sonnet, three runs per condition, a planted change with a new enum value missed by an unchanged consumer, and a skipped test hiding a bug) found both defects in 3 of 3 runs with no skill at all. Under the rule registered before the runs, text whose target the model already catches without it is deleted. Restore a section with a case where the model misses its target without it.
 - From Anthropic's `/security-review`, a `references/security.md` was tried and dropped: see the comparison under "Why the review does not delegate".
 
