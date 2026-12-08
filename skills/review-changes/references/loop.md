@@ -16,10 +16,10 @@ of scope creep and don't be scared to push back.
   cleanup, style, declined findings, and comment, doc, or format-only fixes
   need no new round.
 - One reviewer only. The reviewer must not start subagents or reviewers.
-- Keep a ledger. Per round: model, minutes, verdict. Per finding: id, round,
-  reviewer severity, validated severity, status (`confirmed`, `unverified`,
-  `disproved`), outcome. When the severities differ, say why in one
-  sentence. Never guess it.
+- Keep a ledger. Per round: model and verdict. Per finding: id, what it is
+  in a few words, validated severity, and outcome (`fixed`, `declined`,
+  `disproved`, or `unverified`) with its reason. When your severity differs
+  from the reviewer's, give both and say why in one sentence. Never guess it.
 
 ## 1. Scope
 
@@ -67,5 +67,4 @@ case. The user decides.
 Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR.
 
-Report: the ledger, what the reviewer changed, diff size before/after, fixed and
-declined findings with reasons, pushed or not. Fixes made after the last round have not been reviewed: say so, and never present them as reviewed.
+Report: the ledger, and whether you pushed. Fixes made after the last round have not been reviewed: say so, and never present them as reviewed.

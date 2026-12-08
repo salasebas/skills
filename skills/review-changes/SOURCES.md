@@ -77,7 +77,7 @@ Step 5's one finding per class of bug comes from the Claude Code team's [How the
 - "Reviewer" sends the brief verbatim. Agents that reworded it dropped "Run only read-only git and gh commands", and the Opus reviewers then ran tests, linters, and probe scripts in 5 of the 7 changes.
 - "Validate" checks a finding against the source of truth the project names. The repository is a port of a pinned upstream release, and all 47 findings were fixed, none checked against that release.
 - "Chasing" in `references/loop.md` stops a loop whose fixes keep producing the next finding, and "Next round" starts none while it holds. On #309, five of the second reviewer's six later findings were in code the fix before had added, and the budget ended with two open.
-- The ledger records each round's model, minutes, and verdict, and goes in the report, because the per-round data had to be read out of reviewer transcripts.
+- The ledger records each round's model and verdict, and each finding with what it is and its outcome, and it is the report, because the per-round data had to be read out of reviewer transcripts. Minutes, the reviewer's severity when it matches yours, the status column, and the diff size were dropped: a coordinator cannot time a delegated round, and the rest repeated the outcome or added no decision for the user.
 
 ## Left out on purpose
 
