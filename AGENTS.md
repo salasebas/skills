@@ -15,8 +15,10 @@ Follow these steps when the user asks to install or update this setup. The same 
 1. Fetch the rules:
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/salasebas/skills/main/rules/AGENTS.md -o /tmp/AGENTS.md
+   curl -fsSL https://raw.githubusercontent.com/salasebas/skills/main/rules/AGENTS.md -o /tmp/agents-rules.md
    ```
+
+   The download is not named `AGENTS.md`, because Claude Code loads every `AGENTS.md` in a session's parent directories, so a copy in `/tmp` would reach every session started under it.
 
    If `~/.agents/AGENTS.md` exists and differs, show the user the differences and ask which local changes to keep. Merge those into the new file. Drop each rule that needs a tool this machine lacks, such as a CLI missing from `PATH`, a harness that is not installed, or `launchctl` off macOS, and drop a section left empty. Then copy the file to `~/.agents/AGENTS.md`.
 
@@ -36,7 +38,7 @@ Follow these steps when the user asks to install or update this setup. The same 
    npx skills update -g
    ```
 
-5. Compare the machine with the repo: `diff /tmp/AGENTS.md ~/.agents/AGENTS.md`, and `npx skills list -g` against `skills/` and `SOURCES.md`. An error saying PromptScript does not support global installation is harmless.
+5. Compare the machine with the repo: `diff /tmp/agents-rules.md ~/.agents/AGENTS.md`, and `npx skills list -g` against `skills/` and `SOURCES.md`. An error saying PromptScript does not support global installation is harmless.
 
 6. Report every difference to the user:
    - rules dropped for a missing tool, and local rules kept

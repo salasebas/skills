@@ -11,9 +11,7 @@ alwaysApply: true
 
 ## Approach
 - Grow the system in layers. Start from the smallest version that works end to end, and add each new capability on top of a product that already works. Never trade a working product for unfinished complexity.
-- Diagnose the root cause before you fix, and fix it there, even when that change is larger than a patch. Choose the durable correction over a stopgap, workaround, or symptom suppression.
 - Make architectural decisions for the long term.
-- Keep each change to its task: include what correctness needs and the refactors the user asked for; leave unrelated refactors, cleanup, and formatting out.
 
 ## Research
 - Work from the documentation of the version the project uses, not from memory: check a library's, tool's, or API's official docs and types before you use it or decide it lacks a capability.
@@ -39,7 +37,6 @@ alwaysApply: true
 - Split a file before a change takes it past about 1,000 lines, unless it is generated, data, or one unit that reads better whole; say which.
 
 ## Skills
-- To review changes, use the `review-changes` skill.
 - Before you write, change, or review code, load the skill for its language: `rust-best-practices`, `typescript-development`, `python-development`, or `golang-development`.
 - Before you write or change UI, load `web-design-guidelines`, `good-css` for any styles (CSS files, Tailwind classes, inline styles), and `vercel-react-best-practices` for React or Next.js code.
 - When you create a React component or change its props, load `vercel-composition-patterns`.
@@ -55,13 +52,12 @@ alwaysApply: true
 - Treat a review finding from any source as a hypothesis: confirm it against the code before you present it or act on it.
 
 ## Verification
-- Before calling work done, run the checks that cover the change: the tests for the code you touched, a typecheck or build, or for UI the running app. Show the command and its output, or a screenshot. Leave the full suite to CI unless the user asks for it.
+- Before calling work done, run the checks that cover the change: the tests for the code you touched, a typecheck or build, or for UI the running app. Leave the full suite to CI unless the user asks for it.
 
 ## Tests
 - Before adding a test, name the failure it catches, its oracle (where the expected result comes from), and why no existing test catches it. Extend the existing test when one already owns the scenario.
 - Take the oracle from the requirement or a public contract. The output of the code under test, passing tests, coverage, and another agent's agreement are not oracles.
 - Spend tests where a wrong answer would turn them red: a rule's boundary cases, a client flow end to end, a fixed bug. A tautological test catches nothing; leave it out: one that recomputes the expected value with the code's own logic, asserts that a mock received what the code passed it, or checks a getter, a constant, or a pass-through.
-- Watch a new test go red for the intended reason before trusting it: run it against the code without the change, or break the behavior it covers. A syntax, import, or setup error is the wrong red.
 - When an existing test fails, fix the code. Change the test only with evidence that the requirement changed or the test was wrong, and name that evidence.
 - Prefer a test that enters where a client does (an app's endpoint, job, command, or UI; a library's public API) with the real dependencies the project owns, faking only third-party services. Test a pure rule, such as parsing or rounding, directly.
 - Test a business rule once, at the layer that owns it. Each entry point that reaches it gets a thin test of its own work: routing, authorization, input mapping, error translation.
@@ -92,7 +88,7 @@ alwaysApply: true
 
 ## Replies
 - Follow this structure unless a skill or the user specifies another format.
-- When finishing a substantive task (feature, bugfix, refactor, investigation), lead with the problem or goal and how it was resolved (or what was found), then include only the items that have something to report:
+- When finishing a substantive task (feature, bugfix, refactor, investigation), include only the items that have something to report:
   - Decisions made: judgment calls or assumptions taken on your own, with a brief reason.
   - Decisions for the user: choices, tradeoffs, or open questions that still need the user's input. For each, name the option you recommend and why in one line, and, for follow-up work, whether it belongs in this change, a new issue, or nowhere.
   - Follow-ups: out-of-scope issues noticed or concrete next steps.
