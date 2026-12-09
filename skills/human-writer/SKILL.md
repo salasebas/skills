@@ -15,7 +15,7 @@ For a GitHub issue, PR description, comment to a maintainer, or security report,
 - Lead with the point. The answer, the request, or the question goes in the first sentence.
 - Keep two to four sentences, plus one example when it helps.
 - Cut what the reader already knows, what they can see for themselves (the diff, CI, the chat above), how you checked the work, and why the user cares.
-- Show the case instead of describing it: a concrete input and what it does. Take the example from what you have seen, such as the issue, a test, or a run. With none, describe the case in words.
+- Show the case instead of describing it: a concrete input and what it does. Take it from the diff, a test, the issue, or a run. Several short examples beat one long explanation.
 - Stay on the reader's subject. Mention other projects, the user's motives, or their machine only when the user asks for it.
 - End on the last fact or the question. The reader will ask for changes if they want them.
 - Write plain paragraphs. A code block is for the example only.

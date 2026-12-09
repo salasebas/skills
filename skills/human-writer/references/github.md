@@ -7,12 +7,12 @@ Use ASD-STE100 Simplified Technical English: short sentences, one idea in each s
 ## Before you write
 
 - Read the repository's CONTRIBUTING file and its issue or PR template. Answer each field the template asks for in a sentence or two.
-- If the project bans AI-written contributions or asks contributors to disclose AI use, tell the user before anything is posted. Keep an AI-use note the text already has as the author wrote it.
+- If the project bans AI-written contributions or asks contributors to disclose AI use, tell the user before anything is posted. Keep the AI-use disclosure the text already has.
 - Follow the title convention of recently merged PRs. Name the effect the reader cares about.
 
 ## What each text carries
 
-- **PR description**: what was wrong, shown with one example, and what the change does, in one sentence. Then each change in behavior and each of the maintainer's tests you had to change, because those need their decision. How the code does it is in the diff.
+- **PR description**: what was wrong, shown with one example, and what the change does, in one sentence. Then each change in behavior, because those need their decision. An existing test you had to edit is one of them. The new tests and how the code works are in the diff.
 - **Issue**: the smallest input that shows the problem, what happens, what you expected, and the version. One question at most.
 - **Comment that asks something**: the fact that prompted it and the question, in one or two sentences.
 - **Security report**: the rule the code breaks, with its spec section; where, as file and function; the impact, with one number; and the fix you suggest. Offer the repro and the full measurements instead of including them.
