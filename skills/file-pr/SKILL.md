@@ -11,8 +11,7 @@ every commit matches the goal: the change plus the tests and docs that keep it
 working.
 
 Keep local anything that only served the work, such as scratch scripts,
-research notes, or one-off checks; summarize what it found in the PR evidence,
-with steps to reproduce any check.
+research notes, or one-off checks.
 
 PR titles usually become commit messages, so follow the repository's title
 conventions. Look at recently merged PRs and Git history for examples. Prefer a
@@ -26,11 +25,15 @@ GOOD
 
 > ✅ perf(server): cut websocket frame size by 70%+ with gzipping
 
-Write the description with the `pr` skill. When the PR goes to a repository
-the user does not own, or the user names `human-writer`, write it with
-`human-writer` instead: read `~/.agents/skills/human-writer/SKILL.md`, since
-the skill cannot be invoked by the model. If you weighed more than one viable
-approach, add a short `## Alternatives` section: what you rejected and why.
+Write the description with the `pr` skill. Summarize what those one-off checks
+found under its Evidence, with steps to reproduce each one. If you weighed more
+than one viable approach, add a short `## Alternatives` section: what you
+rejected and why.
+
+When the PR goes to a repository the user does not own, or the user names
+`human-writer`, write the whole description with `human-writer` instead: read
+`~/.agents/skills/human-writer/SKILL.md`, since the skill cannot be invoked by
+the model.
 
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.
