@@ -12,7 +12,6 @@ alwaysApply: true
 ## Approach
 - Grow the system in layers. Start from the smallest version that works end to end, and add each new capability on top of a product that already works. Never trade a working product for unfinished complexity.
 - Diagnose the root cause before you fix, and fix it there, even when that change is larger than a patch. Choose the durable correction over a stopgap, workaround, or symptom suppression.
-- Make architectural decisions for the long term.
 - Keep each change to its task: include what correctness needs and the refactors the user asked for; leave unrelated refactors, cleanup, and formatting out.
 
 ## Research
