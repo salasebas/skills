@@ -87,6 +87,7 @@ alwaysApply: true
   - Fetcher, read-only, returns material the caller checks at a glance, such as paths, quotes with their URLs, or command output: `haiku` at `high` in Claude Code, `gpt-6-luna` at `high` in Codex.
   - Scout, read-only, returns a judgement that feeds a decision, such as how a library behaves or whether a claim holds: `sonnet` at `high` in Claude Code, `gpt-6.2-sol` at `high` in Codex.
   - Worker: `opus` at `high` in Claude Code, `gpt-6.2-sol` at `high` in Codex.
+    - In Claude Code, raise it to `xhigh` for a security fix, a change where a subtle bug could pass review, or a task you expect to run over 30 minutes.
   - Reviewer or validator, read-only: the most capable model offered other than the session's, preferring another model family among comparable ones; with none, the session does it and says so; at `high`.
 
 ## Replies
