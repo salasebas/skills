@@ -30,13 +30,15 @@ Follow these steps when the user asks to install or update this setup. The same 
    npx skills add salasebas/skills -g -s '*' -y
    ```
 
-3. Ask which groups under Installed in [`SOURCES.md`](https://github.com/salasebas/skills/blob/main/SOURCES.md) the user wants, other than Per project. The Always group is required, because skills here call `pr`, `tdd`, and `babysit-pr`. For each link in those groups, run `npx skills add <link> -g -y`.
+3. Ask which groups under Installed in [`SOURCES.md`](https://github.com/salasebas/skills/blob/main/SOURCES.md) the user wants, other than Per project. The Always group is required, because skills here call `pr`, `tdd`, and `babysit-pr`. For each link in those groups, run `npx skills add <link> -g -y`. For each command under Written by their CLI, run it when that CLI is on the machine.
 
 4. Refresh every installed skill to its source's latest version:
 
    ```bash
    npx skills update -g
    ```
+
+   Then run each command under Written by their CLI again.
 
 5. Compare the machine with the repo: `diff /tmp/agents-rules.md ~/.agents/AGENTS.md`, and `npx skills list -g` against `skills/` and `SOURCES.md`. An error saying PromptScript does not support global installation is harmless.
 
@@ -47,7 +49,7 @@ Follow these steps when the user asks to install or update this setup. The same 
 
 ## Change the skill lists
 
-A skill from other people lives only under Installed in `SOURCES.md`, as the link to its folder on the source's default branch.
+A skill from other people lives only under Installed in `SOURCES.md`, as the link to its folder on the source's default branch. A skill that a CLI writes, with no folder to link, goes under Written by their CLI, as the command that writes it.
 
 A skill kept here replaces an installed skill with the same name. When you keep a copy here, move its entry from Installed to Copied.
 

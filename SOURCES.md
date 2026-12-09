@@ -69,6 +69,13 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 - [`code-simplification`](https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification)
 - [`find-skills`](https://github.com/vercel-labs/skills/tree/main/skills/find-skills)
 
+### Written by their CLI
+
+These have no folder to link. Their CLI writes them, and running its command again refreshes them.
+
+- `aside-browser`: `aside update -y`, with the Aside CLI
+- `hf-cli`: `hf skills add -g --force`, with the Hugging Face CLI
+
 ### Per project
 
 Install these without `-g`, in the projects named.
