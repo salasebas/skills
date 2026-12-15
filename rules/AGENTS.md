@@ -41,7 +41,7 @@ alwaysApply: true
 - Before you write, change, or review code, load the skill for its language: `rust-best-practices`, `typescript-development`, `python-development`, or `golang-development`.
 - Before you write or change UI, load `web-design-guidelines`, `good-css` for any styles (CSS files, Tailwind classes, inline styles), and `vercel-react-best-practices` for React or Next.js code.
 - When you create a React component or change its props, load `vercel-composition-patterns`.
-- To design a page or screen, or to critique, audit, or polish one, use `impeccable`.
+- To design a page or screen, or to critique, audit, or polish one, use `impeccable` unless the user or project selects a different design skill.
 - When you style surfaces or icons (radius, shadows, optical alignment), load `better-ui`; for text, `better-typography`; for colors and tokens, `better-colors`.
 - For interaction and component behavior details that no specialized skill covers, load `emil-design-eng`.
 - When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
