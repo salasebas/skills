@@ -19,10 +19,6 @@ alwaysApply: true
 - Prefer existing dependencies. Add a maintained library when it improves reliability or simplifies the solution.
 - For integrations and nontrivial designs, study the official docs and established projects. Name the sources and explain what fits.
 
-## UI
-- Before UI work, read the project's `DESIGN.md` or similar design files (a design system, tokens, a style guide) when they exist, and take colors, typography, spacing and component styles from them. When the project has none, offer to write one with `impeccable document`.
-- Before editing UI, load `ui-diff` to capture the baseline and verify the result.
-
 ## Browser
 - Use `agent-browser` for every browser task, over built-in browser automation and other browser tools, and to read a page that a web fetch could not. Use Aside only when the user asks for it.
 - For a site behind a login, launch with `--state ~/.agent-browser/auth.json.enc`. When that login is missing or expired, ask the user to sign in to the site in Chrome, then run `agent-browser-import-logins`, which copies Chrome's logins there, encrypted, without the password manager's cookies.
@@ -39,15 +35,18 @@ alwaysApply: true
 
 ## Skills
 - Before you write, change, or review code, load the skill for its language: `rust-best-practices`, `typescript-development`, `python-development`, or `golang-development`.
-- Before you write or change UI, load `web-design-guidelines`, `good-css` for any styles (CSS files, Tailwind classes, inline styles), and `vercel-react-best-practices` for React or Next.js code.
-- When you create a React component or change its props, load `vercel-composition-patterns`.
-- To design a page or screen, or to critique, audit, or polish one, use `impeccable` unless the user or project selects a different design skill.
-- When you style surfaces or icons (radius, shadows, optical alignment), load `better-ui`; for text, `better-typography`; for colors and tokens, `better-colors`.
-- Use relevant specialized UI skills for interactions, component behavior, and motion. When none fits, load `emil-design-eng`.
-- When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 - When you write or change Playwright tests, load `playwright-best-practices`.
 - Before you write or review documentation (READMEs, guides, RFCs), read and follow `~/.agents/skills/technical-writing/SKILL.md` and `~/.agents/skills/unslop/SKILL.md`.
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
+
+### UI
+- Before UI work, read the project's design guidance, including DESIGN.md and tokens. Follow its colors, typography, spacing, and component styles.
+- For design, critique, audits, or polish, use the design skill the user or project selects. Default to `impeccable`. When using it on an existing UI without design guidance, offer `impeccable document`.
+- Before editing UI, load `ui-diff` for baseline and verification, and `web-design-guidelines` for implementation.
+- Use `good-css` for styles, including Tailwind and inline styles. Use `vercel-react-best-practices` for React or Next.js and `vercel-composition-patterns` when creating a React component or changing its props.
+- Use `better-ui` for surfaces and icons, `better-typography` for text styling, and `better-colors` for colors and tokens.
+- Use relevant specialized UI skills for interactions, component behavior, and motion. When none fits, load `emil-design-eng`.
+- When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 
 ## Review
 - Treat a review finding from any source as a hypothesis: confirm it against the code before you present it or act on it.
