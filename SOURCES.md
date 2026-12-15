@@ -84,7 +84,7 @@ These skills in `skills/` are copies of other people's work, kept here so they s
 
 | Skill | Copied from | Commit | Changes |
 | --- | --- | --- | --- |
-| `no-comments` | [`cursor/plugins`](https://github.com/cursor/plugins) | `e8d856f0273b`, `99559f2f5204` | pstack's `comment-sicko` agent moves to `references/comment-sicko.md` and a fresh-context subagent receives it. Calls to pstack's `how`, `why` and `architect` skills and its principle skills become plain instructions |
+| `no-comments` | [`cursor/plugins`](https://github.com/cursor/plugins) | `2f87c854fe3e`, `bf0c7cd80abd` | Adapt the skill and comment-sicko agent into a read-only scout and a parent that verifies and edits. Use local routing, protect required comments and Rust safety explanations, and keep unresolved constraints. |
 | `file-pr` | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | `1085050f3bae` | The description paragraph and its examples become a pointer to the `pr` skill, or to `human-writer` for a repository the user does not own, the pointer to `leaving-pr-comments`, which is not installed, is gone, the description records the alternatives ruled out, and the evidence summary and `## Alternatives` section belong to the `pr` skill's body only |
 | `full-send`, `full-stop` | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | `1a1d7b076a63` | Full send's feedback step runs `review-changes` with `loop` where upstream runs `sol-loop`. Full stop no longer triggers on a closing "Full stop." used as emphasis. Full send asks before merging a high-risk change |
 | `implement`, `implement-spec`, `spec-review` | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `a496f5513d4a` | `code-review` is renamed `spec-review`, with a description that fires only from these two skills or for a check against a ticket or spec. `implement` drops the full test suite at the end, which runs in CI |
@@ -101,4 +101,4 @@ The copies from `sammcj/agentic-coding` are under Apache-2.0, and the rest under
 
 `review-changes` is assembled from several skills. Its sources are in [`skills/review-changes/SOURCES.md`](skills/review-changes/SOURCES.md).
 
-The Comments section of [`rules/AGENTS.md`](rules/AGENTS.md) is the list of allowed comments from pstack's Comment Sicko ([`comment-sicko.md`](skills/no-comments/references/comment-sicko.md)), without the persona or the review flow.
+The Comments section of [`rules/AGENTS.md`](rules/AGENTS.md) adapts pstack's exceptions to the project rules, including Rust safety explanations.
