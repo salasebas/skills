@@ -74,6 +74,7 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 Install these without `-g`, in the projects named.
 
 - [`animate-expo`](https://github.com/emilkowalski/skills/tree/main/skills/animate-expo): Expo projects
+- [`design-taste-frontend`](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill): landing page projects where you want Taste. It can activate automatically. Keep Impeccable as the default elsewhere.
 - [`migrate-radix-to-base`](https://github.com/shadcn-ui/ui/tree/main/skills/migrate-radix-to-base): React projects on Radix UI
 - [`shadcn`](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn): projects with a `components.json`
 - [`ui-sdk`](https://github.com/vercel-labs/ui/tree/main/packages/core/skills/ui-sdk): projects that use `@ui-sdk/*`
