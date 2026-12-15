@@ -48,6 +48,7 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 - [`good-css`](https://github.com/vojtaholik/good-css/tree/main/skills/good-css)
 - [`impeccable`](https://github.com/pbakaus/impeccable/tree/main/.agents/skills/impeccable)
 - [`improve-animations`](https://github.com/emilkowalski/skills/tree/main/skills/improve-animations)
+- [`interrupt-ui`](https://github.com/emilkowalski/skills/tree/main/skills/interrupt-ui)
 - [`learn-taste`](https://github.com/emilkowalski/skills/tree/main/skills/learn-taste)
 - [`mobile-native`](https://github.com/emilkowalski/skills/tree/main/skills/mobile-native)
 - [`motion`](https://github.com/motiondivision/ai-kit/tree/main/plugins/motion/skills/motion)
