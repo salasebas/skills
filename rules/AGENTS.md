@@ -43,7 +43,7 @@ alwaysApply: true
 - When you create a React component or change its props, load `vercel-composition-patterns`.
 - To design a page or screen, or to critique, audit, or polish one, use `impeccable` unless the user or project selects a different design skill.
 - When you style surfaces or icons (radius, shadows, optical alignment), load `better-ui`; for text, `better-typography`; for colors and tokens, `better-colors`.
-- For interaction and component behavior details that no specialized skill covers, load `emil-design-eng`.
+- Use relevant specialized UI skills for interactions, component behavior, and motion. When none fits, load `emil-design-eng`.
 - When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 - When you write or change Playwright tests, load `playwright-best-practices`.
 - Before you write or review documentation (READMEs, guides, RFCs), read and follow `~/.agents/skills/technical-writing/SKILL.md` and `~/.agents/skills/unslop/SKILL.md`.
