@@ -48,6 +48,7 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 - [`good-css`](https://github.com/vojtaholik/good-css/tree/main/skills/good-css)
 - [`impeccable`](https://github.com/pbakaus/impeccable/tree/main/.agents/skills/impeccable)
 - [`improve-animations`](https://github.com/emilkowalski/skills/tree/main/skills/improve-animations)
+- [`interrupt-ui`](https://github.com/emilkowalski/skills/tree/main/skills/interrupt-ui)
 - [`learn-taste`](https://github.com/emilkowalski/skills/tree/main/skills/learn-taste)
 - [`mobile-native`](https://github.com/emilkowalski/skills/tree/main/skills/mobile-native)
 - [`motion`](https://github.com/motiondivision/ai-kit/tree/main/plugins/motion/skills/motion)
@@ -74,6 +75,7 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 Install these without `-g`, in the projects named.
 
 - [`animate-expo`](https://github.com/emilkowalski/skills/tree/main/skills/animate-expo): Expo projects
+- [`design-taste-frontend`](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill): landing page projects where you want Taste. It can activate automatically. Keep Impeccable as the default elsewhere.
 - [`migrate-radix-to-base`](https://github.com/shadcn-ui/ui/tree/main/skills/migrate-radix-to-base): React projects on Radix UI
 - [`shadcn`](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn): projects with a `components.json`
 - [`ui-sdk`](https://github.com/vercel-labs/ui/tree/main/packages/core/skills/ui-sdk): projects that use `@ui-sdk/*`
@@ -84,7 +86,7 @@ These skills in `skills/` are copies of other people's work, kept here so they s
 
 | Skill | Copied from | Commit | Changes |
 | --- | --- | --- | --- |
-| `no-comments` | [`cursor/plugins`](https://github.com/cursor/plugins) | `2f87c854fe3e`, `bf0c7cd80abd` | Adapt the skill and comment-sicko agent into a read-only scout and a parent that verifies and edits. Apply global and project rules with a standalone fallback. Use local routing, protect required comments and Rust safety explanations, and keep unresolved constraints. |
+| `no-comments` | [`cursor/plugins`](https://github.com/cursor/plugins) | `2f87c854fe3e`, `bf0c7cd80abd` | Adapt the skill and comment-sicko agent into a read-only scout and a parent that verifies and edits. Use local routing, protect required comments and Rust safety explanations, and keep unresolved constraints. |
 | `file-pr` | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | `1085050f3bae` | The description paragraph and its examples become a pointer to the `pr` skill, or to `human-writer` for a repository the user does not own, the pointer to `leaving-pr-comments`, which is not installed, is gone, the description records the alternatives ruled out, and the evidence summary and `## Alternatives` section belong to the `pr` skill's body only |
 | `full-send`, `full-stop` | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | `1a1d7b076a63` | Full send's feedback step runs `review-changes` with `loop` where upstream runs `sol-loop`. Full stop no longer triggers on a closing "Full stop." used as emphasis. Full send asks before merging a high-risk change |
 | `implement`, `implement-spec`, `spec-review` | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `4cf254eb8ad1` | Route ticket and spec checks to `spec-review` (upstream `code-review`). Pass the starting commit, include local files, verify findings, keep coupled work together, and post reports only on request. Leave the full suite to CI. |

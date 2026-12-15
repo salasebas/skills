@@ -65,7 +65,7 @@ alwaysApply: true
 - Keep regression tests. Before merging or removing a test, name the test that still catches the same failure.
 
 ## Comments
-- Explain code we control through names, types, and structure. Add comments only for legal notices, public API contracts, required directives (including `// prettier-ignore`), or external constraints the code cannot express. Link the relevant issue or RFC when useful.
+- Use names, types, and structure to explain code we control. Reserve comments for legal notices, public API contracts, `// prettier-ignore`, and external constraints the code cannot express. Include issue or RFC links only for those constraints. When unsure, omit the comment.
 - Explain why each Rust `unsafe` block is sound in a `// SAFETY:` comment.
 - Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
