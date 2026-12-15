@@ -16,9 +16,11 @@ Check the tests the change adds, changes or removes, and the existing tests of t
 
 Length, assertion count, coverage and mutation scores point where to look; they are never findings or quotas by themselves. No ratio of unit, integration and end-to-end tests is the right one.
 
+Choose evidence that fits the failure. Check a user flow through its public entry point, an invariant across inputs, or compatibility against an independent reference where behavior must match. A missing test style alone is not a finding.
+
 ## Severity
 
-A wrong oracle that hides a real bug is Must fix. A mock that skips the behavior under test and proven duplication are Should fix.
+A wrong oracle that hides a real bug is Must fix. A mock that skips the behavior under test is Should fix. Duplication alone is Nice to have.
 
 A missing test is Should fix only when it protects a named regression or a required contract, the finding says why existing assertions would miss it, and the smallest assertion that catches it is clear. Prefer extending the test that owns the case. Anything else is Nice to have. Splitting a test needs a concrete loss of diagnostic value; length and assertion count are not one.
 

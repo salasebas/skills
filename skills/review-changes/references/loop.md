@@ -1,72 +1,35 @@
 # Loop
 
-Use a reviewer to review your code in a loop.
+Use the same [scope](../SKILL.md#scope) and base for every round.
+Record the initial diff size and run the relevant checks. Keep the reviewed
+revision distinct from later edits.
 
-Make the fewest changes that fix each finding at its root cause. Be careful
-of scope creep and don't be scared to push back.
+Start a fresh [reviewer](../SKILL.md#reviewer) for the whole change.
+[Validate](../SKILL.md#validate-and-report) the findings yourself.
 
-## Budget
+1. Fix confirmed Must fix and Should fix findings in scope. Prove each
+   fix with a reproduction or focused check. Keep a permanent test when
+   it protects a distinct regression or contract. Leave optional cleanup
+   out of the loop.
+2. Rerun affected checks. Compare the diff size with the starting point.
+   If fixes expand the scope, stop and explain the tradeoff.
+3. Request another round only for unresolved or disputed blockers or behavior
+   changes since review. Send the original scope, changes since the last
+   pass, and prior IDs with fixes or objections and evidence. Use a fresh reviewer each round. Review only
+   those changes and unresolved IDs. Mark each as resolved or still open.
 
-- Default: 3 rounds total. Round 1 is full. Later rounds check only
-  changed code and open findings.
-- Extend to 5 only for security, permissions, auth, data loss, or
-  state/concurrency, while a Must fix or Should fix stays open with evidence. Or when
-  the user asks.
-- Stop when no validated Must fix or Should fix remains. Optional tests, fixture
-  cleanup, style, declined findings, comment, doc, or format-only fixes, and
-  deleting or trimming low-value tests need no new round.
-- One reviewer only. The reviewer must not start subagents or reviewers.
-- Keep a ledger. Per round: model and verdict. Per finding: id, what it is
-  in a few words, validated severity, and outcome (`fixed`, `declined`,
-  `disproved`, or `unverified`) with its reason. When your severity differs
-  from the reviewer's, give both and say why in one sentence. Never guess it.
+## Stop conditions
 
-## 1. Scope
+- Stop on approval of the current behavior with no confirmed blockers.
+  Cosmetic edits need no new round. Recheck changes to instructions that affect behavior.
+- Allow three rounds total. Extend to five for unresolved security, auth,
+  permission, data loss, or concurrency risks, or at the user's request.
+- Stop if a dispute persists across two rounds or two consecutive rounds
+  find blockers introduced by the preceding fixes. Show the evidence
+  and recommend a change that addresses the cause.
+- A failed review, missing approval, or exhausted budget leaves the work
+  unapproved. Report the remaining decision to the user.
 
-Find the scope as in [Scope](../SKILL.md#scope). Use one diff command all rounds. Do not send code this change breaks.
-
-## 2. Start the reviewer
-
-Start one every round as in [Reviewer](../SKILL.md#reviewer).
-
-## 3. Answer findings
-
-Check each finding and its severity yourself, as in
-[Validate](../SKILL.md#validate).
-
-- Agree: root-cause fix, least code. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened and prove the fix (repro,
-  throwaway test, or runtime check). Commit a permanent test only if it
-  clears the repo's testing bar; delete throwaway repro tests after
-  verifying. Never add tests to satisfy a Nice to have or optional suggestion.
-- Disagree: say why, with evidence (file:line, test, output).
-- Out of scope or Nice to have: decline in one line. List as follow-up.
-
-Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
-review grew the diff, cut first. Do not agree just to end the loop.
-
-## 4. Next round
-
-Start one only if budget remains, the loop is not chasing (see 5), and one of
-these holds: a validated Must fix or Should fix is open, behavior code
-changed, or approval does not cover the current behavior diff. Send the brief,
-the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
-diff, and the change since last round. Tell the reviewer: open ids and changed code only.
-Mark each old id `resolved` or `still open: <reason>`.
-
-## 5. Stop and ship
-
-Agreed: APPROVE on the current behavior diff, no Must fix or Should fix open,
-no concern of your own. Stuck: an item stays disputed after two replies,
-or budget ends. Show both sides in 2-3 lines each. The user decides.
-Budget end is not approval.
-
-Chasing: two rounds in a row found a Must fix or Should fix in code the
-previous fix added. Stop patching. Show the user those findings with the
-fixes they landed in, and propose a design that removes the whole class of
-case. The user decides.
-
-Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR.
-
-Report: the ledger, and whether you pushed. Fixes made after the last round have not been reviewed: say so, and never present them as reviewed.
+Push only after approval and only when requested. Report each round's model
+and verdict, each finding's ID, validated severity, outcome and reason,
+any edits after review, and whether you pushed.
