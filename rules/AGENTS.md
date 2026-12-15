@@ -76,18 +76,11 @@ alwaysApply: true
 - Before writing `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, or a similar suppression, look up the rule. If it catches real bugs or protects correctness or safety, fix the code instead.
 
 ## Subagents
-- Delegate on request, when required, or when independent work justifies the cost. Keep changes to shared files, interfaces, or state with one owner.
-- Give each agent fresh context and a self-contained task with scope, constraints, and expected output. Keep pushes, deletions, and other destructive actions with the main agent.
-- Only the user can override these defaults or request Persistent. In Codex, use the newest stable model in the chosen family unless a version is specified. Ask before substituting an unavailable model or effort.
-
-| Role | Claude Code | Codex |
-| --- | --- | --- |
-| Fetch facts, read-only | Haiku high | Sol low |
-| Investigate, read-only | Sonnet high | Sol medium, Astra medium across systems |
-| Implement | Opus high | Astra medium |
-
-- For security fixes or subtle bugs, use Opus xhigh or Astra high. Also use Opus xhigh for work over 30 minutes and Astra high across systems. Reserve Astra xhigh for hard-to-reverse architecture decisions.
-- For read-only review or validation, use the strongest available alternative to the session model at high effort. Prefer another family among peers. If none exists, review locally and say so.
+- Delegate independent work when it improves speed or quality.
+- Give each subagent fresh context, a focused task, and a clear expected result.
+- Unless the user or skill specifies otherwise, use Sol in Codex or Sonnet in Claude Code for straightforward research and retrieval. For other work, inherit the session model and effort.
+- Keep changes to shared files or interfaces with one owner.
+- Keep pushes, deletions, and other destructive operations with the main agent.
 
 ## Replies
 - Answer briefly unless the user or skill asks for a specific format. Link the work and flag decisions that affect the user, tradeoffs, and anything you could not verify.
