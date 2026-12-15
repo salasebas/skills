@@ -1,8 +1,34 @@
 # Sources
 
-`review-changes` is assembled from upstream review skills. The upstream authors maintain the wording; this skill keeps their sentences and cuts by deleting, not rewording. Agents do not need this file to run the skill.
+## Current workflow
 
-## Pinned upstream files
+The coordinator owns scope, validation, reporting, and publication.
+[The brief](references/reviewer.md) is local wording. A reviewer gets
+that brief without the coordinator instructions or the full test audit.
+Check rules at the base revision so a patch cannot waive its own checks.
+See [Anthropic on verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/).
+
+[Loop](references/loop.md) adapts [sol-loop](https://github.com/t3dotgg/tstack/blob/b4260d887cf2/skills/sol-loop/SKILL.md).
+Keep the round limits, fresh reviews of changed behavior, evidence for
+disagreements, and the local stop rule for regressions in successive fixes.
+Optional cleanup does not trigger a round. [Tests reviewer](references/tests.md)
+still works without the global rules.
+
+A December 2026 comparison used Opus 5.5 at high effort on six historical
+regressions. The short Sol prompt found four. The previous workflow found
+three and partially identified a fourth, but caught both planted rule
+violations. One run per case cannot establish a winner. The comparison
+did not test this brief or repair loops.
+
+## Previous workflow and attribution
+
+The following notes record the [previous version](https://github.com/salasebas/skills/tree/e1169c1/skills/review-changes),
+including its original file names, pinned sources, experiments, and licenses.
+Its copy instructions apply to that version only. For the current version,
+compare upstream changes against the local brief, loop, and audit separately.
+Keep only changes that address a demonstrated failure.
+
+### Pinned upstream files
 
 Each row is one upstream file, the commit that last changed it when it was copied, and where its text lives here.
 
@@ -17,7 +43,7 @@ Each row is one upstream file, the commit that last changed it when it was copie
 | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) `skills/sol-loop/SKILL.md` | `1a1d7b076a63` (2026-12-05) | `references/loop.md` | MIT, Copyright (c) 2026 Theo Browne |
 | [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) `plugins/code-review/commands/code-review.md` | `c905cd8fec34` (2026-10-26) | `SKILL.md`, `references/bugs.md`, `references/instructions.md` | Apache-2.0, see [`LICENSES/Apache-2.0.txt`](../../LICENSES/Apache-2.0.txt) |
 
-## What each part takes
+### What each part takes
 
 | Part | Upstream |
 | --- | --- |
@@ -30,7 +56,7 @@ Each row is one upstream file, the commit that last changed it when it was copie
 | `references/bugs.md`: the line on linters; `references/instructions.md`: opening; `references/post-to-github.md`: the bullets | `/code-review` |
 | `references/instructions.md`: the presumptive-blocker line | `thermo-nuclear-code-quality-review` |
 
-## Local edits
+### Local edits
 
 These are the only places where the text differs from upstream, beyond deleted sentences. Reapply them after every update and add no others.
 
@@ -60,15 +86,15 @@ Issue #80 lists further studies (Hamidi et al., Yoshimoto et al., NIST) with the
 
 Left out of the cut on purpose, for size: thermos's "Over-reporting" second sentence.
 
-## Quality rules in AGENTS.md
+### Quality rules in AGENTS.md
 
 Standards 0 to 6 of `thermo-nuclear-code-quality-review`, and gstack's "Enum & Value Completeness" as a rule for writing code, live in the "Code quality" section of this repo's [`rules/AGENTS.md`](../../rules/AGENTS.md), in that file's words: they apply whenever code is written, not only when it is reviewed. The structure reviewer became the instructions reviewer (`references/instructions.md`): like the `CLAUDE.md` compliance agents of Anthropic's `/code-review`, it checks the change against the loaded `AGENTS.md` and `CLAUDE.md`, code-quality rules included, and keeps the remedies and the presumptive-blocker line. Its opening is `/code-review`'s wording with `CLAUDE.md` read as the instruction files, and the global instructions added, since they apply to every path. Standard 7, on sequential orchestration and non-atomic updates, is dropped: it is system design more than everyday code, and the bugs reviewer covers half-applied state. The type rules of standard 5 are in the language skills (`typescript-development`, `python-development`); only its rule against silent fallbacks is in `AGENTS.md`. Anthropic's `/code-review` works the same way: it flags quality only when `CLAUDE.md` asks for it.
 
-## Convergence
+### Convergence
 
 Step 5's one finding per class of bug comes from the Claude Code team's [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/) (2026-10-15), written in this repo's words. The same post caps review at three rounds and re-reviews only the diff after the first, as `sol-loop` does: the team saw an agent author and an agent reviewer run more than fifty rounds on one pull request, and about 59% of what the reviewer kept flagging was code it had already seen on the first pass.
 
-## Loop changes from #104
+### Loop changes from #104
 
 [#104](https://github.com/salasebas/skills/issues/104) comes from seven `better-auth-rb` pull requests (#302 to #309) reviewed in loop mode on 2026-11-25: 14 rounds with Claude Opus 5.5 and 30 with GPT-6.2 Astra, one model after the other. Written for this repo:
 
@@ -77,7 +103,7 @@ Step 5's one finding per class of bug comes from the Claude Code team's [How the
 - "Chasing" in `references/loop.md` stops a loop whose fixes keep producing the next finding, and "Next round" starts none while it holds. On #309, five of the second reviewer's six later findings were in code the fix before had added, and the budget ended with two open.
 - The ledger records each round's model and verdict, and each finding with what it is and its outcome, and it is the report, because the per-round data had to be read out of reviewer transcripts. Minutes, the reviewer's severity when it matches yours, the status column, and the diff size were dropped: a coordinator cannot time a delegated round, and the rest repeated the outcome or added no decision for the user.
 
-## Left out on purpose
+### Left out on purpose
 
 - From `code-review-and-quality`: the five review axes and their question lists, tests first, verify the verification, change sizing, dead code hygiene, dependency discipline, the multi-model review pattern, review speed, handling disagreements, change descriptions, the severity prefix table, the review checklist, common rationalisations, red flags, and the `references/` checklists. See "Why the reviewers are short".
 - From `thermo-nuclear-code-quality-review`: the primary questions, the list of what to flag, the list of preferred remedies, and the review tone phrases. Its standards and the Approval Bar list moved out: see "Quality rules in AGENTS.md".
@@ -86,7 +112,7 @@ Step 5's one finding per class of bug comes from the Claude Code team's [How the
 - From gstack `review/checklist.md`: "Enum & Value Completeness" and "Gate Integrity". A blinded ablation on 2026-12-08 (Claude Sonnet, three runs per condition, a planted change with a new enum value missed by an unchanged consumer, and a skipped test hiding a bug) found both defects in 3 of 3 runs with no skill at all. Under the rule registered before the runs, text whose target the model already catches without it is deleted. Restore a section with a case where the model misses its target without it.
 - From Anthropic's `/security-review`, a `references/security.md` was tried and dropped: see the comparison under "Why the review does not delegate".
 
-## Why the reviewers are short
+### Why the reviewers are short
 
 The question lists and checklists were removed after two comparisons on merged pull requests, run on 2026-10-10 with one reviewer per variant and no repeats. Each finding was checked against the code afterwards.
 
@@ -99,7 +125,7 @@ Each variant found one real defect the other missed, which is within the noise b
 
 The structure reviewer in round 1 carried three of the eight code-quality standards; round 2 used all eight.
 
-## Why the review does not delegate
+### Why the review does not delegate
 
 `thermos` launches each reviewer as a subagent. This skill reviews in the session that was asked for the review. A session that wrote the change starts one reviewer subagent: see "Reviewer" in `SKILL.md`.
 
@@ -133,11 +159,11 @@ The reviewer prefers another model after a run on 2026-10-29 in T3 Code: three m
 
 The split into a shared `SKILL.md` and reference files ran on 2026-10-30 and 2026-10-31 in T3 Code: two merged `compitienda` pull requests (#1754, authorization, and #1985, inventory), one run per model and variant, Grok 4.7 Fast and Gemini 3.8 Flash at high effort. Findings were confirmed by reading the code at the pull request's head. The new variant then also carried a `references/security.md` copied from Anthropic's `/security-review`, loaded for #1754. On #1985 the new variant did at least as well as the old one. On #1754, where that file loaded, both models reported less than with the old skill, and the file added no finding. Its goal is high confidence and little noise, which may carry over to the rest of the review, so it is out. One run per cell: this does not prove the file hurts, only that it earned no place. Gemini's first runs came after this skill had cut upstream's thoroughness lines. Those lines are back because they are upstream's text, not because the rerun proved them.
 
-## Reviewer model
+### Reviewer model
 
 From [#81](https://github.com/salasebas/skills/issues/81): capability first, then independence. The old order, another vendor first, could pick a weaker reviewer only because its vendor differed, while the 2026-10-29 run above had the most capable reviewer find the most problems. Another model family breaks ties among comparable models. With no other model, a second copy of the session's model adds no independence, so the session reviews and says so. The rule names no model, so it does not go stale with the catalog; the reviewer line in `rules/AGENTS.md` says the same.
 
-## How to update from upstream
+### How to update from upstream
 
 1. For each row of "Pinned upstream files", get the commit that last changed the file:
 

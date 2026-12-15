@@ -6,12 +6,12 @@ disable-model-invocation: true
 
 Implement the work described by the user in the spec or tickets.
 
-If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
-Call the Skill tool with "tdd" where possible, at pre-agreed seams.
+Record the starting commit and any existing edits before changing files.
 
-Run typechecking regularly and single test files regularly.
+Use `tdd` where possible at pre-agreed seams. Run type checks and focused tests as you work. Leave the full suite to CI unless requested.
 
-Once done, call the Skill tool with "spec-review" to review the work.
+Commit only your work to the current branch.
 
-Commit your work to the current branch.
+Run `spec-review` from the starting commit against the ticket and its spec. Exclude unrelated local edits. Verify findings, rerun affected checks, and commit fixes on top.
