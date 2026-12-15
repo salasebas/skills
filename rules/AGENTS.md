@@ -28,7 +28,7 @@ alwaysApply: true
 - For a site behind a login, launch with `--state ~/.agent-browser/auth.json.enc`. When that login is missing or expired, ask the user to sign in to the site in Chrome, then run `agent-browser-import-logins`, which copies Chrome's logins there, encrypted, without the password manager's cookies.
 
 ## Dev servers
-- In Claude Code on macOS, start a process that must outlive your turn, such as a dev server, as a launchd job, because Claude Code kills the processes its Bash calls started (anthropics/claude-code#88071): `launchctl submit -l <label> -o <log> -e <log> -- /bin/sh -c "cd <dir> && exec <command>"`. Use absolute binary paths, because the job does not get your shell's `PATH`. Stop it with `launchctl remove <label>`.
+- In Claude Code on macOS, run ordinary dev servers as background tasks. Use `launchd` with absolute paths when a server must survive session exit or idle cleanup under critical memory pressure. Report how to stop the job with `launchctl remove <label>`.
 
 ## Code quality
 - Prefer fewer branches, modes, and layers when behavior can stay the same.
