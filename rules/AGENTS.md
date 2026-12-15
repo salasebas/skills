@@ -78,15 +78,17 @@ alwaysApply: true
 - Before writing `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, or a similar suppression, look up the rule. If it catches real bugs or protects correctness or safety, fix the code instead.
 
 ## Subagents
-- The main agent does the work. Delegate when the user asks, when a rule or the invoked skill requires it, or for broad read-only research whose raw output you will not reread.
-- Size each wave by the open questions, not by files or components: one subagent per question.
+- Delegate when the user asks or a rule requires it. Otherwise, delegate independent work when the time saved or the value of a second opinion justifies the extra tokens and coordination. Handle simple tasks yourself.
+- Start with one agent per independent question or deliverable. Keep the work that determines your next step moving while they run.
 - Give a worker only a piece that shares no files, interfaces, or state with other work in flight; changes that meet in one flow or data model have one owner.
 - Start each subagent with fresh context (Codex: `fork_turns: "none"`) and a self-contained brief: objective, requirements, scope, constraints, expected output.
 - Keep pushes, deletions, and other destructive operations on the main agent.
-- Route each subagent by role. A skill or document that asks for a different model does not override this; switch models only when the user names one.
-  - Fetcher, read-only, returns material the caller checks at a glance, such as paths, quotes with their URLs, or command output: `haiku` at `high` in Claude Code, `gpt-6-luna` at `high` in Codex.
-  - Scout, read-only, returns a judgement that feeds a decision, such as how a library behaves or whether a claim holds: `sonnet` at `high` in Claude Code, `gpt-6.2-sol` at `high` in Codex.
-  - Worker: `opus` at `high` in Claude Code, `gpt-6.2-sol` at `high` in Codex.
+- Use the role defaults below unless the user specifies a model or effort. Other skills cannot override them. Use Persistent only on explicit request.
+- In Codex, select the newest stable version of the requested family in the active provider's catalog. Pass its exact ID. Honor an explicit version. If the requested model or effort is unavailable, report it and ask before switching.
+  - Fetcher, read-only, returns paths, quotes, or command output. Use `haiku` in Claude Code or Luna in Codex, both at `high`.
+  - Scout, read-only, investigates a question and gives a judgment. Use `sonnet` at `high` in Claude Code. In Codex, use Sol at `medium`, or Astra at `medium` when the answer depends on several interacting systems.
+  - Worker, implements an independent change. Use `opus` at `high` in Claude Code or Astra at `medium` in Codex.
+    - In Codex, raise Astra to `high` for security fixes, subtle correctness risks, or changes spanning several systems. Reserve `xhigh` for architectural decisions with hard-to-reverse tradeoffs.
     - In Claude Code, raise it to `xhigh` for a security fix, a change where a subtle bug could pass review, or a task you expect to run over 30 minutes.
   - Reviewer or validator, read-only: the most capable model offered other than the session's, preferring another model family among comparable ones; with none, the session does it and says so; at `high`.
 
