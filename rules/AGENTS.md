@@ -65,15 +65,9 @@ alwaysApply: true
 - Keep regression tests. Before merging or removing a test, name the test that still catches the same failure.
 
 ## Comments
-- Code carries only these comments:
-  - Legal or license headers.
-  - Non-obvious behavior forced by an external dependency, platform, vendor, or protocol we cannot reshape. Surprises in our own code get a rename, extract, type, or rearchitecture that makes the behavior obvious without prose.
-  - `// prettier-ignore`. Lint suppressions survive only when their rule is faulty, pedantic, or style-only.
-  - Doc comments that define a public API contract.
-  - `// SAFETY:` on each `unsafe` block, stating why its invariants hold.
-  - Issue or RFC links that explain a constraint code cannot express.
-- When you are not sure an exception applies, leave the comment out.
-- Before writing `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, or a similar suppression, look up the rule. If it catches real bugs or protects correctness or safety, fix the code instead.
+- Explain code we control through names, types, and structure. Add comments only for legal notices, public API contracts, required directives (including `// prettier-ignore`), or external constraints the code cannot express. Link the relevant issue or RFC when useful.
+- Explain why each Rust `unsafe` block is sound in a `// SAFETY:` comment.
+- Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
 - Delegate when the user asks or a rule requires it. Otherwise, delegate independent work when the time saved or the value of a second opinion justifies the extra tokens and coordination. Handle simple tasks yourself.
