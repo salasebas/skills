@@ -1,22 +1,32 @@
 # Tests reviewer
 
-A test earns its upkeep when it catches a failure no other test catches, against an oracle (the source of its expected result) that is not the code it tests. Judge every test in scope by that. Zero findings is a valid result; the number of tests removed measures nothing.
-
-Check the tests the change adds, changes or removes, and the existing tests of the behavior it changes. Read nearby tests as needed to validate a finding. In a [tests audit](../SKILL.md#tests-audit), check every selected test. Apply the test rules in the project's `AGENTS.md` or `CLAUDE.md` too, when it has them.
+Apply the global and project test rules. Check added, changed, and removed
+tests and existing coverage of changed behavior. In a [tests audit](../SKILL.md#tests-audit),
+check every selected test. Zero findings is a valid result.
 
 ## Checks
 
-1. **Oracle.** Name what each case protects and where its expected result comes from: a requirement, a public contract, an invariant, or a reference the code must match. An expected value copied from the code's output, or computed with the helper the code uses, makes the test tautological: it proves only that the code equals itself. Getters, constants and pass-throughs tested alone are tautological too. A characterization test is sound when keeping today's behavior is the stated goal.
-2. **Assertion.** The assertion must observe the result the test claims: the return value, the error, the side effect, the stored record, the resource limit. A helper that drops the return value cannot prove it. A test that asserts its own setup, or that a mock received what the code passed it, cannot fail.
-3. **Red.** A new or changed test needs evidence that it goes red without the fix: a failing run in the PR, check output, or a fix commit it would have caught. A syntax, import or setup failure is the wrong red. Missing evidence goes under `Not checked`; it does not make the test bad.
-4. **Mocks.** Name the real interaction each mock or fake skips. When it skips the part the test claims to check, propose a test that reaches the real part. A fake for a third-party service at its boundary is correct.
-5. **Level.** When the change touches a flow a user or client runs (sign-in, checkout, a CLI command, a public library call) and no test enters where that client does, flag it. When a pure rule (rounding, time zones, parsing) is tested only through a slow outer layer that hides its edge cases, flag that. The level alone is never a finding.
-6. **Duplication.** Compare look-alike tests by starting state, input class, entry point, asserted outcome and failure signal. Tests that differ in any of these protect different things, even when they share a helper, lines or a name. Table rows that reach the same rule and assert the same outcome are duplicates, and a dependency's own input matrix belongs to the dependency's tests.
-7. **Removal.** For each removed test or loosened assertion, name the test that still covers it. Keep regression tests of fixed bugs, entry-point wiring, error paths, state changes, and allocation or performance checks that protect a stated requirement.
-
-Length, assertion count, coverage and mutation scores point where to look; they are never findings or quotas by themselves. No ratio of unit, integration and end-to-end tests is the right one.
-
-Choose evidence that fits the failure. Check a user flow through its public entry point, an invariant across inputs, or compatibility against an independent reference where behavior must match. A missing test style alone is not a finding.
+1. **Expected result.** Identify the failure and the independent source of
+   the expectation. Use a requirement, public contract, or invariant.
+   For compatibility, compare with a trusted implementation or release
+   only where behavior must stay the same.
+2. **Assertion.** Trace a wrong result to the assertion that should fail.
+   Look for tests that repeat the implementation, assert their own setup,
+   or discard the result. Check what each fake bypasses.
+3. **Evidence.** Look for a run or commit showing the test would catch
+   the bug. Ignore unrelated setup failures. Record missing evidence
+   under `Not checked`.
+4. **Coverage.** For user flows, trace the public entry point through real
+   project dependencies. Fake external services at their boundaries.
+   For pure rules, check boundaries directly. Consider property tests for
+   invariants and differential tests for compatibility. Report the failure
+   a check misses. Test style, length, and coverage scores alone prove little.
+5. **Changes.** For a changed expectation, look for a changed requirement
+   or evidence the old expectation was wrong. Check each removed test or
+   weakened assertion for lost protection. Preserve regression cases.
+6. **Duplication.** Identify the failure each row can catch. Two inputs
+   with the same expected result may expose different bugs. Check the
+   evidence below before proposing a removal.
 
 ## Severity
 
