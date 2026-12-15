@@ -77,7 +77,7 @@ alwaysApply: true
 
 ## Subagents
 - Delegate on request, when required, or when independent work justifies the cost. Keep changes to shared files, interfaces, or state with one owner.
-- Give each agent fresh context and a self-contained task with scope, constraints, and expected output. Keep pushes and destructive actions with the main agent.
+- Give each agent fresh context and a self-contained task with scope, constraints, and expected output. Keep pushes, deletions, and other destructive actions with the main agent.
 - Only the user can override these defaults or request Persistent. In Codex, use the newest stable model in the chosen family unless a version is specified. Ask before substituting an unavailable model or effort.
 
 | Role | Claude Code | Codex |
