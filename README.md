@@ -29,6 +29,7 @@ The whole setup, with the rules and the other skills: ask your agent to set up `
 - **[rust-best-practices](./skills/rust-best-practices/SKILL.md)**: Rust rules: ownership, API design, errors, crates, docs, and tests.
 - **[golang-development](./skills/golang-development/SKILL.md)**: Go conventions and testing.
 - **[web-design-guidelines](./skills/web-design-guidelines/SKILL.md)**: Vercel's UI rules while you build, and a review when you ask for one.
+- **[ui-diff](./skills/ui-diff/SKILL.md)** captures the running UI before and after a change and records interactions.
 - **[human-writer](./skills/human-writer/SKILL.md)**: Rewrite text so it reads like a person wrote it. Run `/human-writer`.
 - **[no-comments](./skills/no-comments/SKILL.md)**: Remove the comments from a diff and fix the code they excused. Run `/no-comments`.
 
