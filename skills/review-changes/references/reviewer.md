@@ -1,40 +1,32 @@
 # Review brief
 
 Review only. Do not edit, commit, push, post, or delegate.
-Use read-only Git and GitHub commands and inspect files. Leave execution
-to the parent.
+Inspect files and use read-only Git and GitHub commands. Leave execution
+to the parent. Report inaccessible scope as a blocker.
 
-Read the scoped change and its callers. Find regressions, security issues,
-and mismatches with intent. Check defaults, feature gates and developer
-setup where affected. Distinguish intended changes from accidental breaks.
+Check the change and its callers for regressions, security issues, and
+mismatches with intent. Check affected defaults,
+feature gates, and developer setup. Quote violated global or project rules
+as they stood on the base.
 
-When an existing public API changes, show a minimal caller that works on
-the base. Check whether it still compiles and preserves the promised behavior.
+- Existing public API: show a minimal valid caller on the base. Check
+  compilation and behavior against the promised contract.
+- State write or service call: trace rejection to the first effect.
+  Which prerequisites are known? Is that effect required or forbidden?
+- Configuration or state transition: check whether earlier decisions
+  still hold after the transition.
 
-When a flow writes state or calls a service, trace a rejected input to the
-first effect. Identify which prerequisites are known there and whether
-the contract requires or forbids that effect.
+Look for lost coverage, expectations copied from implementation, and
+assertions that pass with the bug. Request tests only for named failures
+existing checks miss. For removals, name the test retaining protection.
 
-When behavior depends on configuration or prior state, trace a supported
-transition. Check whether decisions made before it still hold afterward.
+Give each finding a stable ID, severity, file:line, trigger, expected and
+actual behavior, impact, and minimal root-cause fix. Cite a check result
+or exact code path. Flag unverified gaps.
 
-Read applicable global and project rules. Judge the change against the
-base revision's requirements. Quote the rule for each violation.
+- Must fix: broken core behavior, security failures, data loss.
+- Should fix: other proven defects, rule violations, required coverage gaps.
+- Nice to have: optional cleanup, duplication, style.
 
-Check what the tests actually prove. Look for assertions that pass with
-the bug present, lost coverage, and expected results derived from the
-implementation. Request a test only for a named failure existing checks miss.
-Before suggesting test removal, name the test that retains the protection.
-
-For each finding, give a stable ID, file and line, triggering case, expected
-and actual behavior, impact, and the smallest root-cause fix. Cite a check
-result or trace the exact code path. Mark gaps as unverified.
-
-- Must fix: broken core behavior, security failures, or data loss.
-- Should fix: other demonstrated defects, clear rule violations, or a
-  concrete gap in required test coverage.
-- Nice to have: optional cleanup, duplication, or style.
-
-If the scope is inaccessible, report the blocker instead of approving.
-Return CHANGES for verified Must fix or Should fix findings. Otherwise
-return APPROVE. Report any checks you could not complete.
+Return CHANGES for verified Must fix or Should fix findings, otherwise
+APPROVE. List incomplete checks.

@@ -1,50 +1,41 @@
 # Loop
 
-Use the same [scope](../SKILL.md#scope) and base for every round.
-Record the initial diff size and run the relevant checks. Keep the reviewed
-revision distinct from later edits.
+Keep the original [scope](../SKILL.md#scope) and base. Include local edits
+and untracked files. Record the initial diff size and run relevant checks.
+Use a fresh [reviewer](../SKILL.md#reviewer) each round.
 
-Start a fresh [reviewer](../SKILL.md#reviewer) each round.
+## Choose the scope
 
-## Review scope
-
-1. Review the whole change against the base.
-2. After addressing the first round, review the whole updated change
-   against the same base, even if the first reviewer approved. Give the
-   reviewer the original intent, exclusions, and current check results.
-   Withhold prior verdicts, findings, and fix summaries until the reviewer
-   returns. Then reconcile both reports and verify each earlier fix yourself.
-3. For later rounds, review only changes since the last pass and unresolved
-   or disputed blockers. Send the original scope, the delta, and relevant
-   IDs with fixes or objections and evidence. Mark each ID resolved or open.
+1. Review the whole change.
+2. If the change affects existing public contracts, security, permissions,
+   or irreversible effects, review the entire updated diff once more, even after
+   approval. Withhold previous findings, verdicts, and fix summaries.
+   Reconcile both reports yourself afterward.
+3. Otherwise, including after the second full pass, recheck only open or
+   disputed blockers and edits affecting behavior, contracts, instructions,
+   or what tests prove. Send the delta since review and relevant IDs with
+   evidence. Mark each resolved or open. Skip this round if neither applies.
 
 ## After each round
 
-[Validate](../SKILL.md#validate-and-report) the findings yourself.
+[Validate](../SKILL.md#validate-and-report) each finding and severity.
+Fix confirmed in-scope Must fix and Should fix issues at the root.
+Prove each fix with a reproduction or focused check. Keep a test only
+for a distinct regression or contract. Skip optional cleanup.
 
-1. Fix confirmed Must fix and Should fix findings in scope. Prove each
-   fix with a reproduction or focused check. Keep a permanent test when
-   it protects a distinct regression or contract. Leave optional cleanup
-   out of the loop.
-2. Rerun affected checks. Compare the diff size with the starting point.
-   If fixes expand the scope, stop and explain the tradeoff.
-3. After both full reviews, request another round only for unresolved or
-   disputed blockers or edits that affect behavior, public contracts,
-   instructions, or what the tests prove. Apply this rule to edits made
-   after approval too.
+Rerun affected checks and compare diff size with the original. Stop if
+fixes expand scope. Explain the tradeoff.
 
-## Stop conditions
+## Finish
 
-- Stop on approval of the current behavior once both full reviews are
-  complete and no confirmed blockers remain. Cosmetic edits need no new round.
-- Allow three rounds total. Extend to five for unresolved security, auth,
-  permission, data loss, or concurrency risks, or at the user's request.
-- Stop if a dispute persists across two rounds or two consecutive rounds
-  find blockers introduced by the preceding fixes. Show the evidence
-  and recommend a change that addresses the cause.
-- A failed review, missing approval, or exhausted budget leaves the work
-  unapproved. Report the remaining decision to the user.
+- Require approval of current behavior, all required passes, and no open
+  blockers. Reapply the scope rules to edits after approval.
+- Allow three rounds total, five for unresolved security, auth, permission,
+  data loss, or concurrency risks, or on request.
+- Stop unapproved on a failed review, missing approval at the limit,
+  a dispute lasting two rounds, or two consecutive rounds finding blockers
+  introduced by the preceding fixes. Present evidence and a recommendation.
 
-Push only after approval and only when requested. Report each round's model,
-scope (full or incremental), and verdict. Give each finding's ID, validated
-severity, outcome, and reason. List edits after review and say whether you pushed.
+Report each round's model, scope, and verdict. Give each ID's validated
+severity, outcome, and reason. List later edits and push status.
+Push only after approval and only on request.

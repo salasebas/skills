@@ -5,67 +5,50 @@ description: Review a diff, commit, branch, or PR for regressions, rule violatio
 
 # Review changes
 
-A single pass reports findings without editing. Only `loop` applies fixes.
-Post a review only at the user's request, following [Post to GitHub](references/post-to-github.md).
+Review once, read-only. For `loop`, follow [Loop](references/loop.md) to
+review and fix. For `tests`, skip the diff and run the [tests audit](#tests-audit).
 
 ## Scope
 
-Use the requested paths and revision. Otherwise review local changes,
-including untracked files, or the last commit if the tree is clean.
+Use the requested revision and paths. Default to local changes including
+untracked files, or the last commit on a clean tree.
 
-- Use `git status --short` and `git diff HEAD` for local work,
-  `git diff --cached` for staged work, and `git show <sha>` for a commit.
-- For a branch, compare from its merge base with the target branch.
-  In a loop, include local edits and untracked files in subsequent reviews.
-- For a PR, read the description and diff with `gh pr view` and `gh pr diff`.
-  Record the head SHA. Read surrounding files at that revision.
+- Branch: diff from the merge base with the target.
+- PR: read the description and diff with `gh pr view` and `gh pr diff`.
+  Pin the head SHA for surrounding code and comments.
 
-Confirm the diff is nonempty. Capture the intent, exclusions, applicable
-rules, and existing check results. Keep unrelated edits out of scope.
+Confirm a nonempty diff. Exclude unrelated edits.
 
 ## Reviewer
 
-Review in this session unless you wrote the change, the user requests a
-reviewer, or this is a [loop](references/loop.md). In those cases start
-one fresh, read-only reviewer per round. A reviewer never delegates.
-Use T3 Code's `delegate_task` with role `review`, or native subagents outside
-T3. In Codex use `fork_turns: "none"`.
+Use the [brief](references/reviewer.md) in session. If you wrote the change,
+the user requests a reviewer, or you're looping, send it verbatim to one
+fresh reviewer per round. Include repository, scope, intent, exclusions,
+check results and gaps, applicable UI guidance, and the diff if checkouts differ.
 
-Honor the requested model and effort. Otherwise choose the most capable
-available alternative at `high`, preferring a different family among peers.
-If no alternative model exists, disclose that and review in session for a single
-pass. A loop needs a fresh reviewer, even on the same model. Report a missing requested
-model, failed run, or missing reply as a blocker.
+Use T3 `delegate_task` with role `review`, otherwise native subagents
+(Codex `fork_turns: "none"`). Honor requested models and effort. For a
+multi-model pass, send identical briefs independently.
 
-Use the [review brief](references/reviewer.md) for either route. Give the
-reviewer its exact text, the repository, scope, intent, exclusions, and
-check results, including gaps. Supply the diff if its checkout differs.
-For UI changes, include the applicable design review guidance.
-When several models are explicitly requested for a single pass, send each
-the same brief independently and validate their combined findings.
+Default to the strongest alternative at high effort. Prefer another family
+among equals. If no alternative exists, disclose it. Review single passes in
+session and loops with a fresh same-model reviewer. Missing requested
+models, failed runs, and missing replies block approval.
 
 ## Validate and report
 
-Check each finding and severity against the revision and its contract.
-If the project names a reference version, check it before calling a
-difference a bug. Report intentional upstream behavior separately.
-The parent may run focused checks in isolation when authorized. Keep the reviewed tree
-unchanged. Consult existing PR feedback after the independent pass.
-Validate those claims too and credit the source.
+Verify each finding and severity against the reviewed revision and contract.
+Check any pinned reference before calling a difference a bug. Separate
+intentional upstream behavior. Run authorized focused checks in isolation.
+After independent review, validate and credit existing PR feedback.
 
-Group confirmed findings by cause, highest impact first. Give each a stable
-ID, severity, location, trigger, consequence, evidence, and root-cause fix.
-Drop refuted claims. Put unresolved checks under `Not checked`.
-Summarize what changed and state whether to ship or which IDs need fixes.
-A review with no findings is valid.
+Group confirmed findings by cause and impact, highest first. Keep the
+brief's finding format. Put gaps under `Not checked`. Summarize the
+change and recommend shipping or list blocking IDs.
+[Post to GitHub](references/post-to-github.md) only on request.
 
 ## Tests audit
 
-For `tests` or an explicit suite audit, review in this session without a
-diff. Use [Tests reviewer](references/tests.md) on the requested scope or
-all suites by default. Include the production paths needed to check the
-assertions. Report coverage of the audit and exclusions. Stay read-only.
-
-## Loop
-
-When the user or calling skill requests a loop, follow [Loop](references/loop.md).
+Follow [Tests reviewer](references/tests.md) read-only in session.
+Inspect the requested suites (default all) and relevant production paths.
+Report coverage and exclusions.
