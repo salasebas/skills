@@ -8,6 +8,16 @@ Read the scoped change and its callers. Find regressions, security issues,
 and mismatches with intent. Check defaults, feature gates and developer
 setup where affected. Distinguish intended changes from accidental breaks.
 
+When an existing public API changes, show a minimal caller that works on
+the base. Check whether it still compiles and preserves the promised behavior.
+
+When a flow writes state or calls a service, trace a rejected input to the
+first effect. Identify which prerequisites are known there and whether
+the contract requires or forbids that effect.
+
+When behavior depends on configuration or prior state, trace a supported
+transition. Check whether decisions made before it still hold afterward.
+
 Read applicable global and project rules. Judge the change against the
 base revision's requirements. Quote the rule for each violation.
 
