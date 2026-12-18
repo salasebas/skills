@@ -1,17 +1,13 @@
 ---
 name: file-pr
-description: Use when the user asks to open or file a PR. Checks for an existing one, writes a title that says why, takes the body from the pr skill, and opens a real PR.
+description: File a concise pull request. Use when the user asks to file, open, or create a PR.
 ---
 
 # File PR
 
 Before filing, check whether a PR for this branch already exists. Review the
-full branch diff (`git diff <base>...HEAD`, usually against `origin/main`) so
-every commit matches the goal: the change plus the tests and docs that keep it
-working.
-
-Keep local anything that only served the work, such as scratch scripts,
-research notes, or one-off checks.
+diff locally against the base branch (usually `origin/main`) to make sure its
+contents match the goal.
 
 PR titles usually become commit messages, so follow the repository's title
 conventions. Look at recently merged PRs and Git history for examples. Prefer a
@@ -25,10 +21,10 @@ GOOD
 
 > ✅ perf(server): cut websocket frame size by 70%+ with gzipping
 
-Write the description with the `pr` skill. Summarize what those one-off checks
-found under its Evidence, with steps to reproduce each one. If you weighed more
-than one viable approach, add a short `## Alternatives` section: what you
-rejected and why.
+Keep scratch files local. Write the description with the `pr` skill.
+Under Evidence, include check results or before-and-after captures and
+steps to reproduce one-off checks. If you weighed viable alternatives,
+explain why you rejected them under `## Alternatives`.
 
 When the PR goes to a repository the user does not own, or the user names
 `human-writer`, write the whole description with `human-writer` instead: read
