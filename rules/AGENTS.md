@@ -56,13 +56,13 @@ alwaysApply: true
 - Define what would prove the change works. Run the relevant tests, typecheck, build, or app and report gaps. Leave the full suite to CI unless requested.
 
 ## Tests
-- Before adding a test, name the failure, the independent source of the expected result, and the gap in existing coverage. Extend the test that owns the case when possible.
+- Before adding or extending a test, name the failure, the independent source of the expected result, and the gap in existing coverage. Extend the test that owns the case when possible.
 - Choose the test that can expose the failure. Exercise a user flow end to end through its public entry point with real project dependencies. Fake only external services. Test a pure rule directly at its boundaries.
 - Use property tests for invariants across many inputs. Use differential tests for compatibility. Compare against a trusted implementation or release only where behavior must stay the same.
 - A useful test fails on the wrong behavior. Avoid assertions that repeat the implementation, echo mock inputs, or check trivial pass-throughs.
 - Test each business rule where it lives. At other entry points, cover only their own responsibilities. Add a table row only for a distinct failure.
 - Change a failing test only with evidence that its expectation is wrong or the requirement changed. Otherwise fix the code.
-- Keep regression tests. Before merging or removing a test, name the test that still catches the same failure.
+- Keep regression tests. If you merge or delete tests, drop assertions, or weaken them, first name the surviving assertion that catches the same failure.
 
 ## Comments
 - Use names, types, and structure to explain code we control. Reserve comments for legal notices, public API contracts, `// prettier-ignore`, and external constraints the code cannot express. Include issue or RFC links only for those constraints. When unsure, omit the comment.
