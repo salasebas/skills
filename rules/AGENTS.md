@@ -42,10 +42,11 @@ alwaysApply: true
 ### UI
 - Before UI work, read the project's design guidance, including DESIGN.md and tokens. Follow its colors, typography, spacing, and component styles.
 - For design, critique, audits, or polish, use the design skill the user or project selects. Default to `impeccable`. When using it on an existing UI without design guidance, offer `impeccable document`.
-- Before editing UI, load `ui-diff` for baseline and verification, and `web-design-guidelines` for implementation.
-- Use `good-css` for styles, including Tailwind and inline styles. Use `vercel-react-best-practices` for React or Next.js and `vercel-composition-patterns` when creating a React component or changing its props.
-- Use `better-ui` for surfaces and icons, `better-typography` for text styling, and `better-colors` for colors and tokens.
-- Use relevant specialized UI skills for interactions, component behavior, and motion. When none fits, load `emil-design-eng`.
+- Choose skills by what changes. A CSS edit in a React file alone needs no React skills.
+- For visual changes, load `ui-diff` before editing to capture the baseline and verify the result. Use `web-design-guidelines` for new interfaces, accessibility changes, and UI audits.
+- For CSS, Tailwind, or inline styles, use `good-css`. Add `better-ui` for surfaces or icons, `better-typography` for text styling, and `better-colors` for colors or tokens only when those change.
+- Use `vercel-react-best-practices` for React or Next.js logic and rendering. Use `vercel-composition-patterns` when creating a React component or changing its props.
+- For interaction or component behavior changes, use the relevant specialized skill. If none fits, use `emil-design-eng`.
 - When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 
 ## Review
