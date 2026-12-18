@@ -20,6 +20,7 @@ CODE_SPAN = re.compile(r"`([^`]+)`")
 INSTALLED_LINK = re.compile(r"^- \[`([^`]+)`\]\(https://")
 SKILL_PATH = re.compile(r"^~/\.agents/skills/([^/]+)/SKILL\.md$")
 NOT_SKILLS = {"AGENTS.md", "CLAUDE.md"}
+REQUIRED_SKILLS = {"babysit-pr", "pr", "tdd"}
 
 
 @dataclass(frozen=True)
@@ -107,9 +108,8 @@ def section(text: str, heading: str) -> str:
     return match.group(1) if match else ""
 
 
-def installed_skills() -> set[str]:
-    installed = section(SOURCES.read_text(), "## Installed")
-    return {m.group(1) for line in installed.splitlines() if (m := INSTALLED_LINK.match(line))}
+def listed_skills(text: str) -> set[str]:
+    return {m.group(1) for line in text.splitlines() if (m := INSTALLED_LINK.match(line))}
 
 
 def check_skill_pointers(known: set[str]) -> list[Problem]:
@@ -126,8 +126,12 @@ def check_skill_pointers(known: set[str]) -> list[Problem]:
 
 def main() -> int:
     kept = {d.name for d in SKILLS.iterdir() if d.is_dir()}
-    installed = installed_skills()
+    groups = section(SOURCES.read_text(), "## Installed")
+    installed = listed_skills(groups)
+    always = listed_skills(section(groups, "### Always"))
     problems: list[Problem] = []
+    for name in sorted(REQUIRED_SKILLS - kept - always):
+        problems.append(Problem(SOURCES, f"required skill `{name}` must be in skills/ or under Always"))
     for skill_dir in sorted(SKILLS.iterdir()):
         if skill_dir.is_dir():
             problems += check_skill(skill_dir)

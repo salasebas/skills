@@ -8,6 +8,8 @@ This repository is one person's setup for coding agents.
 | `skills/` | The skills kept here |
 | `SOURCES.md` | Everything from other people: the skills installed from their repos, and the credits for the copies in `skills/` |
 
+Run `python3 scripts/check_agent_docs.py` from the repo root to check skills, required dependencies, and links locally. CI runs the same command.
+
 ## Set up or update a machine
 
 Follow these steps when the user asks to install or update this setup. The same steps do both.
@@ -30,7 +32,7 @@ Follow these steps when the user asks to install or update this setup. The same 
    npx skills add salasebas/skills -g -s '*' -y
    ```
 
-3. Ask which groups under Installed in [`SOURCES.md`](https://github.com/salasebas/skills/blob/main/SOURCES.md) the user wants, other than Per project. The Always group is required, because skills here call `pr`, `tdd`, and `babysit-pr`. For each link in those groups, run `npx skills add <link> -g -y`.
+3. Install the Always group. It contains dependencies of the skills kept here. Ask which other groups under Installed in [`SOURCES.md`](https://github.com/salasebas/skills/blob/main/SOURCES.md) the user wants, except Per project. For each link in the required and selected groups, run `npx skills add <link> -g -y`.
 
 4. Refresh every installed skill to its source's latest version:
 
