@@ -19,7 +19,7 @@ permissions, or irreversible effects gets a second independent full pass.
 Fresh reviews found missed defects in [#1623](https://github.com/salasebas/saml-rs/pull/1623)
 and [#1622](https://github.com/salasebas/saml-rs/pull/1622). Both changed
 the reviewer model and scope. Neither isolates the effect of a second pass.
-The [benchmark](https://github.com/salasebas/skills/issues/162) remains pending.
+The [comparison of caller and rejection checks](../../experiments/review-changes-162/REPORT.md) was inconclusive. With and without those checks, Astra found both regressions and approved both controls.
 
 A December 2026 comparison used Opus 5.5 at high effort on six historical
 regressions. The short Sol prompt found four. The previous workflow found
