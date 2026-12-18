@@ -21,14 +21,12 @@ merge it.
 
 1. **Finish the change:** Create a branch if on the default branch. Make the
    smallest change that addresses the root cause.
-2. **Prove it:** Verify every change directly (repro before/after, repo checks,
-   or running the app for UI/runtime work). Delete temporary repro tests unless
-   they clear the repo's testing bar.
-3. **Review.** Run `review-changes loop` with the requested reviewer model,
-   if specified. Resolve blockers before continuing.
-4. **Open the PR.** Rebase onto the latest default branch. Recheck material
-   changes after rebasing. Use `file-pr` and attach screenshots when helpful
-   and supported.
+2. **Prepare the branch.** Commit only the task changes. Rebase onto the
+   latest default branch. Preserve unrelated local edits.
+3. **Verify locally.** Follow [Finish](../finish/SKILL.md) on the full branch
+   diff. Continue only after verification and review pass.
+4. **Open the PR.** Commit any remaining task edits. Use `file-pr` and
+   attach screenshots when helpful and supported.
 5. **Babysit to ready:** Once the PR is filed, use `babysit-pr`
    (`watch_pull_request` in T3 Code) to monitor CI and review bots. Prove any
    fixes before pushing.

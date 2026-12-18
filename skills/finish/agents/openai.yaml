@@ -1,0 +1,6 @@
+interface:
+  display_name: "Finish"
+  short_description: "Clean up, verify, and review a change locally"
+  default_prompt: "Use $finish to verify and review my local change without publishing it."
+policy:
+  allow_implicit_invocation: false
