@@ -14,8 +14,6 @@ suite audit, skip the diff and run the [tests audit](#tests-audit).
 Use the requested revision and paths. Default to local changes including
 untracked files, or the last commit on a clean tree.
 
-- Local: `git status --short` and `git diff HEAD`. For staged changes only,
-  use `git diff --cached`. For a commit, use `git show <sha>`.
 - Branch: diff from the merge base with the target.
 - PR: read the description and diff with `gh pr view` and `gh pr diff`.
   Pin the head SHA for surrounding code and comments.
@@ -36,8 +34,8 @@ and validate the combined findings.
 
 Default to the strongest alternative at high effort. Prefer another family
 among equals. If no alternative exists, disclose it and use the current
-session for a single pass or a fresh same-model reviewer for a loop. Missing requested
-models, failed runs, and missing replies block approval.
+session for a single pass or a fresh same-model reviewer for a loop.
+Missing requested models, failed runs, and missing replies block approval.
 
 ## Validate and report
 
@@ -47,7 +45,6 @@ intentional upstream behavior. The parent may run authorized focused
 checks in isolation without changing the reviewed tree.
 After independent review, validate and credit existing PR feedback.
 
-Drop refuted claims. A clean review is valid.
 Group confirmed findings by cause and impact, highest first. Keep the
 brief's finding format. Put gaps under `Not checked`. Summarize the
 change and recommend shipping or list blocking IDs.
