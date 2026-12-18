@@ -24,13 +24,16 @@ Look for lost coverage, expectations copied from implementation, and
 assertions that pass with the bug. Request tests only for named failures
 existing checks miss. For removals, name the test retaining protection.
 
+For each confirmed defect, check for the same cause elsewhere in scope.
+Group affected locations under one finding.
+
 Give each finding a stable ID, severity, file:line, trigger, expected and
 actual behavior, impact, and minimal root-cause fix. Cite a check result
 or exact code path. Flag unverified gaps.
 
 - Must fix: broken core behavior, security failures, data loss.
 - Should fix: other proven defects, rule violations, required coverage gaps.
-- Nice to have: optional cleanup, duplication, style.
+- Nice to have: optional cleanup, duplication, style. Report at most five.
 
 Return CHANGES for verified Must fix or Should fix findings, otherwise
 APPROVE. List incomplete checks.
