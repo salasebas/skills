@@ -9,7 +9,7 @@ Save each round's revision or diff for comparison.
 ## After each round
 
 [Validate](../SKILL.md#validate-and-report) findings and severity yourself.
-Fix only confirmed, in-scope Must fix and Should fix issues at the root.
+Fix only confirmed, in-scope Critical and Important issues at the root.
 Prove each fix with a reproduction or focused check. Keep a permanent test
 only for a distinct regression or contract.
 

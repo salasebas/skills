@@ -30,9 +30,9 @@ check every selected test. Zero findings is a valid result.
 
 ## Severity
 
-A wrong oracle that hides a real bug is Must fix. A mock that skips the behavior under test is Should fix. Duplication alone is Nice to have.
+A wrong oracle that hides a real bug is Critical. A mock that skips the behavior under test is Important. Duplication alone is a Nit.
 
-A missing test is Should fix only when it protects a named regression or a required contract, the finding says why existing assertions would miss it, and the smallest assertion that catches it is clear. Prefer extending the test that owns the case. Anything else is Nice to have. Splitting a test needs a concrete loss of diagnostic value; length and assertion count are not one.
+A missing test is Important only when it protects a named regression or a required contract, the finding says why existing assertions would miss it, and the smallest assertion that catches it is clear. Prefer extending the test that owns the case. Anything else is a Nit. Splitting a test needs a concrete loss of diagnostic value; length and assertion count are not one.
 
 ## Evidence for a removal
 

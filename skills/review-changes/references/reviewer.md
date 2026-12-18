@@ -31,9 +31,9 @@ Give each finding a stable ID, severity, file:line, trigger, expected and
 actual behavior, impact, and minimal root-cause fix. Cite a check result
 or exact code path. Flag unverified gaps.
 
-- Must fix: broken core behavior, security failures, data loss.
-- Should fix: other proven defects, rule violations, required coverage gaps.
-- Nice to have: optional cleanup, duplication, style. Report at most five.
+- Critical: broken core behavior, security failures, data loss.
+- Important: other proven defects, rule violations, required coverage gaps.
+- Nit: optional cleanup, duplication, style. Report at most five.
 
-Return CHANGES for verified Must fix or Should fix findings, otherwise
+Return CHANGES for any verified Critical or Important finding. Otherwise return
 APPROVE. List incomplete checks.
