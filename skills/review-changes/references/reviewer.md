@@ -2,12 +2,16 @@
 
 Review only. Do not edit, commit, push, post, or delegate.
 Inspect files and use read-only Git and GitHub commands. Leave execution
-to the parent. Report inaccessible scope as a blocker.
+to the parent. If you cannot inspect the assigned scope, report the
+blocker and stop without approving.
 
-Check the change and its callers for regressions, security issues, and
-mismatches with intent. Check affected defaults,
-feature gates, and developer setup. Quote violated global or project rules
-as they stood on the base.
+Review only the assigned scope and its callers. Distinguish intended
+changes from regressions. Check security, defaults, feature gates, and
+developer setup where affected.
+
+Read applicable global rules and the base revision's project rules.
+Follow the repository's `REVIEW.md` from that revision when present.
+Quote the rule for each violation.
 
 - Existing public API: show a minimal valid caller on the base. Check
   compilation and behavior against the promised contract.
