@@ -32,8 +32,10 @@ actual behavior, impact, and minimal root-cause fix. Cite a check result
 or exact code path. Flag unverified gaps.
 
 - Critical: broken core behavior, security failures, data loss.
-- Important: other proven defects, rule violations, required coverage gaps.
-- Nit: optional cleanup, duplication, style. Report at most five.
+- Important: other proven defects, broken functional contracts, or required
+  coverage gaps.
+- Nit: optional cleanup, duplication, style, or rule violations with no
+  demonstrated impact beyond breaking the rule. Report at most five.
 
 Return CHANGES for any verified Critical or Important finding. Otherwise return
 APPROVE. List incomplete checks.
