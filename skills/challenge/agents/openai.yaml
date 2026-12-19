@@ -1,0 +1,4 @@
+interface:
+  display_name: "Challenge"
+  short_description: "Test an approach against a simpler alternative"
+  default_prompt: "Use $challenge to test this proposal before implementation."
