@@ -35,6 +35,7 @@ alwaysApply: true
 
 ## Skills
 - Before you write, change, or review code, load the skill for its language: `rust-best-practices`, `typescript-development`, `python-development`, or `golang-development`.
+- Load `test-design` before you write, change, remove, or review tests or assess coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.
 - Before you write or review documentation (READMEs, guides, RFCs), read and follow `~/.agents/skills/technical-writing/SKILL.md` and `~/.agents/skills/unslop/SKILL.md`.
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
@@ -54,15 +55,6 @@ alwaysApply: true
 
 ## Verification
 - Define what would prove the change works. Run the relevant tests, typecheck, build, or app and report gaps. Leave the full suite to CI unless requested.
-
-## Tests
-- Before adding or extending a test, name the failure, the independent source of the expected result, and the gap in existing coverage. Extend the test that owns the case when possible.
-- Choose the test that can expose the failure. Exercise a user flow end to end through its public entry point with real project dependencies. Fake only external services. Test a pure rule directly at its boundaries.
-- Use property tests for invariants across many inputs. Use differential tests for compatibility. Compare against a trusted implementation or release only where behavior must stay the same.
-- A useful test fails on the wrong behavior. Avoid assertions that repeat the implementation, echo mock inputs, or check trivial pass-throughs.
-- Test each business rule where it lives. At other entry points, cover only their own responsibilities. Add a table row only for a distinct failure.
-- Change a failing test only with evidence that its expectation is wrong or the requirement changed. Otherwise fix the code.
-- Keep regression tests. If you merge or delete tests, drop assertions, or weaken them, first name the surviving assertion that catches the same failure.
 
 ## Comments
 - Use names, types, and structure to explain code we control. Reserve comments for legal notices, public API contracts, `// prettier-ignore`, and external constraints the code cannot express. Include issue or RFC links only for those constraints. When unsure, omit the comment.
