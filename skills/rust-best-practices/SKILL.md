@@ -19,18 +19,12 @@ To review Rust code, also read [`references/review.md`](references/review.md).
 
 ## 2. Before you hand back code
 
-Run these and fix everything they report:
-
-```bash
-cargo fmt
-cargo clippy --all-targets -- -D warnings
-cargo test
-cargo doc --no-deps   # libraries: catches broken doc links and missing docs
-```
-
-- Check every feature combination the project supports. `--all-features` works only when features are additive; a project with mutually exclusive features names its combinations in CI.
-- A project that runs `cargo nextest run` also needs `cargo test --doc`, because nextest skips doctests.
-- When `cargo fmt` reformats files you did not change, revert those files.
+- Follow the project's required checks. While editing, run the affected test or use `cargo check -p <package>` for type errors. Leave the full suite and feature matrix to CI unless requested or required.
+- For Rust changes, run `cargo fmt --check`, Clippy with `-D warnings` and relevant tests on the affected packages and targets. Include downstream users of changed APIs. Use `cargo doc --no-deps` for documentation links and `cargo test --doc` for changed doctests, which nextest skips.
+- Reuse a passing result for the same code, inputs and flags. Rerun after a relevant change, a failure or a request for repeat measurements. Wait for an identical check already running in the same worktree.
+- If Codex reports `sccache: error: Operation not permitted`, keep `RUSTC_WRAPPER` intact. Request approval to retry only the affected Cargo command outside the sandbox. Never grant blanket approval for Cargo.
+- Use `cargo check --bench <name>` for type errors or `cargo bench --bench <name> --no-run` to verify the optimized build. For performance work, measure the affected cases once per revision and configuration. Repeat for noisy results, explicit requests or project requirements. Keep the benchmark harness sample settings unless the experiment calls for a change.
+- Use `--all-features` only when features are additive. For mutually exclusive features, follow the combinations in CI.
 - Fix a lint rather than silencing it. When a lint is genuinely wrong for one item, use `#[expect(clippy::name, reason = "...")]` on the narrowest item. `expect` warns when the lint stops firing, so stale suppressions get cleaned up. Use `#[allow]` only in generated code or macro output.
 - Enforce warnings-as-errors in CI with `cargo clippy -- -D warnings`, never with `#![deny(warnings)]` in source: new toolchains add warnings and break the build.
 - Configure lints once in `Cargo.toml` (`[lints]` or `[workspace.lints]`), not with scattered crate attributes.
