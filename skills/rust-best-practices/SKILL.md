@@ -19,12 +19,10 @@ To review Rust code, also read [`references/review.md`](references/review.md).
 
 ## 2. Before you hand back code
 
-- Follow the project's required checks. While editing, run the affected test or use `cargo check -p <package>` for type errors. Leave the full suite and feature matrix to CI unless requested or required.
-- For Rust changes, run `cargo fmt --check`, Clippy with `-D warnings` and relevant tests on the affected packages and targets. Include downstream users of changed APIs. Use `cargo doc --no-deps` for documentation links and `cargo test --doc` for changed doctests, which nextest skips.
-- Reuse a passing result for the same code, inputs and flags. Rerun after a relevant change, a failure or a request for repeat measurements. Wait for an identical check already running in the same worktree.
-- If Codex reports `sccache: error: Operation not permitted`, keep `RUSTC_WRAPPER` intact. Request approval to retry only the affected Cargo command outside the sandbox. Never grant blanket approval for Cargo.
-- Use `cargo check --bench <name>` for type errors or `cargo bench --bench <name> --no-run` to verify the optimized build. For performance work, measure the affected cases once per revision and configuration. Repeat for noisy results, explicit requests or project requirements. Keep the benchmark harness sample settings unless the experiment calls for a change.
-- Use `--all-features` only when features are additive. For mutually exclusive features, follow the combinations in CI.
+- Follow required project checks. Run `cargo fmt --check`, Clippy and relevant tests for affected packages, targets and downstream callers. Leave full suites and feature matrices to CI unless required or requested.
+- Use `--all-features` only for additive features. For incompatible features, use the project's supported combinations.
+- For changed docs, check links with `cargo doc --no-deps` and examples with `cargo test --doc`. Nextest skips doctests.
+- To compile a benchmark without measuring it, use `cargo bench --bench <name> --no-run`.
 - Fix a lint rather than silencing it. When a lint is genuinely wrong for one item, use `#[expect(clippy::name, reason = "...")]` on the narrowest item. `expect` warns when the lint stops firing, so stale suppressions get cleaned up. Use `#[allow]` only in generated code or macro output.
 - Enforce warnings-as-errors in CI with `cargo clippy -- -D warnings`, never with `#![deny(warnings)]` in source: new toolchains add warnings and break the build.
 - Configure lints once in `Cargo.toml` (`[lints]` or `[workspace.lints]`), not with scattered crate attributes.
@@ -61,6 +59,8 @@ fn a_to_b(e: &mut MyEnum) {
 **Keep `Rc`, `Arc`, `Box`, and `RefCell` out of public signatures.** Take `&T`, `&mut T`, or `T` and let callers decide how to own things. A service that must be shared implements a cheap `Clone` by wrapping its state in `Arc<Inner>` internally.
 
 ## 4. Types and API design
+
+Start with the caller. For a new public API, show the shortest idiomatic call that gives the caller the requested result. Explain failure and absence separately when needed. For a redesign, compare that same task before and after. Keep required choices explicit and move repeated setup behind the API. When implementing the API, compile the example as a downstream caller.
 
 ### Naming
 
