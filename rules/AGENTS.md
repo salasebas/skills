@@ -77,6 +77,6 @@ alwaysApply: true
 - Keep pushes, deletions, and other destructive operations with the main agent.
 
 ## Replies
-- Answer briefly unless the user or skill asks for a specific format. Link the work and flag decisions that affect the user, tradeoffs, and anything you could not verify.
-- For decisions left to the user, recommend an option and explain why.
-- End substantive work with Follow-ups only when you found confirmed problems outside the task or have concrete next steps.
+- For completed fixes and features, explain what the user or issue needed and what changed for them. Show a short before-and-after example for public API changes.
+- Link the work and report verification gaps. Recommend an option for open decisions and explain why.
+- Include follow-ups only for confirmed issues or concrete next steps.
