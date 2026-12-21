@@ -47,6 +47,7 @@ alwaysApply: true
 - When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 
 ## Review
+- Use `blast-radius` when a change to a shared contract could break other consumers.
 - Treat a review finding from any source as a hypothesis: confirm it against the code before you present it or act on it.
 
 ## Verification
