@@ -9,11 +9,6 @@ alwaysApply: true
 - Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
 - Use `rg` instead of `grep` and `fd` instead of `find`.
 
-## Approach
-- Build the smallest working version end to end, then add capabilities in working increments.
-- Diagnose the root cause and fix it there, even when that takes a larger change.
-- Limit changes to what correctness requires and the refactors the user requested.
-
 ## Research
 - Check official docs and types for the installed version before relying on a capability or ruling it out.
 - Prefer existing dependencies. Add a maintained library when it improves reliability or simplifies the solution.
@@ -27,6 +22,7 @@ alwaysApply: true
 - In Claude Code on macOS, run ordinary dev servers as background tasks. Use `launchd` with absolute paths when a server must survive session exit or idle cleanup under critical memory pressure. Report how to stop the job with `launchctl remove <label>`.
 
 ## Code quality
+- Fix the root cause. Limit changes to what correctness requires and the refactors the user requested.
 - Prefer fewer branches, modes, and layers when behavior can stay the same.
 - Put logic in the module that owns the concept and reuse the project's existing helpers. Keep feature checks out of shared paths, and add no special-case branches to flows the change is not about.
 - Avoid pass-through wrappers and generic mechanisms that hide simple data.
