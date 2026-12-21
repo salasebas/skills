@@ -67,6 +67,7 @@ alwaysApply: true
 - Delegate independent work when it improves speed or quality.
 - Give each subagent fresh context, a focused task, and a clear expected result.
 - Unless the user or skill specifies otherwise, use Sol in Codex or Sonnet in Claude Code for straightforward research and retrieval. Inherit the session model and effort for remaining work except as specified below.
+- In Claude Code, implement directly by default. When parallel work is worthwhile, give Sonnet at medium effort independent tasks with fixed interfaces and acceptance checks. Own integration and verification.
 - In Codex, keep a single short change local. For parallel implementation, agree on interfaces first. Give Sol independent tasks with an established pattern and a clear acceptance check. Keep contract decisions and high-risk changes with the session model. Integrate and verify the result yourself.
 - Keep changes to shared files or interfaces with one owner.
 - Keep pushes, deletions, and other destructive operations with the main agent.
