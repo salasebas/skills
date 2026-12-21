@@ -30,7 +30,7 @@ alwaysApply: true
 - Split a file before a change takes it past about 1,000 lines, unless it is generated, data, or one unit that reads better whole; say which.
 
 ## Skills
-- Before you write, change, or review code, load the skill for its language: `rust-best-practices`, `typescript-development`, `python-development`, or `golang-development`.
+- Before you write, change, or review code, load the skill for its language: `rust-best-practices`, `typescript-development`, or `python-development`.
 - When you write or change Playwright tests, load `playwright-best-practices`.
 - Before you write or review documentation (READMEs, guides, RFCs), read and follow `~/.agents/skills/technical-writing/SKILL.md` and `~/.agents/skills/unslop/SKILL.md`.
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
