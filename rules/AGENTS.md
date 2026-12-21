@@ -10,6 +10,7 @@ alwaysApply: true
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
 
 ## Research
+- Before designing a public API, module boundary or state ownership, use `architect`. Include one check that would expose the most important failure.
 - Check official docs and types for the installed version before relying on a capability or ruling it out.
 - Prefer existing dependencies. Add a maintained library when it improves reliability or simplifies the solution.
 - For integrations or nontrivial designs, compare how at least two established projects solve the same problem. Cite their sources and official docs. Explain what to keep, change, or reject for our constraints.
