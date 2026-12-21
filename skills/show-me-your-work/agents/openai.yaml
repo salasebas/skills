@@ -1,0 +1,7 @@
+interface:
+  display_name: "Show Me Your Work"
+  short_description: "Keep a local decision log and audit the evidence"
+  default_prompt: "Use $show-me-your-work to record and check decisions for this task."
+
+policy:
+  allow_implicit_invocation: false
