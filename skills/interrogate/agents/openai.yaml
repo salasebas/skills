@@ -1,0 +1,7 @@
+interface:
+  display_name: "Interrogate"
+  short_description: "Prove or discard failures with independent reproductions"
+  default_prompt: "Use $interrogate to test this change and report verified failures."
+
+policy:
+  allow_implicit_invocation: false
