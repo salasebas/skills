@@ -12,6 +12,7 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 - [`babysit-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr)
 - [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design)
 - [`council`](https://github.com/t3dotgg/tstack/tree/main/skills/council)
+- [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop)
 - [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs)
 - [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)
 - [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)
@@ -61,7 +62,6 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 
 ### Writing
 
-- [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop)
 - [`technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing)
 - [`unslop`](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop)
 
@@ -88,7 +88,7 @@ These skills in `skills/` are copies of other people's work, kept here so they s
 | --- | --- | --- | --- |
 | `no-comments` | [`cursor/plugins`](https://github.com/cursor/plugins) | `2f87c854fe3e`, `bf0c7cd80abd` | Adapt the skill and comment-sicko agent into a read-only scout and a parent that verifies and edits. Use local routing, protect required comments and Rust safety explanations, and keep unresolved constraints. |
 | `file-pr` | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | `1a1d7b076a63` | The description paragraph and its examples become a pointer to the `pr` skill, or to `human-writer` for a repository the user does not own, the pointer to `leaving-pr-comments`, which is not installed, is gone, the description records the alternatives ruled out, and the evidence summary and `## Alternatives` section belong to the `pr` skill's body only. The selected writing skill owns the closing text. Keep scratch files local |
-| `full-send`, `full-stop` | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | `b4260d887cf2` | Both workflows fix root causes, run `review-changes loop`, recheck material rebase changes, and use `file-pr`. Full stop no longer triggers on a closing "Full stop." used as emphasis. Full send asks before merging a high-risk change |
+| `full` | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | `b4260d887cf2` | Combine full-stop and full-send in one workflow with separate authorization gates. Adapt design and verification from [pstack](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills). Use deslop, review-changes loop and file-pr. |
 | `implement`, `implement-spec`, `spec-review` | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `4cf254eb8ad1` | Route ticket and spec checks to `spec-review` (upstream `code-review`). Pass the starting commit, include local files, verify findings, keep coupled work together, and post reports only on request. Leave the full suite to CI. |
 | `python-development` | [`sammcj/agentic-coding`](https://github.com/sammcj/agentic-coding) | `2f25cede7b08` | None |
 | `rust-best-practices` | [`morganlinton/BeautifulRust`](https://github.com/morganlinton/BeautifulRust) | `b9718436d77e` | The repository's conventions and design records win over the skill. Bevy material, the evals, the comment rules (`rules/AGENTS.md` owns them), the final checklist, and the pointer to BeautifulRust's lint files are gone. `--all-features` applies only to additive features. Verification targets affected code and distinguishes benchmark builds from measurements. A crate-wide error enum is allowed. `Default` is left out of choices that have no safe default. Concurrency, unsafe, and performance rules move to `references/`. `rust-review`'s checklist becomes `references/review.md`, without its report format, which `review-changes` owns |

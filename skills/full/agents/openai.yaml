@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full"
+  short_description: "Prepare a PR with stop or merge it with send"
+  default_prompt: "Use $full stop to prepare this PR for me to merge."
