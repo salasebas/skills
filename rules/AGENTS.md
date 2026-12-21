@@ -17,7 +17,7 @@ alwaysApply: true
 ## Research
 - Check official docs and types for the installed version before relying on a capability or ruling it out.
 - Prefer existing dependencies. Add a maintained library when it improves reliability or simplifies the solution.
-- For integrations or nontrivial designs, cite official docs and one established project. Explain which design choice to adopt or reject and why it fits this project.
+- For integrations or nontrivial designs, compare how at least two established projects solve the same problem. Cite their sources and official docs. Explain what to keep, change, or reject for our constraints.
 
 ## Browser
 - Use `agent-browser` for every browser task, over built-in browser automation and other browser tools, and to read a page that a web fetch could not. Use Aside only when the user asks for it.
