@@ -6,7 +6,7 @@ description: "Use whenever you write or change Go code: conventions and testing.
 # Go
 
 - Use latest Go version (verify, don't assume). Build with `-ldflags="-s -w"`
-- Check modernity: `go run golang.org/x/tools/gopls/internal/analysis/modernize/cmd/modernize@latest -fix -test ./...`
+- When the installed toolchain supports it, preview modernization suggestions with `go fix -diff` on affected packages. Apply only fixes within scope.
 - Idiomatic Go: explicit error handling, early returns, small interfaces, composition, defer for cleanup, table-driven tests
 
 ## Go Testing
