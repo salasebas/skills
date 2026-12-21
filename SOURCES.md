@@ -15,6 +15,7 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 - [`blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius)
 - [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design)
 - [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs)
+- [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop)
 - [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)
 - [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)
 - [`grill-with-docs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs)
@@ -63,7 +64,6 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 
 ### Writing
 
-- [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop)
 - [`technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing)
 - [`unslop`](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop)
 

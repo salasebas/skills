@@ -50,6 +50,7 @@ alwaysApply: true
 ## Review
 - Use `blast-radius` when a change to a shared contract could break other consumers.
 - Treat a review finding from any source as a hypothesis: confirm it against the code before you present it or act on it.
+- Before submitting your own code for review, run `deslop` once on your changes only. Recheck affected behavior.
 
 ## Verification
 - Run checks for the changed behavior and affected consumers. Honor required project checks. Leave full suites and feature matrices to CI unless requested. Report gaps.
