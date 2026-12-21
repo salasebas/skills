@@ -54,6 +54,7 @@ alwaysApply: true
 
 ## Verification
 - Run checks for the changed behavior and affected consumers. Honor required project checks. Leave full suites and feature matrices to CI unless requested. Report gaps.
+- For performance fixes, measure the bottleneck before editing. Rerun the same workload, verify equivalent results and link the local before-and-after measurements. Report any missing baseline.
 - Use `benchmark-checklist` when running a benchmark or reporting a measured speedup or regression. Where nproc is unavailable, use the platform’s equivalent core count.
 
 ## Comments
