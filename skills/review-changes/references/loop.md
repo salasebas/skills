@@ -1,7 +1,9 @@
 # Loop
 
 Keep the original [scope](../SKILL.md#scope) and base, including local edits
-and untracked files. Record the initial diff size and run relevant checks.
+and untracked files. Record the initial diff size. If the diff adds or
+changes code comments or diagnostic suppressions, run `no-comments` once
+on that scope before the first review. Run relevant checks on the result.
 
 Send the whole change to a fresh [reviewer](../SKILL.md#reviewer).
 Save each round's revision or diff for comparison.

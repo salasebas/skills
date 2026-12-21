@@ -10,10 +10,10 @@ The skills kept here:
 npx skills add salasebas/skills -g -s '*'
 ```
 
-Install `review-changes` with its required skill `test-design`.
+Install `review-changes` with `test-design`. Include `no-comments` for loop mode.
 
 ```bash
-npx skills add salasebas/skills -g -s review-changes test-design
+npx skills add salasebas/skills -g -s review-changes test-design no-comments
 ```
 
 The whole setup, with the rules and the other skills: ask your agent to set up `github.com/salasebas/skills`.

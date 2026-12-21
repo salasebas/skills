@@ -11,7 +11,7 @@ See [Anthropic on verification](https://claude.dev/blog/how-the-claude-code-team
 [Loop](references/loop.md) adapts [sol-loop](https://github.com/t3dotgg/tstack/blob/b4260d887cf2/skills/sol-loop/SKILL.md).
 Keep the round limits, fresh reviews of changed behavior, evidence for
 disagreements, and the local stop rule for regressions in successive fixes.
-Optional cleanup does not trigger a round. [Tests reviewer](references/tests.md)
+The local loop checks changed comments and suppressions with `no-comments` before the first review. [Tests reviewer](references/tests.md)
 loads `test-design` directly so it works without the global rules.
 
 Unlike sol-loop, a change to an existing public contract, security,
