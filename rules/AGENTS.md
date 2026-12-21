@@ -6,6 +6,7 @@ alwaysApply: true
 # AGENTS.md
 - Write every message to the user, progress updates included, in the language they write their own messages in.
 - Write code, comments, identifiers, internal docs, commits, issues, and PRs in English.
+- Only turn recurring mistakes into lasting rules. Remove obsolete or redundant memories when updating them.
 - Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
 
