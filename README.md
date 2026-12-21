@@ -28,7 +28,6 @@ The whole setup, with the rules and the other skills: ask your agent to set up `
 - **[python-development](./skills/python-development/SKILL.md)**: Python conventions: `uv`, type hints, PEP 723 scripts.
 - **[typescript-development](./skills/typescript-development/SKILL.md)**: TypeScript conventions: strict mode, `pnpm`, `oxlint`, type modelling.
 - **[rust-best-practices](./skills/rust-best-practices/SKILL.md)**: Rust rules: ownership, API design, errors, crates, docs, and tests.
-- **[golang-development](./skills/golang-development/SKILL.md)**: Go conventions and testing.
 - **[web-design-guidelines](./skills/web-design-guidelines/SKILL.md)**: Vercel's UI rules while you build, and a review when you ask for one.
 - **[ui-diff](./skills/ui-diff/SKILL.md)** captures the running UI before and after a change and records interactions.
 - **[human-writer](./skills/human-writer/SKILL.md)**: Rewrite text so it reads like a person wrote it. Run `/human-writer`.

@@ -94,7 +94,6 @@ These skills in `skills/` are copies of other people's work, kept here so they s
 | `rust-best-practices` | [`morganlinton/BeautifulRust`](https://github.com/morganlinton/BeautifulRust) | `b9718436d77e` | The repository's conventions and design records win over the skill. Bevy material, the evals, the comment rules (`rules/AGENTS.md` owns them), the final checklist, and the pointer to BeautifulRust's lint files are gone. `--all-features` applies only to additive features. A crate-wide error enum is allowed. `Default` is left out of choices that have no safe default. Concurrency, unsafe, and performance rules move to `references/`. `rust-review`'s checklist becomes `references/review.md`, without its report format, which `review-changes` owns |
 | `typescript-development` | [`sammcj/agentic-coding`](https://github.com/sammcj/agentic-coding) | `2f25cede7b08` | Adds the `pnpm` line |
 | `typescript-development`, the Types table and `references/patterns.md` | [`cursor/plugins`](https://github.com/cursor/plugins) | `23e4138daa01` | From pstack's `typescript-best-practices`, without its pointers to pstack's principle skills, which are not installed here |
-| `golang-development` | [`sammcj/agentic-coding`](https://github.com/sammcj/agentic-coding) | `2f25cede7b08` | Drops the line that copies a golangci config from the author's machine |
 | `web-design-guidelines` | [`vercel-labs/web-interface-guidelines`](https://github.com/vercel-labs/web-interface-guidelines) | `434b7f913646` | `SKILL.md` holds every rule of `AGENTS.md` in its order, plus each rule of `command.md` that `AGENTS.md` lacks under the matching heading. Where both have a rule, `command.md`'s concrete APIs and libraries join the `AGENTS.md` wording. `command.md`'s Content & Copy rules go under Copy and apply only when the project follows them. `references/review.md` holds `command.md`'s review steps, anti-patterns, and output format |
 
 Each copy's description is rewritten to say when to use the skill and what it does.
@@ -104,3 +103,5 @@ The copies from `sammcj/agentic-coding` are under Apache-2.0, and the rest under
 `review-changes` is assembled from several skills. Its sources are in [`skills/review-changes/SOURCES.md`](skills/review-changes/SOURCES.md).
 
 The Comments section of [`rules/AGENTS.md`](rules/AGENTS.md) adapts pstack's exceptions to the project rules, including Rust safety explanations.
+
+The Rust skill also checks public API examples from a downstream crate to catch assumptions about private access and exhaustive matches.

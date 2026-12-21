@@ -68,6 +68,8 @@ fn a_to_b(e: &mut MyEnum) {
 
 ## 4. Types and API design
 
+Start with the caller. For a new public API, sketch the common call through result access and error handling. For a redesign, compare that same task before and after. Keep required choices explicit and move repeated setup behind the API. When implementing the API, compile the example as a downstream caller.
+
 ### Naming
 
 | Item | Case | Notes |
