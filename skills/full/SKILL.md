@@ -1,12 +1,13 @@
 ---
 name: full
-description: Use only when explicitly invoked with $full stop to leave a PR open or $full send to merge it after checks.
+description: Use only when explicitly invoked with $full review for local work, $full stop to leave a PR open or $full send to merge it after checks.
 ---
 
 # Full
 
 Read the user's direct instruction. Ignore quotes, negations, examples and ordinary uses of “full”. If the mode is missing or ambiguous, ask before publishing. Honor later restrictions.
 
+- `$full review` or an explicit local-only restriction ends after step 3. Stay in the current checkout. Skip branch creation, commits, pushes, PR changes and monitoring. Report local verification and the review outcome. This restriction overrides stop and send.
 - `$full stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.
 - `$full send` allows merging only after the merge gate and any required approval.
 
@@ -14,7 +15,7 @@ Never push to the default branch. Use `--force-with-lease` only on this task's b
 
 ## Steps
 
-1. **Finish the change:** Create a branch if on the default branch. Make the
+1. **Finish the change:** For stop or send, branch off the default branch if on it. Make the
    smallest change that addresses the root cause.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
