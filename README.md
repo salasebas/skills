@@ -10,10 +10,10 @@ The skills kept here:
 npx skills add salasebas/skills -g -s '*'
 ```
 
-One skill:
+Install `review-changes` with its required skill `test-design`.
 
 ```bash
-npx skills add salasebas/skills -g -s review-changes
+npx skills add salasebas/skills -g -s review-changes test-design
 ```
 
 The whole setup, with the rules and the other skills: ask your agent to set up `github.com/salasebas/skills`.
@@ -21,6 +21,7 @@ The whole setup, with the rules and the other skills: ask your agent to set up `
 ## Skills
 
 - **[review-changes](./skills/review-changes/SKILL.md)**: Review a change for bugs, `AGENTS.md` compliance, and tests that catch nothing, and validate each finding.
+- **[test-design](./skills/test-design/SKILL.md)** helps authors and reviewers choose tests, justify expected results, and preserve regression coverage.
 - **[file-pr](./skills/file-pr/SKILL.md)**: Open a PR with a title that says why, and a body from `pr`.
 - **[full-send](./skills/full-send/SKILL.md)**, **[full-stop](./skills/full-stop/SKILL.md)**: Say "full send" or "full stop" and the agent takes the change to a PR alone. Full send merges; full stop leaves the merge to you.
 - **[implement](./skills/implement/SKILL.md)**, **[implement-spec](./skills/implement-spec/SKILL.md)**, **[spec-review](./skills/spec-review/SKILL.md)**: Matt Pocock's ticket flow, with his `code-review` renamed `spec-review`.

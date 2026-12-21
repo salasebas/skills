@@ -1,38 +1,25 @@
 # Tests reviewer
 
-Apply the global and project test rules. Check added, changed, and removed
-tests and existing coverage of changed behavior. In a [tests audit](../SKILL.md#tests-audit),
-check every selected test. Zero findings is a valid result.
+Load `test-design` and apply the project test rules. In a [tests audit](../SKILL.md#tests-audit),
+check every selected test. For a diff, check added, changed, and removed
+tests and existing coverage of changed behavior. Zero findings is valid.
 
-## Checks
+## Evidence
 
-1. **Expected result.** Identify the failure and the independent source of
-   the expectation. Use a requirement, public contract, or invariant.
-   For compatibility, compare with a trusted implementation or release
-   only where behavior must stay the same.
-2. **Assertion.** Trace a wrong result to the assertion that should fail.
-   Look for tests that repeat the implementation, assert their own setup,
-   or discard the result. Check what each fake bypasses.
-3. **Evidence.** Look for a run or commit showing the test would catch
-   the bug. Ignore unrelated setup failures. Record missing evidence
-   under `Not checked`.
-4. **Coverage.** For user flows, trace the public entry point through real
-   project dependencies. Fake external services at their boundaries.
-   For pure rules, check boundaries directly. Consider property tests for
-   invariants and differential tests for compatibility. Report the failure
-   a check misses. Test style, length, and coverage scores alone prove little.
-5. **Changes.** For a changed expectation, look for a changed requirement
-   or evidence the old expectation was wrong. Check each removed test or
-   weakened assertion for lost protection. Preserve regression cases.
-6. **Duplication.** Identify the failure each row can catch. Two inputs
-   with the same expected result may expose different bugs. Check the
-   evidence below before proposing a removal.
+Trace each suspected failure to the assertion that should catch it.
+Check what each fake bypasses and whether the test discards the result.
+For changed expectations, inspect the requirement or correction cited.
+For lost coverage, compare the old and surviving assertions.
+
+Look for a run or commit showing the test would catch the bug. Ignore
+unrelated setup failures. Record missing evidence under `Not checked`.
+Test style, length, and coverage scores alone do not establish a defect.
 
 ## Severity
 
 A wrong oracle that hides a real bug is Critical. A mock that skips the behavior under test is Important. Duplication alone is a Nit.
 
-A missing test is Important only when it protects a named regression or a required contract, the finding says why existing assertions would miss it, and the smallest assertion that catches it is clear. Prefer extending the test that owns the case. Anything else is a Nit. Splitting a test needs a concrete loss of diagnostic value; length and assertion count are not one.
+A missing test is Important only when it protects a named regression or a required contract, the finding says why existing assertions would miss it, and the smallest assertion that catches it is clear. Anything else is a Nit. Splitting a test needs a concrete loss of diagnostic value; length and assertion count are not one.
 
 ## Evidence for a removal
 

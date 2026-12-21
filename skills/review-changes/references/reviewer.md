@@ -20,9 +20,9 @@ Quote the rule for each violation.
 - Configuration or state transition: check whether earlier decisions
   still hold after the transition.
 
-Look for lost coverage, expectations copied from implementation, and
-assertions that pass with the bug. Request tests only for named failures
-existing checks miss. For removals, name the test retaining protection.
+When tests or behavior change, load `test-design` and check coverage even
+if the diff contains no tests. Request a test only for a named failure
+that existing assertions miss.
 
 For each confirmed defect, check for the same cause elsewhere in scope.
 Group affected locations under one finding.
