@@ -19,18 +19,10 @@ To review Rust code, also read [`references/review.md`](references/review.md).
 
 ## 2. Before you hand back code
 
-Run these and fix everything they report:
-
-```bash
-cargo fmt
-cargo clippy --all-targets -- -D warnings
-cargo test
-cargo doc --no-deps   # libraries: catches broken doc links and missing docs
-```
-
-- Check every feature combination the project supports. `--all-features` works only when features are additive; a project with mutually exclusive features names its combinations in CI.
-- A project that runs `cargo nextest run` also needs `cargo test --doc`, because nextest skips doctests.
-- When `cargo fmt` reformats files you did not change, revert those files.
+- Follow required project checks. Run `cargo fmt --check`, Clippy and relevant tests for affected packages, targets and downstream callers. Leave full suites and feature matrices to CI unless required or requested.
+- Use `--all-features` only for additive features. For incompatible features, use the project's supported combinations.
+- For changed docs, check links with `cargo doc --no-deps` and examples with `cargo test --doc`. Nextest skips doctests.
+- To compile a benchmark without measuring it, use `cargo bench --bench <name> --no-run`.
 - Fix a lint rather than silencing it. When a lint is genuinely wrong for one item, use `#[expect(clippy::name, reason = "...")]` on the narrowest item. `expect` warns when the lint stops firing, so stale suppressions get cleaned up. Use `#[allow]` only in generated code or macro output.
 - Enforce warnings-as-errors in CI with `cargo clippy -- -D warnings`, never with `#![deny(warnings)]` in source: new toolchains add warnings and break the build.
 - Configure lints once in `Cargo.toml` (`[lints]` or `[workspace.lints]`), not with scattered crate attributes.
