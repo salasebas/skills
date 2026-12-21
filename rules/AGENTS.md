@@ -53,6 +53,7 @@ alwaysApply: true
 
 ## Verification
 - Run checks for the changed behavior and affected consumers. Honor required project checks. Leave full suites and feature matrices to CI unless requested. Report gaps.
+- Use `benchmark-checklist` when running a benchmark or reporting a measured speedup or regression. Where nproc is unavailable, use the platform’s equivalent core count.
 
 ## Comments
 - Use names, types, and structure to explain code we control. Reserve comments for legal notices, public API contracts, `// prettier-ignore`, and external constraints the code cannot express. Include issue or RFC links only for those constraints. When unsure, omit the comment.
