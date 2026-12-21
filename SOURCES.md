@@ -11,6 +11,7 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 - [`architect`](https://github.com/cursor/plugins/tree/main/pstack/skills/architect)
 - [`ask-matt`](https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt)
 - [`babysit-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr)
+- [`blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius)
 - [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design)
 - [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs)
 - [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)
