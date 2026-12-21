@@ -104,3 +104,5 @@ The copies from `sammcj/agentic-coding` are under Apache-2.0, and the rest under
 `review-changes` is assembled from several skills. Its sources are in [`skills/review-changes/SOURCES.md`](skills/review-changes/SOURCES.md).
 
 The Comments section of [`rules/AGENTS.md`](rules/AGENTS.md) adapts pstack's exceptions to the project rules, including Rust safety explanations.
+
+The Rust skill also checks public API examples from a downstream crate to catch assumptions about private access and exhaustive matches.
