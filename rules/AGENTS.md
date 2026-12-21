@@ -49,7 +49,7 @@ alwaysApply: true
 - Treat a review finding from any source as a hypothesis: confirm it against the code before you present it or act on it.
 
 ## Verification
-- Define what would prove the change works. Run the relevant tests, typecheck, build, or app and report gaps. Leave the full suite to CI unless requested.
+- Run checks for the changed behavior and affected consumers. Honor required project checks. Leave full suites and feature matrices to CI unless requested. Report gaps.
 
 ## Tests
 - Before adding or extending a test, name the failure, the independent source of the expected result, and the gap in existing coverage. Extend the test that owns the case when possible.
