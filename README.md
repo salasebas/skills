@@ -23,7 +23,7 @@ The whole setup, with the rules and the other skills: ask your agent to set up `
 - **[review-changes](./skills/review-changes/SKILL.md)**: Review a change for bugs, `AGENTS.md` compliance, and tests that catch nothing, and validate each finding.
 - **[test-design](./skills/test-design/SKILL.md)** helps authors and reviewers choose tests, justify expected results, and preserve regression coverage.
 - **[file-pr](./skills/file-pr/SKILL.md)**: Open a PR with a title that says why, and a body from `pr`.
-- **[full](./skills/full/SKILL.md)** takes a change through review. Use `$full stop` for an open PR or `$full send` to merge after checks and required approvals. Install [deslop](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop) for code cleanup.
+- **[full](./skills/full/SKILL.md)** takes a change through review. Use `$full stop` for an open PR or `$full send` to merge after checks and required approvals. Invoke it explicitly.
 - **[implement](./skills/implement/SKILL.md)**, **[implement-spec](./skills/implement-spec/SKILL.md)**, **[spec-review](./skills/spec-review/SKILL.md)**: Matt Pocock's ticket flow, with his `code-review` renamed `spec-review`.
 - **[python-development](./skills/python-development/SKILL.md)**: Python conventions: `uv`, type hints, PEP 723 scripts.
 - **[typescript-development](./skills/typescript-development/SKILL.md)**: TypeScript conventions: strict mode, `pnpm`, `oxlint`, type modelling.

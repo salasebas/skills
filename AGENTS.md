@@ -58,3 +58,5 @@ A skill kept here replaces an installed skill with the same name. When you keep 
 To update a skill under Copied in `SOURCES.md`, read its upstream files on the default branch, bring in the new text, keep the changes its Changes column lists, and set Commit to the upstream commit you copied.
 
 `review-changes` is assembled from several skills. To update it, follow [`skills/review-changes/SOURCES.md`](skills/review-changes/SOURCES.md).
+
+For `full`, update both upstream workflows using [its source map](skills/full/SOURCES.md).
