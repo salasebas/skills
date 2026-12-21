@@ -11,7 +11,6 @@ Each skill links to its folder on GitHub. Install one with `npx skills add <link
 - [`ask-matt`](https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt)
 - [`babysit-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr)
 - [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design)
-- [`council`](https://github.com/t3dotgg/tstack/tree/main/skills/council)
 - [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs)
 - [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)
 - [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)
@@ -86,6 +85,7 @@ These skills in `skills/` are copies of other people's work, kept here so they s
 
 | Skill | Copied from | Commit | Changes |
 | --- | --- | --- | --- |
+| `arena` | [pstack Arena](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md) | `6e5454d31229` | Keep Astra, Sol and Neon, the cross-vendor judge and model restrictions in A–C. Omit Cursor invocation metadata, background flags and unavailable principle links. Keep the upstream rubric, synthesis and verification. |
 | `no-comments` | [`cursor/plugins`](https://github.com/cursor/plugins) | `2f87c854fe3e`, `bf0c7cd80abd` | Adapt the skill and comment-sicko agent into a read-only scout and a parent that verifies and edits. Use local routing, protect required comments and Rust safety explanations, and keep unresolved constraints. |
 | `file-pr` | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | `1a1d7b076a63` | The description paragraph and its examples become a pointer to the `pr` skill, or to `human-writer` for a repository the user does not own, the pointer to `leaving-pr-comments`, which is not installed, is gone, the description records the alternatives ruled out, and the evidence summary and `## Alternatives` section belong to the `pr` skill's body only. The selected writing skill owns the closing text. Keep scratch files local |
 | `full-send`, `full-stop` | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | `b4260d887cf2` | Both workflows fix root causes, run `review-changes loop`, recheck material rebase changes, and use `file-pr`. Full stop no longer triggers on a closing "Full stop." used as emphasis. Full send asks before merging a high-risk change |
