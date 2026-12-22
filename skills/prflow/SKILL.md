@@ -5,11 +5,17 @@ description: Trigger this when the user requests "prflow review", "prflow stop",
 
 # PR Flow
 
-Only act on a direct request. If the mode is unclear, ask before publishing.
+Only act on a direct request. Choose the publication mode separately from the reviewer.
+Publish only on an explicit `stop` or `send` request. In either mode, `review` with a model name selects the reviewer for step 3.
+Ask before publishing only if the user gives conflicting publication instructions, such as both `stop` and `send`.
 
-- `prflow review` or an explicit local-only restriction ends after step 3. Stay in the current checkout. Skip branch creation, commits, pushes, PR changes and monitoring. Report local verification and the review outcome. This restriction overrides stop and send.
+- `prflow review` without `stop` or `send` ends after step 3. An explicit local-only request always takes precedence. Stay in the current checkout. Skip branch creation, commits, pushes, PR changes and monitoring. Report local verification and the review outcome.
 - `prflow stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.
 - `prflow send` allows merging only after the merge gate and any required approval.
+
+For example, `$prflow review con Opus 5.6` runs the review loop locally.
+Both `$prflow stop review con Opus 5.6` and `$prflow stop reveiw con Opus 5.6`
+use Opus 5.6 for the same loop, then leave the verified PR open for the user.
 
 Never push to the default branch. Use `--force-with-lease` only on this task's branch after a rebase.
 
