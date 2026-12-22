@@ -1,13 +1,12 @@
 ---
 name: prflow
-description: Trigger this when the user requests "prflow review", "prflow stop", or "prflow send".
+description: Use when the user requests "prflow stop" or "prflow send".
 ---
 
 # PR Flow
 
 Only act on a direct request. If the mode is unclear, ask before publishing.
 
-- `prflow review` or an explicit local-only restriction ends after step 3. Stay in the current checkout. Skip branch creation, commits, pushes, PR changes and monitoring. Report local verification and the review outcome. This restriction overrides stop and send.
 - `prflow stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.
 - `prflow send` allows merging only after the merge gate and any required approval.
 
@@ -15,7 +14,7 @@ Never push to the default branch. Use `--force-with-lease` only on this task's b
 
 ## Steps
 
-1. **Finish the change:** For stop or send, branch off the default branch if on it. Make the
+1. **Finish the change:** If on the default branch, create a branch first. Make the
    smallest change that addresses the root cause.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
