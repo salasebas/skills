@@ -5,22 +5,16 @@ description: Use when the user requests "prflow stop" or "prflow send".
 
 # PR Flow
 
-Only publish on a direct request for one of these two modes. If the user requests both, ask which one to use.
+Only act on a direct request. If the mode is unclear, ask before publishing.
 
 - `prflow stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.
 - `prflow send` allows merging only after the merge gate and any required approval.
-
-An instruction to keep the change local overrides either mode. Run steps 1 through 3 in the current checkout.
-Skip branch creation, commits, pushes, PR changes and monitoring. Report verification and review results.
-
-`review` with a model name only selects the reviewer for step 3. Both `$prflow stop review con Opus 5.6`
-and `$prflow stop reveiw con Opus 5.6` use Opus 5.6 and leave the verified PR open.
 
 Never push to the default branch. Use `--force-with-lease` only on this task's branch after a rebase.
 
 ## Steps
 
-1. **Finish the change:** If publishing from the default branch, create a branch first. Make the
+1. **Finish the change:** If on the default branch, create a branch first. Make the
    smallest change that addresses the root cause.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless

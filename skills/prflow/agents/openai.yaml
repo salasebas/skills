@@ -1,4 +1,4 @@
 interface:
   display_name: "PR Flow"
-  short_description: "Review changes and leave the PR open or merge after checks"
+  short_description: "Leave a PR open or merge it after checks"
   default_prompt: "Use $prflow stop to prepare this PR for me to merge."
