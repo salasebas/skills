@@ -1,27 +1,26 @@
 ---
 name: prflow
-description: Trigger this when the user requests "prflow review", "prflow stop", or "prflow send".
+description: Use when the user requests "prflow stop" or "prflow send".
 ---
 
 # PR Flow
 
-Only act on a direct request. Choose the publication mode separately from the reviewer.
-Publish only on an explicit `stop` or `send` request. In either mode, `review` with a model name selects the reviewer for step 3.
-Ask before publishing only if the user gives conflicting publication instructions, such as both `stop` and `send`.
+Only publish on a direct request for one of these two modes. If the user requests both, ask which one to use.
 
-- `prflow review` without `stop` or `send` ends after step 3. An explicit local-only request always takes precedence. Stay in the current checkout. Skip branch creation, commits, pushes, PR changes and monitoring. Report local verification and the review outcome.
 - `prflow stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.
 - `prflow send` allows merging only after the merge gate and any required approval.
 
-For example, `$prflow review con Opus 5.6` runs the review loop locally.
-Both `$prflow stop review con Opus 5.6` and `$prflow stop reveiw con Opus 5.6`
-use Opus 5.6 for the same loop, then leave the verified PR open for the user.
+An instruction to keep the change local overrides either mode. Run steps 1 through 3 in the current checkout.
+Skip branch creation, commits, pushes, PR changes and monitoring. Report verification and review results.
+
+`review` with a model name only selects the reviewer for step 3. Both `$prflow stop review con Opus 5.6`
+and `$prflow stop reveiw con Opus 5.6` use Opus 5.6 and leave the verified PR open.
 
 Never push to the default branch. Use `--force-with-lease` only on this task's branch after a rebase.
 
 ## Steps
 
-1. **Finish the change:** For stop or send, branch off the default branch if on it. Make the
+1. **Finish the change:** If publishing from the default branch, create a branch first. Make the
    smallest change that addresses the root cause.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
