@@ -1,11 +1,12 @@
 ---
 name: full
-description: Use only when explicitly invoked with $full review for local work, $full stop to leave a PR open or $full send to merge it after checks.
+description: Use only when the user directly requests /full or $full with review for local work, stop to leave a PR open, or send to merge after checks.
 ---
 
 # Full
 
-Read the user's direct instruction. Ignore quotes, negations, examples and ordinary uses of “full”. If the mode is missing or ambiguous, ask before publishing. Honor later restrictions.
+Read the mode immediately after `/full` or `$full`. In `/full stop review with Opus`, `stop` sets the mode and Opus reviews the change.
+Ignore quotes, negations, examples and ordinary uses of “full”. If the mode is missing or ambiguous, ask before publishing. Honor later restrictions.
 
 - `$full review` or an explicit local-only restriction ends after step 3. Stay in the current checkout. Skip branch creation, commits, pushes, PR changes and monitoring. Report local verification and the review outcome. This restriction overrides stop and send.
 - `$full stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.

@@ -2,6 +2,3 @@ interface:
   display_name: "Full"
   short_description: "Review locally, open a PR or merge after checks"
   default_prompt: "Use $full stop to prepare this PR for me to merge."
-
-policy:
-  allow_implicit_invocation: false
