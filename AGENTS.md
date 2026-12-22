@@ -59,4 +59,4 @@ To update a skill under Copied in `SOURCES.md`, read its upstream files on the d
 
 `review-changes` is assembled from several skills. To update it, follow [`skills/review-changes/SOURCES.md`](skills/review-changes/SOURCES.md).
 
-For `full`, update both upstream workflows using [its source map](skills/full/SOURCES.md).
+For `prflow`, update both upstream workflows using [its source map](skills/prflow/SOURCES.md).

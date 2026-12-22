@@ -1,16 +1,15 @@
 ---
-name: full
-description: Use only when the user directly requests /full or $full with review for local work, stop to leave a PR open, or send to merge after checks.
+name: prflow
+description: Trigger this when the user requests "prflow review", "prflow stop", or "prflow send".
 ---
 
-# Full
+# PR Flow
 
-Read the mode immediately after `/full` or `$full`. In `/full stop review with Opus`, `stop` sets the mode and Opus reviews the change.
-Ignore quotes, negations, examples and ordinary uses of “full”. If the mode is missing or ambiguous, ask before publishing. Honor later restrictions.
+Only act on a direct request. If the mode is unclear, ask before publishing.
 
-- `$full review` or an explicit local-only restriction ends after step 3. Stay in the current checkout. Skip branch creation, commits, pushes, PR changes and monitoring. Report local verification and the review outcome. This restriction overrides stop and send.
-- `$full stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.
-- `$full send` allows merging only after the merge gate and any required approval.
+- `prflow review` or an explicit local-only restriction ends after step 3. Stay in the current checkout. Skip branch creation, commits, pushes, PR changes and monitoring. Report local verification and the review outcome. This restriction overrides stop and send.
+- `prflow stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.
+- `prflow send` allows merging only after the merge gate and any required approval.
 
 Never push to the default branch. Use `--force-with-lease` only on this task's branch after a rebase.
 
