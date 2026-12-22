@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Flow"
+  short_description: "Review locally, open a PR or merge after checks"
+  default_prompt: "Use $prflow stop to prepare this PR for me to merge."

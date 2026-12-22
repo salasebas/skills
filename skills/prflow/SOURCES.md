@@ -1,4 +1,4 @@
-# Updating full
+# Updating prflow
 
 Compare both tstack files at the commit in the root SOURCES.md with their versions on main.
 
@@ -9,4 +9,4 @@ Apply changes common to both once in Steps. Keep differences under their respect
 
 Check a bare invocation, a quoted command, stop with auto-merge enabled, send with failed checks and send with a migration. Only a direct send request with passing checks and any required approval permits a merge.
 
-Keep `$full review` local across upstream updates. Verify that an existing PR and its queue settings stay untouched, even when the user requests a specific reviewer.
+Keep `$prflow review` local across upstream updates. Verify that an existing PR and its queue settings stay untouched, even when the user requests a specific reviewer.
