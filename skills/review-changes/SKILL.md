@@ -23,14 +23,20 @@ Confirm a nonempty diff. Exclude unrelated edits.
 ## Reviewer
 
 Use the [brief](references/reviewer.md) in session. If you wrote the change,
-the user requests a reviewer, or you're looping, send it verbatim to one
-fresh reviewer per round. Include repository, scope, intent, exclusions,
+the user requests a reviewer, or you're looping, send it verbatim to each
+fresh reviewer. Include repository, scope, intent, exclusions,
 check results and gaps, applicable UI guidance, and the diff if checkouts differ.
+
+Default to one reviewer per round. For the first delegated review, you
+may assign independent behaviors to parallel reviewers. Keep tightly
+coupled changes together. Cover the whole scope and include shared
+callers in each relevant assignment. The group counts as one round and
+approves only if every reviewer approves.
 
 Use T3 `delegate_task` with role `review`, otherwise native subagents
 (Codex `fork_turns: "none"`). Honor requested models and effort. For a
-multi-model pass requested by the user, send identical briefs independently
-and validate the combined findings.
+multi-model pass requested by the user, give each model the whole scope
+and the same brief independently. Validate the combined findings.
 
 Default to the strongest alternative at high effort. Prefer another family
 among equals. If no alternative exists, disclose it and use the current
