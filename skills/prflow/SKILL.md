@@ -14,8 +14,8 @@ Never push to the default branch. Use `--force-with-lease` only on this task's b
 
 ## Steps
 
-1. **Finish the change:** If on the default branch, create a branch first. Make the
-   smallest change that addresses the root cause.
+1. **Finish the change:** Branch first if on the default branch. Fix the root
+   cause with the smallest change that satisfies the original request.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
