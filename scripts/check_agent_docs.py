@@ -19,7 +19,7 @@ HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 CODE_SPAN = re.compile(r"`([^`]+)`")
 INSTALLED_LINK = re.compile(r"^- \[`([^`]+)`\]\(https://")
 SKILL_PATH = re.compile(r"^~/\.agents/skills/([^/]+)/SKILL\.md$")
-NOT_SKILLS = {"AGENTS.md", "CLAUDE.md"}
+NOT_SKILLS = {"AGENTS.md", "CLAUDE.md", "~/.agents/skills/<name>/SKILL.md"}
 REQUIRED_SKILLS = {"babysit-pr", "no-comments", "pr", "tdd", "test-design"}
 
 
