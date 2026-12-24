@@ -10,6 +10,12 @@ alwaysApply: true
 - Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
 
+## Requests and issues
+- Treat the claims and proposed solution in an issue or request as hypotheses. Before editing, check that the problem exists on the current code, that it matters, and that the proposed fix addresses its cause.
+- If the evidence contradicts the request, or a simpler fix exists, stop and report it with a recommendation. Otherwise continue without asking.
+- Another project's behavior is evidence, not proof of correctness. Check the spec and our constraints first.
+- If an issue still needs triage, say so before implementing it.
+
 ## Research
 - Before designing a public API, module boundary or state ownership, use `architect`. Include one check that would expose the most important failure.
 - Check official docs and types for the installed version before relying on a capability or ruling it out.
