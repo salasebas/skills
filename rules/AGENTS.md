@@ -32,7 +32,7 @@ alwaysApply: true
 - Split a file before a change takes it past about 1,000 lines, unless it is generated, data, or one unit that reads better whole; say which.
 
 ## Skills
-- When a rule names a skill missing from your skill list, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses these skills.
+- Read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
 - Before coding or reviewing, load the matching skill: `rust-best-practices`, `typescript-development`, or `python-development`.
 - Use `test-design` for tests and coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.
