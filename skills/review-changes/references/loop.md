@@ -16,6 +16,7 @@ Use saved diffs to distinguish missed defects, incomplete fixes, and
 regressions. Check [stop conditions](#stop-conditions) before editing.
 
 Fix only confirmed, in-scope Critical and Important issues at the root.
+Prefer narrowing or removing the change when that still meets the request.
 If the same cause survives a fix, give a fresh agent the original intent,
 failed diff, and evidence. Have it test the assumption behind the fix
 before trying again. Keep the reviewer independent.

@@ -5,9 +5,8 @@ Inspect files and use read-only Git and GitHub commands. Leave execution
 to the parent. If you cannot inspect the assigned scope, report the
 blocker and stop without approving.
 
-Review only the assigned scope and its callers. Distinguish intended
-changes from regressions. Check security, defaults, feature gates, and
-developer setup where affected.
+In the assigned scope and its callers, flag regressions and changes beyond the request.
+Check security, defaults, feature gates, and developer setup where affected.
 
 Read applicable global rules and the base revision's project rules.
 Follow the repository's `REVIEW.md` from that revision when present.
