@@ -24,7 +24,7 @@ alwaysApply: true
 - In Claude Code on macOS, run ordinary dev servers as background tasks. Use `launchd` with absolute paths when a server must survive session exit or idle cleanup under critical memory pressure. Report how to stop the job with `launchctl remove <label>`.
 
 ## Code quality
-- Fix the root cause. Limit changes to what correctness requires and the refactors the user requested.
+- Fix the root cause. Check other paths that rely on the same rule. Limit changes to what correctness requires and the refactors the user requested.
 - Prefer fewer branches, modes, and layers when behavior can stay the same.
 - Put logic in the module that owns the concept and reuse the project's existing helpers. Keep feature checks out of shared paths, and add no special-case branches to flows the change is not about.
 - Avoid pass-through wrappers and generic mechanisms that hide simple data.

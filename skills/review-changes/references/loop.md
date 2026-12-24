@@ -11,9 +11,22 @@ Save each round's revision or diff for comparison.
 ## After each round
 
 [Validate](../SKILL.md#validate-and-report) findings and severity yourself.
-Fix only confirmed, in-scope Critical and Important issues at the root.
-Prove each fix with a reproduction or focused check. Keep a permanent test
-only for a distinct regression or contract.
+From round two on, compare each blocker with the saved revisions. Record
+whether an earlier review missed it, a fix left it open, or a fix introduced
+it. Cite the decisive change or mark the origin unknown. Check the
+[stop conditions](#stop-conditions) before attempting another fix.
+
+Fix only confirmed, in-scope Critical and Important issues. Identify the
+rule that failed. If a fix leaves the same cause open, revisit the shared
+logic before editing. Explain why the fix fell short and how the revised
+rule covers both cases.
+
+When using Opus for payments, concurrency, dependency resolution, or a
+repeat fix, prefer high effort if available. Honor the user's effort setting.
+
+Verify the reported failure, other affected paths, and a valid case the
+fix could break. Use reproductions or focused checks. Keep a permanent
+test only for a distinct regression or contract.
 
 Rerun affected checks and compare diff size with the original.
 
@@ -27,8 +40,10 @@ verdicts, and fix summaries. Then reconcile both reports and verify earlier fixe
 **Incremental review.** After the required full passes, request another
 round only for open or disputed blockers or edits affecting behavior,
 contracts, instructions, or what tests prove. Send the original scope,
-the delta since review, and relevant IDs with evidence. Ask the reviewer
-to check only those changes and mark each ID resolved or still open.
+the delta since review, and relevant IDs with evidence. Limit review to
+the delta and paths affected by those IDs, including unchanged callers.
+Ask the reviewer to mark each ID resolved or still open and identify
+regressions introduced by the delta.
 
 ## Stop conditions
 
@@ -44,5 +59,6 @@ to check only those changes and mark each ID resolved or still open.
 ## Report
 
 Report each round's model, scope, and verdict. Give each ID's validated
-severity, outcome, and reason. List later edits and push status.
+severity, outcome, reason, and any origin recorded above. List later
+edits and push status.
 Push only after approval and only on request.
