@@ -8,7 +8,7 @@ description: Use when the user requests "prflow stop" or "prflow send".
 Only act on a direct request. If the mode is unclear, ask before publishing.
 
 - `prflow stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.
-- `prflow send` allows merging only after the merge gate and any required approval.
+- `prflow send` allows merging only after the readiness gate and send checks and any required approval.
 
 Never push to the default branch. Use `--force-with-lease` only on this task's branch after a rebase.
 
@@ -38,9 +38,9 @@ Never push to the default branch. Use `--force-with-lease` only on this task's b
 
 ## Readiness gate
 
-Check the latest commit on GitHub in both modes. The branch must be current
-and mergeable. Rebase and re-verify if behind or conflicted. Require all mandatory
-checks to pass. Resolve bot findings and human change requests.
+In both modes, check the latest commit on GitHub. Require a current, mergeable
+branch and passing required checks. Rebase and re-verify if behind or conflicted.
+Resolve bot findings and human requests. No human review may still request changes.
 
 If blocked by missing proof, an unclear goal, an obsolete PR, or work outside
 scope, stop watching. Use the question tool with the PR link if available,
@@ -66,19 +66,18 @@ editing:
 
 ### Handoff
 
-Report the PR link, head SHA, readiness, proof, review outcome, and risks.
+Report the PR link, head SHA, proof, review outcome, risks, and status
+(ready, waiting on human approval, or blocked).
 Confirm the PR is open and unmerged. State whether it is draft or WIP.
 
 ## Send only
 
-1. **Merge.** Verify the entire diff and wait for review bots.
-   Fix each finding or explain its dismissal. Ignore automated requests for
-   human review only when confident. If the gate cannot pass, follow the
-   blocker instructions above.
-   Once all gates pass, ask and wait for approval before merging changes to
-   CI workflows,
-   authentication, permissions, payments, or data migrations. Use the normal
-   merge method, never `--admin`. Confirm the merge on GitHub even when
-   using a queue or auto-merge.
-2. **Report.** Decide remaining questions yourself. Share the PR link,
-   merge commit, proof, and decisions.
+1. **Merge.** Require proof for the entire diff and wait for review bots.
+   Fix each bot finding or explain its dismissal. Ignore automated requests
+   for human review only when confident. If the gate cannot pass, follow the
+   blocker instructions above. Decide other unblocked questions yourself.
+   After all checks pass, ask and wait for approval before merging changes
+   to CI workflows, authentication, permissions, payments, or data migrations.
+   Use the normal merge method, never `--admin`. Wait until GitHub shows the
+   PR as merged, including when using a queue or auto-merge.
+2. **Report.** Share the PR link, merge commit, proof, and decisions.
