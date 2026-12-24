@@ -21,9 +21,6 @@ rule that failed. If a fix leaves the same cause open, revisit the shared
 logic before editing. Explain why the fix fell short and how the revised
 rule covers both cases.
 
-When using Opus for payments, concurrency, dependency resolution, or a
-repeat fix, prefer high effort if available. Honor the user's effort setting.
-
 Verify the reported failure, other affected paths, and a valid case the
 fix could break. Use reproductions or focused checks. Keep a permanent
 test only for a distinct regression or contract.
