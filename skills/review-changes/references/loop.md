@@ -6,12 +6,12 @@ changes code comments or diagnostic suppressions, run `no-comments` once
 on that scope before the first review. Run relevant checks on the result.
 
 Assign the first round using [Reviewer](../SKILL.md#reviewer).
+Parallel reviews count as one round and require unanimous approval.
 Save each round's revision or diff for comparison.
 
 ## After each round
 
-Collect all reports before editing.
-[Validate](../SKILL.md#validate-and-report) the combined findings and severity yourself.
+[Validate the findings](../SKILL.md#validate-and-report).
 Use saved diffs to distinguish missed defects, incomplete fixes, and
 regressions. Check [stop conditions](#stop-conditions) before editing.
 
