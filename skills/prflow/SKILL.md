@@ -27,8 +27,9 @@ Never push to the default branch. Use `--force-with-lease` only on this task's b
      **blast-radius** skill. Read `~/.agents/skills/blast-radius/SKILL.md` and
      follow it.
 3. **Review.** Run `deslop` once on your changes only and recheck affected
-   behavior. Then run `review-changes loop` with the requested reviewer model,
-   if specified. Resolve blockers before continuing.
+   behavior. Run `review-changes loop` on the full branch diff from the merge
+   base with the target, including local edits and untracked files. Honor the
+   requested reviewer model. Resolve blockers before continuing.
 4. **Open the PR.** Rebase onto the latest default branch. Recheck material
    changes after rebasing. Use `file-pr` and attach screenshots when helpful
    and supported.
