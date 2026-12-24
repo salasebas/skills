@@ -36,7 +36,7 @@ alwaysApply: true
 - Before coding or reviewing, load the matching skill: `rust-best-practices`, `typescript-development`, or `python-development`.
 - Use `test-design` for tests and coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.
-- Before writing or reviewing docs, load `technical-writing` and `unslop`.
+- Before writing or reviewing docs, load `technical-writing`.
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
 
 ### UI
@@ -62,11 +62,10 @@ alwaysApply: true
 - Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
-- Delegate independent work when it improves speed or quality.
-- Give each subagent fresh context, a focused task, and a clear expected result.
-- Unless the user or skill specifies otherwise, use Sol in Codex or Sonnet in Claude Code for straightforward research and retrieval. Inherit the session model and effort for remaining work except as specified below.
-- In Claude Code, implement directly by default. When parallel work is worthwhile, give Sonnet at medium effort independent tasks with fixed interfaces and acceptance checks. Own integration and verification.
-- In Codex, keep a single short change local. For parallel implementation, agree on interfaces first. Give Sol independent tasks with an established pattern and a clear acceptance check. Keep contract decisions and high-risk changes with the session model. Integrate and verify the result yourself.
+- Delegate independent work when it improves speed or quality. Give each agent fresh context, a focused task, and an expected result.
+- Unless the user or skill specifies otherwise, use Sol in Codex or Sonnet in Claude Code for straightforward research and retrieval. Otherwise inherit the session model and effort, except below.
+- Implement directly in Claude Code by default. Keep single short changes local in Codex.
+- For parallel implementation, agree on interfaces and acceptance checks first. Use Sonnet at medium effort in Claude Code. In Codex, give Sol established patterns and keep contract decisions and high-risk work with the session model. Integrate and verify the work yourself.
 - Keep changes to shared files or interfaces with one owner.
 - Keep pushes, deletions, and other destructive operations with the main agent.
 

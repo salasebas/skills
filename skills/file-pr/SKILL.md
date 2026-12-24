@@ -9,17 +9,8 @@ Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
 contents match the goal.
 
-PR titles usually become commit messages, so follow the repository's title
-conventions. Look at recently merged PRs and Git history for examples. Prefer a
-concise, human-readable title that explains why the change matters:
-
-BAD
-
-> ❌ perf(server): negotiate permessage-deflate on the websocket
-
-GOOD
-
-> ✅ perf(server): cut websocket frame size by 70%+ with gzipping
+Follow title conventions in recent merges and Git history. Use a concise
+title that explains why the change matters.
 
 Keep scratch files local. Write the description with the `pr` skill.
 Under Evidence, include check results or before-and-after captures and
