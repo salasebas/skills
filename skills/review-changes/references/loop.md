@@ -21,11 +21,9 @@ If the same cause survives a fix, give a fresh agent the original intent,
 failed diff, and evidence. Have it test the assumption behind the fix
 before trying again. Keep the reviewer independent.
 
-Use focused checks to verify the fix, related paths, and a valid case
-the fix could break. Confirm the checks ran. Keep a permanent test only
-for a distinct regression or contract.
-
-Rerun affected checks and compare diff size with the original.
+Run affected checks, including the fix, related paths, and a valid case
+the fix could break. Confirm they ran. Keep permanent tests only for
+distinct regressions or contracts. Compare diff size with the original.
 
 ## Follow-up rounds
 

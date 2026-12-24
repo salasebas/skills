@@ -49,10 +49,9 @@ intentional upstream behavior. The parent may run authorized focused
 checks in isolation without changing the reviewed tree.
 After independent review, validate and credit existing PR feedback.
 
-Group confirmed findings by cause, highest impact first. Apply the
-brief's format and optional finding limit to the combined report.
-Put gaps under `Not checked`. Summarize the
-change and recommend shipping or list blocking IDs.
+Group confirmed findings by cause, highest impact first. Apply the brief
+to the combined report, including its limit on nits. List gaps under
+`Not checked`. Summarize the change and recommend shipping or list blockers by ID.
 [Post to GitHub](references/post-to-github.md) only on request.
 
 ## Tests audit

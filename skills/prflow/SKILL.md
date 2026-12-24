@@ -8,7 +8,7 @@ description: Use when the user requests "prflow stop" or "prflow send".
 Only act on a direct request. If the mode is unclear, ask before publishing.
 
 - `prflow stop` leaves the PR open for the user. Never merge, enable auto-merge, enter a merge queue, or delegate merging. Disable existing auto-merge and remove the PR from any merge queue before starting and before each push.
-- `prflow send` allows merging only after the merge gate and any required approval.
+- `prflow send` allows merging only after the readiness gate and send checks and any required approval.
 
 Never push to the default branch. Use `--force-with-lease` only on this task's branch after a rebase.
 
@@ -36,12 +36,20 @@ Never push to the default branch. Use `--force-with-lease` only on this task's b
    (`watch_pull_request` in T3 Code) to monitor CI and review bots. Prove any
    fixes before pushing.
 
+## Readiness gate
+
+In both modes, check the latest commit on GitHub. Require a current, mergeable
+branch and passing required checks. Rebase and re-verify if behind or conflicted.
+Resolve bot findings and human requests. No human review may still request changes.
+
+If blocked by missing proof, an unclear goal, an obsolete PR, or work outside
+scope, stop watching. Use the question tool with the PR link if available,
+the blocker, and options. Recommend one first.
+
 ## Stop only
 
-**Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
-   with the base branch, mergeable, not draft/`WIP:`, auto-merge is off,
-   required checks are green, and review bots/human requests are resolved. Stop
-   watching and hand off.
+Confirm the PR is open, ready for review, free of `WIP:`, and has auto-merge
+off. Stop watching and hand off.
 
 ### WIP on pushback
 
@@ -56,38 +64,20 @@ editing:
    resolved and pushed, remove `WIP:` and mark ready (`gh pr ready`) so CI and
    bots run before stopping at the gate.
 
-### Handoff and blockers
+### Handoff
 
-Report: PR link, head SHA, readiness state (ready / waiting on human approval /
-blocked), proof, review outcome, risks, and explicit confirmation that the PR
-is open, unmerged, and whether it is draft/WIP. If blocked (cannot prove,
-ambiguous goal, obsolete PR, or out-of-scope action), stop watching and ask the
-user with the question tool (recommendation first).
+Report the PR link, head SHA, proof, review outcome, risks, and status
+(ready, waiting on human approval, or blocked).
+Confirm the PR is open and unmerged. State whether it is draft or WIP.
 
 ## Send only
 
-1. **Merge:** After the gate passes, ask before merging changes to CI workflows,
-   authentication, permissions, payments, or data migrations. Wait for approval
-   in those cases. Use the normal merge method
-   (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
-   shows the PR as merged.
-2. **Report:** Share the PR link, merge commit, proof, and decisions made.
-
-### Merge gate
-
-All true on the latest commit:
-
-- Proof covers every change in the diff.
-- Required checks are green and review bots finished (each finding fixed or
-  dismissed with a reason; ignore bot "needs human review" stamps if confident).
-- No human review still requests changes.
-- Branch is up to date with the default branch and mergeable (`BEHIND` or
-  `DIRTY` means rebase and re-verify).
-
-### Asking the user
-
-If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal,
-obsolete PR, or out-of-scope action like prod/data deletion), stop watching the
-PR and use the harness question tool with the PR link, blocker, and options
-(recommendation first). Decide everything else yourself and list those calls in
-the final report.
+1. **Merge.** Require proof for the entire diff and wait for review bots.
+   Fix each bot finding or explain its dismissal. Ignore automated requests
+   for human review only when confident. If the gate cannot pass, follow the
+   blocker instructions above. Decide other unblocked questions yourself.
+   After all checks pass, ask and wait for approval before merging changes
+   to CI workflows, authentication, permissions, payments, or data migrations.
+   Use the normal merge method, never `--admin`. Wait until GitHub shows the
+   PR as merged, including when using a queue or auto-merge.
+2. **Report.** Share the PR link, merge commit, proof, and decisions.
