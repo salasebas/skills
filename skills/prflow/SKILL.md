@@ -19,7 +19,15 @@ Never push to the default branch. Use `--force-with-lease` only on this task's b
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
-3. **Review.** Run `review-changes loop` with the requested reviewer model,
+   - For a performance number, vet the baseline, and each later number, with the
+     **benchmark-checklist** skill. Read
+     `~/.agents/skills/benchmark-checklist/SKILL.md` and follow it. Where `nproc`
+     is unavailable, use the platform's equivalent core count.
+   - For a change to a shared contract, find what else it could break with the
+     **blast-radius** skill. Read `~/.agents/skills/blast-radius/SKILL.md` and
+     follow it.
+3. **Review.** Run `deslop` once on your changes only and recheck affected
+   behavior. Then run `review-changes loop` with the requested reviewer model,
    if specified. Resolve blockers before continuing.
 4. **Open the PR.** Rebase onto the latest default branch. Recheck material
    changes after rebasing. Use `file-pr` and attach screenshots when helpful
