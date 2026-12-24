@@ -11,9 +11,17 @@ Save each round's revision or diff for comparison.
 ## After each round
 
 [Validate](../SKILL.md#validate-and-report) findings and severity yourself.
+Use saved diffs to distinguish missed defects, incomplete fixes, and
+regressions. Check [stop conditions](#stop-conditions) before editing.
+
 Fix only confirmed, in-scope Critical and Important issues at the root.
-Prove each fix with a reproduction or focused check. Keep a permanent test
-only for a distinct regression or contract.
+If the same cause survives a fix, give a fresh agent the original intent,
+failed diff, and evidence. Have it test the assumption behind the fix
+before trying again. Keep the reviewer independent.
+
+Use focused checks to verify the fix, related paths, and a valid case
+the fix could break. Confirm the checks ran. Keep a permanent test only
+for a distinct regression or contract.
 
 Rerun affected checks and compare diff size with the original.
 
@@ -28,7 +36,8 @@ verdicts, and fix summaries. Then reconcile both reports and verify earlier fixe
 round only for open or disputed blockers or edits affecting behavior,
 contracts, instructions, or what tests prove. Send the original scope,
 the delta since review, and relevant IDs with evidence. Ask the reviewer
-to check only those changes and mark each ID resolved or still open.
+to check the delta and affected callers for regressions and mark each
+ID resolved or still open.
 
 ## Stop conditions
 
