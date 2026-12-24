@@ -50,14 +50,11 @@ alwaysApply: true
 - When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 
 ## Review
-- Use `blast-radius` when a change to a shared contract could break other consumers.
 - Treat a review finding from any source as a hypothesis: confirm it against the code before you present it or act on it.
-- Before submitting your own code for review, run `deslop` once on your changes only. Recheck affected behavior.
 
 ## Verification
 - Run checks for the changed behavior and affected consumers. Honor required project checks. Leave full suites and feature matrices to CI unless requested. Report gaps.
 - For performance fixes, measure the bottleneck before editing. Rerun the same workload, verify equivalent results and link the local before-and-after measurements. Report any missing baseline.
-- Use `benchmark-checklist` when running a benchmark or reporting a measured speedup or regression. Where nproc is unavailable, use the platform’s equivalent core count.
 
 ## Comments
 - Use names, types, and structure to explain code we control. Reserve comments for legal notices, public API contracts, `// prettier-ignore`, and external constraints the code cannot express. Include issue or RFC links only for those constraints. When unsure, omit the comment.
