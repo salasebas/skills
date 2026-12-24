@@ -5,12 +5,13 @@ and untracked files. Record the initial diff size. If the diff adds or
 changes code comments or diagnostic suppressions, run `no-comments` once
 on that scope before the first review. Run relevant checks on the result.
 
-Send the whole change to a fresh [reviewer](../SKILL.md#reviewer).
+Assign the first round using [Reviewer](../SKILL.md#reviewer).
+Parallel reviews count as one round and require unanimous approval.
 Save each round's revision or diff for comparison.
 
 ## After each round
 
-[Validate](../SKILL.md#validate-and-report) findings and severity yourself.
+[Validate the findings](../SKILL.md#validate-and-report).
 Use saved diffs to distinguish missed defects, incomplete fixes, and
 regressions. Check [stop conditions](#stop-conditions) before editing.
 
@@ -27,10 +28,16 @@ Rerun affected checks and compare diff size with the original.
 
 ## Follow-up rounds
 
-**Second full review.** For changes to existing public contracts, security,
-permissions, or irreversible effects, send the entire updated diff to a
-fresh reviewer once more, even after approval. Withhold prior findings,
-verdicts, and fix summaries. Then reconcile both reports and verify earlier fixes.
+**Second full review.** Run this pass once, even after approval, when
+any of these conditions first applies.
+
+- The change affects an existing public contract, security, or permissions.
+- A failure could cause harm that reverting the change cannot undo.
+- A fix invalidates an assumption elsewhere in the change or in a caller.
+
+Give each fresh [reviewer](../SKILL.md#reviewer) the entire updated diff.
+Withhold prior findings, verdicts, and fix summaries.
+Then reconcile the reports and verify earlier fixes.
 
 **Incremental review.** After the required full passes, request another
 round only for open or disputed blockers or edits affecting behavior,

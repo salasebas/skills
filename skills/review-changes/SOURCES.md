@@ -14,8 +14,9 @@ disagreements, and the local stop rule for regressions in successive fixes.
 The local loop checks changed comments and suppressions with `no-comments` before the first review. [Tests reviewer](references/tests.md)
 loads `test-design` directly so it works without the global rules.
 
-Unlike sol-loop, a change to an existing public contract, security,
-permissions, or irreversible effects gets a second independent full pass.
+Unlike sol-loop, the first round can split independent behaviors across
+reviewers. The [second full review](references/loop.md#follow-up-rounds)
+also covers fixes that invalidate assumptions outside the fix itself.
 Fresh reviews found missed defects in [#1623](https://github.com/salasebas/saml-rs/pull/1623)
 and [#1622](https://github.com/salasebas/saml-rs/pull/1622). Both changed
 the reviewer model and scope. Neither isolates the effect of a second pass.

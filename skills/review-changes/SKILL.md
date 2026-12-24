@@ -23,14 +23,17 @@ Confirm a nonempty diff. Exclude unrelated edits.
 ## Reviewer
 
 Use the [brief](references/reviewer.md) in session. If you wrote the change,
-the user requests a reviewer, or you're looping, send it verbatim to one
-fresh reviewer per round. Include repository, scope, intent, exclusions,
+the user requests a reviewer, or you're looping, send it verbatim to each
+fresh reviewer. Include repository, scope, intent, exclusions,
 check results and gaps, applicable UI guidance, and the diff if checkouts differ.
 
+Default to one reviewer. In the first round, you may split independent
+behaviors across parallel reviewers. Keep coupled changes together and
+cover the whole scope, including shared callers in each relevant assignment.
+For a user-requested multi-model pass, give each model the whole scope instead.
+
 Use T3 `delegate_task` with role `review`, otherwise native subagents
-(Codex `fork_turns: "none"`). Honor requested models and effort. For a
-multi-model pass requested by the user, send identical briefs independently
-and validate the combined findings.
+(Codex `fork_turns: "none"`). Honor requested models and effort.
 
 Default to the strongest alternative at high effort. Prefer another family
 among equals. If no alternative exists, disclose it and use the current
@@ -39,7 +42,8 @@ Missing requested models, failed runs, and missing replies block approval.
 
 ## Validate and report
 
-Verify each finding and severity against the reviewed revision and contract.
+Collect all reports from independent reviewers. Verify each finding and
+severity yourself against the reviewed revision and contract.
 Check any pinned reference before calling a difference a bug. Separate
 intentional upstream behavior. The parent may run authorized focused
 checks in isolation without changing the reviewed tree.
