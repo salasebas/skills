@@ -32,12 +32,11 @@ actual behavior, impact, and minimal root-cause fix. Cite a check result
 or exact code path. Flag unverified gaps.
 
 - Critical: broken core behavior, security failures, data loss.
-- Important: a proven defect that materially impairs a supported task
-  or breaks a required functional contract. Missing coverage also qualifies
-  when required tests would miss such a failure. Explain the consequence.
-  A rare trigger alone does not reduce the impact.
-- Nit: minor defects with no material impact, optional cleanup, duplication,
-  style, or rule violations with no further consequence. Report at most five.
+- Important: proven defects that materially impair a supported task,
+  break a required contract, or silently skip required checks. Include
+  coverage gaps that hide such failures. Judge impact even on rare paths.
+- Nit: cosmetic defects, optional cleanup, or rule violations with no
+  further impact. Report at most five.
 
 Return CHANGES for any verified Critical or Important finding. Otherwise return
 APPROVE. List incomplete checks.

@@ -11,19 +11,17 @@ Save each round's revision or diff for comparison.
 ## After each round
 
 [Validate](../SKILL.md#validate-and-report) findings and severity yourself.
-From round two on, compare each blocker with the saved revisions. Record
-whether an earlier review missed it, a fix left it open, or a fix introduced
-it. Cite the decisive change or mark the origin unknown. Check the
-[stop conditions](#stop-conditions) before attempting another fix.
+Use saved diffs to distinguish missed defects, incomplete fixes, and
+regressions. Check [stop conditions](#stop-conditions) before editing.
 
-Fix only confirmed, in-scope Critical and Important issues. Identify the
-rule that failed. If a fix leaves the same cause open, revisit the shared
-logic before editing. Explain why the fix fell short and how the revised
-rule covers both cases.
+Fix only confirmed, in-scope Critical and Important issues at the root.
+If the same cause survives a fix, give a fresh agent the original intent,
+failed diff, and evidence. Have it test the assumption behind the fix
+before trying again. Keep the reviewer independent.
 
-Verify the reported failure, other affected paths, and a valid case the
-fix could break. Use reproductions or focused checks. Keep a permanent
-test only for a distinct regression or contract.
+Use focused checks to verify the fix, related paths, and a valid case
+the fix could break. Confirm the checks ran. Keep a permanent test only
+for a distinct regression or contract.
 
 Rerun affected checks and compare diff size with the original.
 
@@ -37,10 +35,9 @@ verdicts, and fix summaries. Then reconcile both reports and verify earlier fixe
 **Incremental review.** After the required full passes, request another
 round only for open or disputed blockers or edits affecting behavior,
 contracts, instructions, or what tests prove. Send the original scope,
-the delta since review, and relevant IDs with evidence. Limit review to
-the delta and paths affected by those IDs, including unchanged callers.
-Ask the reviewer to mark each ID resolved or still open and identify
-regressions introduced by the delta.
+the delta since review, and relevant IDs with evidence. Ask the reviewer
+to check the delta and affected callers for regressions and mark each
+ID resolved or still open.
 
 ## Stop conditions
 
@@ -56,6 +53,5 @@ regressions introduced by the delta.
 ## Report
 
 Report each round's model, scope, and verdict. Give each ID's validated
-severity, outcome, reason, and any origin recorded above. List later
-edits and push status.
+severity, outcome, and reason. List later edits and push status.
 Push only after approval and only on request.
