@@ -9,6 +9,7 @@ alwaysApply: true
 - Only turn recurring mistakes into lasting rules. Remove obsolete or redundant memories when updating them.
 - Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
+- When the user asks to update "mi nave", their computer's setup, pull `~/Projects/dotfiles` and follow its `AGENTS.md` to update the machine. Then do the same with the `AGENTS.md` of `github.com/salasebas/skills`.
 
 ## Research
 - Before designing a public API, module boundary or state ownership, use `architect`. Include one check that would expose the most important failure.
