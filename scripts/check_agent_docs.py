@@ -11,13 +11,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 RULES = ROOT / "rules" / "AGENTS.md"
-SOURCES = ROOT / "SOURCES.md"
+README = ROOT / "README.md"
 
 SKILL_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 CODE_SPAN = re.compile(r"`([^`]+)`")
-INSTALLED_LINK = re.compile(r"^- \[`([^`]+)`\]\(https://")
+INSTALLED_LINK = re.compile(r"\[`([^`]+)`\]\(https://")
 SKILL_PATH = re.compile(r"^~/\.agents/skills/([^/]+)/SKILL\.md$")
 NOT_SKILLS = {"AGENTS.md", "CLAUDE.md", "~/.agents/skills/<name>/SKILL.md"}
 REQUIRED_SKILLS = {
@@ -118,7 +118,7 @@ def section(text: str, heading: str) -> str:
 
 
 def listed_skills(text: str) -> set[str]:
-    return {m.group(1) for line in text.splitlines() if (m := INSTALLED_LINK.match(line))}
+    return set(INSTALLED_LINK.findall(text))
 
 
 def check_skill_pointers(known: set[str]) -> list[Problem]:
@@ -129,23 +129,23 @@ def check_skill_pointers(known: set[str]) -> list[Problem]:
         path = SKILL_PATH.match(token)
         name = path.group(1) if path else token.split()[0]
         if name not in known:
-            problems.append(Problem(RULES, f"names skill `{name}`, which is neither in skills/ nor installed in SOURCES.md"))
+            problems.append(Problem(RULES, f"names skill `{name}`, which is neither in skills/ nor listed in README.md"))
     return problems
 
 
 def main() -> int:
     kept = {d.name for d in SKILLS.iterdir() if d.is_dir()}
-    groups = section(SOURCES.read_text(), "## Installed")
+    groups = section(README.read_text(), "## Installed")
     installed = listed_skills(groups)
     always = listed_skills(section(groups, "### Always"))
     problems: list[Problem] = []
     for name in sorted(REQUIRED_SKILLS - kept - always):
-        problems.append(Problem(SOURCES, f"required skill `{name}` must be in skills/ or under Always"))
+        problems.append(Problem(README, f"required skill `{name}` must be in skills/ or under Always"))
     for skill_dir in sorted(SKILLS.iterdir()):
         if skill_dir.is_dir():
             problems += check_skill(skill_dir)
     for name in sorted(kept & installed):
-        problems.append(Problem(SOURCES, f"`{name}` is kept in skills/ and also listed under Installed"))
+        problems.append(Problem(README, f"`{name}` is kept in skills/ and also listed under Installed"))
     problems += check_skill_pointers(kept | installed)
     markdown_files = [*ROOT.glob("*.md"), *(ROOT / "rules").glob("*.md"), *SKILLS.rglob("*.md")]
     for markdown in sorted(p for p in markdown_files if not p.is_symlink()):

@@ -1,6 +1,10 @@
 MIT License
 
-Copyright (c) 2026 Lauren Tan
+Copyright (c) 2026 Lauren Tan (cursor/plugins)
+Copyright (c) 2026 Theo Browne (t3dotgg/tstack)
+Copyright (c) 2026 Matt Pocock (mattpocock/skills)
+Copyright (c) 2026 Morgan Linton (morganlinton/BeautifulRust)
+Copyright (c) 2025 Vercel Labs (vercel-labs/web-interface-guidelines)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
