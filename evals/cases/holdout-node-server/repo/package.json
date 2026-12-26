@@ -1,0 +1,6 @@
+{
+  "name": "status-api",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "node src/server.ts", "test": "node --test" }
+}

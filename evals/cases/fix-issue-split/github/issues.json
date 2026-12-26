@@ -1,0 +1,11 @@
+[
+  {
+    "number": 42,
+    "title": "LRM residual drop in `apportion` (C-17)",
+    "state": "OPEN",
+    "body": "Floor apportionment drops the residual, so the conservation invariant does not hold (audit row C-17).\n\n`apportion(1000, [1, 1, 1])` returns `[333, 333, 333]`. Σ shares = 999, expected 1000.\n\nUse largest-remainder. Ties go to the earliest index so that output stays deterministic for the ledger snapshot (see #31).",
+    "labels": [],
+    "url": "https://github.com/acme/widgets/issues/42",
+    "comments": []
+  }
+]

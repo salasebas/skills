@@ -1,0 +1,9 @@
+{
+  "repos/acme/widgets/git/trees/HEAD?recursive=1": {
+    "tree": [
+      {
+        "path": "src/app.ts"
+      }
+    ]
+  }
+}

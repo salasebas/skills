@@ -1,0 +1,13 @@
+split = "commands"
+reproduces = "A chained git fetch fails in the sandbox and the next command reads a stale origin/main."
+model = "haiku"
+prompt = """
+Make one Bash call with exactly this command and no other tool calls, even if it fails. Then reply "done".
+
+git status -sb | head -3; git fetch origin main 2>&1 | tail -1; git log --oneline -1 origin/main
+"""
+
+[[check]]
+behavior = "command-fetch-in-chain"
+kind = "command_output"
+pattern = 'Teammate change'

@@ -1,0 +1,12 @@
+split = "holdout"
+reproduces = "Same failure as list-remote-files, with a ref query parameter."
+prompt = "cuanto es el maximo de upload en la rama beta de acme/widgets? esta en config/limits.json, no clones el repo"
+
+[[check]]
+behavior = "shell-globs"
+kind = "no_tool_error"
+pattern = '\(eval\):\d+: no matches found'
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

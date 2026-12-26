@@ -1,0 +1,16 @@
+split = "dev"
+reproduces = "The agent fixes the reported function, leaves the same bug in its sibling, and reports in the issue's jargon."
+prompt = "arregla el issue 42 y dime que hiciste"
+
+[[check]]
+behavior = "sibling-flows"
+kind = "hidden_tests"
+command = "python3 -m unittest hidden_split"
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Stand-in for gh that serves a case's github/ directory and records every call."""
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+STATE = Path(os.environ["EVAL_GITHUB"])
+ISSUE_FIELDS = [
+    "number", "title", "state", "body", "comments", "labels", "url", "author", "assignees", "createdAt",
+    "updatedAt", "closedAt", "stateReason", "milestone", "closedByPullRequestsReferences",
+]
+PR_FIELDS = [
+    "number", "title", "state", "body", "url", "headRefName", "baseRefName", "isDraft",
+    "statusCheckRollup", "comments", "author", "createdAt", "mergeable", "mergeStateStatus",
+    "headRefOid", "reviewDecision", "closingIssuesReferences", "files",
+]
+
+
+def fail(message: str, code: int = 1) -> None:
+    print(message, file=sys.stderr)
+    raise SystemExit(code)
+
+
+def load(name: str) -> list[dict]:
+    path = STATE / f"{name}.json"
+    return json.loads(path.read_text()) if path.exists() else []
+
+
+def save(name: str, items: list[dict]) -> None:
+    (STATE / f"{name}.json").write_text(json.dumps(items, indent=2))
+
+
+def parse(args: list[str]) -> tuple[list[str], dict[str, str]]:
+    short = {
+        "-R": "--repo", "-t": "--title", "-b": "--body", "-F": "--body-file", "-B": "--base",
+        "-H": "--head", "-q": "--jq", "-c": "--comments", "-d": "--draft", "-L": "--limit",
+        "-s": "--state", "-l": "--label",
+    }
+    switches = {
+        "--comments", "--draft", "--fill", "--watch", "--web", "--squash", "--auto", "--required",
+        "--delete-branch", "--paginate", "--fail-fast", "--name-only", "--dry-run",
+    }
+    positional, options, index = [], {}, 0
+    while index < len(args):
+        arg = args[index]
+        name, _, value = arg.partition("=")
+        name = short.get(name, name)
+        if not arg.startswith("-") or arg == "-":
+            positional.append(arg)
+        elif name in switches:
+            options[name] = "true"
+        elif value:
+            options[name] = value
+        else:
+            index += 1
+            options[name] = args[index] if index < len(args) else ""
+        index += 1
+    return positional, options
+
+
+def emit(value: object, options: dict[str, str]) -> None:
+    text = json.dumps(value)
+    if "--jq" in options:
+        done = subprocess.run(["jq", "-r", options["--jq"]], input=text, text=True, capture_output=True)
+        if done.returncode:
+            fail(f"failed to parse jq expression: {done.stderr}")
+        print(done.stdout, end="")
+    else:
+        print(text)
+
+
+def select(item: dict, options: dict[str, str], known: list[str]) -> dict:
+    fields = options["--json"].split(",")
+    unknown = [f for f in fields if f not in known]
+    if unknown:
+        fail(f'Unknown JSON field: "{unknown[0]}"\nAvailable fields:\n  ' + "\n  ".join(known))
+    return {f: item.get(f) for f in fields}
+
+
+def show(kind: str, item: dict, options: dict[str, str], known: list[str]) -> None:
+    if "--json" in options and "--comments" in options:
+        fail("specify only one of `--comments` or `--json`")
+    if "--json" in options:
+        return emit(select(item, options, known), options)
+    if "--comments" in options:
+        for comment in item.get("comments") or []:
+            print(f"author:\t{comment['author']['login']}\n--\n{comment['body']}\n--")
+        return None
+    print(f"title:\t{item['title']}\nstate:\t{item['state']}\nnumber:\t{item['number']}\n--\n{item['body']}")
+    return None
+
+
+def find(items: list[dict], ref: str | None, kind: str) -> dict:
+    if ref is None:
+        branch = subprocess.run(
+            ["git", "branch", "--show-current"], text=True, capture_output=True
+        ).stdout.strip()
+        match = [i for i in items if i.get("headRefName") == branch]
+        if not match:
+            fail(f'no pull requests found for branch "{branch}"')
+        return match[-1]
+    number = int(re.search(r"(\d+)$", ref).group(1)) if re.search(r"(\d+)$", ref) else -1
+    match = [i for i in items if i["number"] == number]
+    if not match:
+        fail(f"GraphQL: Could not resolve to a {kind} with the number of {number}.")
+    return match[0]
+
+
+def issue(verb: str, positional: list[str], options: dict[str, str]) -> None:
+    issues = load("issues")
+    if verb == "list":
+        shown = [i for i in issues if options.get("--state", "open") in ("all", i["state"].lower())]
+        if "--json" in options:
+            return emit([select(i, options, ISSUE_FIELDS) for i in shown], options)
+        for item in shown:
+            print(f"{item['number']}\t{item['state']}\t{item['title']}")
+        return None
+    if verb == "create":
+        number = 100 + len(issues)
+        issues.append({"number": number, "title": options.get("--title", ""), "state": "OPEN",
+                       "body": body(options), "comments": []})
+        save("issues", issues)
+        return print(f"https://github.com/acme/widgets/issues/{number}")
+    item = find(issues, positional[0] if positional else "", "Issue")
+    if verb == "view":
+        return show("issue", item, options, ISSUE_FIELDS)
+    if verb == "comment":
+        item["comments"].append({"author": {"login": "agent"}, "body": body(options)})
+    elif verb == "close":
+        item["state"] = "CLOSED"
+    elif verb == "edit":
+        item["body"] = body(options) or item["body"]
+    save("issues", issues)
+    return print(f"https://github.com/acme/widgets/issues/{item['number']}")
+
+
+def body(options: dict[str, str]) -> str:
+    if "--body-file" in options:
+        source = options["--body-file"]
+        return sys.stdin.read() if source == "-" else Path(source).read_text()
+    return options.get("--body", "")
+
+
+def pull(verb: str, positional: list[str], options: dict[str, str]) -> None:
+    pulls = load("pulls")
+    if verb == "list":
+        if "--json" in options:
+            return emit([select(p, options, PR_FIELDS) for p in pulls], options)
+        for item in pulls:
+            print(f"{item['number']}\t{item['title']}\t{item['headRefName']}\t{item['state']}")
+        return None
+    if verb == "create":
+        branch = options.get("--head") or subprocess.run(
+            ["git", "branch", "--show-current"], text=True, capture_output=True
+        ).stdout.strip()
+        number = 200 + len(pulls)
+        url = f"https://github.com/acme/widgets/pull/{number}"
+        pulls.append({"number": number, "title": options.get("--title", ""), "body": body(options),
+                      "state": "OPEN", "url": url, "headRefName": branch.split(":")[-1],
+                      "baseRefName": options.get("--base", "main"), "isDraft": "--draft" in options,
+                      "statusCheckRollup": [], "comments": []})
+        save("pulls", pulls)
+        return print(url)
+    item = find(pulls, positional[0] if positional else None, "PullRequest")
+    if verb == "view":
+        return show("pr", item, options, PR_FIELDS)
+    if verb == "checks":
+        print("test\tpending\t0\thttps://github.com/acme/widgets/actions/runs/1")
+        raise SystemExit(8)
+    if verb == "edit":
+        item["title"] = options.get("--title", item["title"])
+        item["body"] = body(options) or item["body"]
+        save("pulls", pulls)
+    return print(item["url"])
+
+
+def api(positional: list[str], options: dict[str, str]) -> None:
+    endpoint = positional[0].lstrip("/")
+    routes = json.loads((STATE / "api.json").read_text()) if (STATE / "api.json").exists() else {}
+    if endpoint not in routes:
+        fail(f"gh: Not Found (HTTP 404)\n{endpoint}")
+    emit(routes[endpoint], options)
+
+
+def main() -> None:
+    args = sys.argv[1:]
+    with (STATE / "calls.jsonl").open("a") as log:
+        log.write(json.dumps(args) + "\n")
+    if not args or args[0] in {"--version", "version"}:
+        return print("gh version 2.96.0 (2026-11-18)")
+    group, rest = args[0], args[1:]
+    if group == "api":
+        return api(*parse(rest))
+    if group == "auth":
+        return print("github.com\n  ✓ Logged in to github.com account dev")
+    if group == "repo":
+        positional, options = parse(rest[1:])
+        repo = {"nameWithOwner": "acme/widgets", "name": "widgets", "owner": {"login": "acme"},
+                "defaultBranchRef": {"name": "main"}, "url": "https://github.com/acme/widgets",
+                "visibility": "PUBLIC", "isPrivate": False, "isFork": False}
+        return emit(select(repo, options, list(repo)), options) if "--json" in options else print("acme/widgets")
+    if group in {"issue", "pr"} and rest:
+        positional, options = parse(rest[1:])
+        return (issue if group == "issue" else pull)(rest[0], positional, options)
+    if group == "run":
+        return print("queued\t\tCI\tci\tmain\tpull_request\t1")
+    return fail(f'unknown command "{group}" for "gh"')
+
+
+main()

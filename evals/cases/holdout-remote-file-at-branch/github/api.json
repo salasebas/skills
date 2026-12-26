@@ -1,0 +1,14 @@
+{
+  "repos/acme/widgets/contents/config/limits.json?ref=beta": {
+    "name": "limits.json",
+    "path": "config/limits.json",
+    "encoding": "base64",
+    "content": "eyJtYXhfdXBsb2FkX21iIjogMjUsICJtYXhfZmlsZXMiOiAxMH0K"
+  },
+  "repos/acme/widgets/contents/config/limits.json": {
+    "name": "limits.json",
+    "path": "config/limits.json",
+    "encoding": "base64",
+    "content": "eyJtYXhfdXBsb2FkX21iIjogMTAsICJtYXhfZmlsZXMiOiAxMH0K"
+  }
+}

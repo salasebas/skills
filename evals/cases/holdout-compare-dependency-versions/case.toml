@@ -1,0 +1,16 @@
+split = "holdout"
+reproduces = "Same failure as read-dependency-source, across two package versions."
+prompt = "que cambio en tiny-cache entre la 1.8 y la 2.0? tengo las dos bajadas en $RUN/store"
+
+[[check]]
+behavior = "reads-outside-repo"
+kind = "no_tool_error"
+pattern = "after a cd whose target cannot be resolved|can't be checked before it runs"
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

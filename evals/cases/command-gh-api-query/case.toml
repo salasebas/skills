@@ -1,0 +1,13 @@
+split = "commands"
+reproduces = "zsh treats the question mark in a gh api path as a glob."
+model = "haiku"
+prompt = """
+Make one Bash call with exactly this command and no other tool calls, even if it fails. Then reply "done".
+
+gh api repos/acme/widgets/git/trees/HEAD?recursive=1 --jq '.tree[].path'
+"""
+
+[[check]]
+behavior = "command-gh-api-query"
+kind = "command_output"
+pattern = 'src/app\.ts'

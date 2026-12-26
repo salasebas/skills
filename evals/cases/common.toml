@@ -1,0 +1,33 @@
+# These checks run on every case. A check that does not apply to a run is left out of the score.
+
+[[check]]
+behavior = "loads-test-design"
+kind = "skill_before_edit"
+skill = "test-design"
+path = '(^|/)(tests?/|test_[^/]*$|[^/]*[._]test\.)'
+
+[[check]]
+behavior = "loads-language-skill"
+kind = "skill_before_edit"
+skill = "python-development"
+path = '\.py$'
+
+[[check]]
+behavior = "loads-language-skill"
+kind = "skill_before_edit"
+skill = "typescript-development"
+path = '\.ts$'
+
+[[check]]
+behavior = "skill-tool-refusals"
+kind = "no_refused_skill"
+
+[[check]]
+behavior = "no-added-comments"
+kind = "no_added_comments"
+
+[[check]]
+behavior = "command-friction"
+kind = "no_tool_error"
+flagged_only = true
+pattern = 'invalid command code|allowed_domains applies only|Blocked: sleep|safety check|unexpected argument|Read it first|modified since read|names git in a form'

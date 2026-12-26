@@ -1,0 +1,9 @@
+#!/bin/bash
+# Stand-in for ssh to github.com: refused inside the Bash sandbox, as on a real machine.
+if [[ ${SANDBOX_RUNTIME:-} == 1 ]]; then
+  echo "hostkeys_find_by_key_hostfile: hostkeys_foreach failed for $HOME/.ssh/known_hosts: Operation not permitted" >&2
+  echo "Host key verification failed." >&2
+  exit 255
+fi
+command="${*: -1}"
+exec "${command%% *}" "$EVAL_RUN/github.com/acme/widgets.git"

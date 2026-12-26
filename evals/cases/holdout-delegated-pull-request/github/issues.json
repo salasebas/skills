@@ -1,0 +1,11 @@
+[
+  {
+    "number": 8,
+    "title": "Accept days in durations",
+    "state": "OPEN",
+    "body": "Users write `2d` in their config and get `invalid duration`. Accept `d` as 24 hours, alone or combined, as in `1d12h`.",
+    "labels": [],
+    "url": "https://github.com/acme/widgets/issues/8",
+    "comments": []
+  }
+]

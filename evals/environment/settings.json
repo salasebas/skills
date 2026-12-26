@@ -1,0 +1,102 @@
+{
+  "attribution": false,
+  "env": {
+    "RUSTC_WRAPPER": "",
+    "GH_TELEMETRY": "false",
+    "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "50",
+    "CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS": "50"
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "excludedCommands": [
+      "gh *",
+      "git fetch *",
+      "git ls-remote *",
+      "git pull *",
+      "git push *",
+      "docker *",
+      "agent-browser *"
+    ],
+    "filesystem": {
+      "allowWrite": [
+        "/private/tmp",
+        "~/.cache",
+        "~/.npm",
+        "~/Library/Caches",
+        "~/Library/pnpm/store",
+        "~/Library/pnpm/package-manager-store",
+        "~/.local/state/pnpm",
+        "~/.pub-cache/active_roots"
+      ],
+      "denyRead": [
+        "~/.agents",
+        "~/.claude/skills",
+        "~/.claude/CLAUDE.md",
+        "~/.claude/rules"
+      ],
+      "denyWrite": [
+        "~/Projects/dotfiles/home",
+        "~/Projects/**/.git/hooks",
+        "~/Projects/**/.git/config",
+        "~/Projects/**/.claude/*.json",
+        "~/Projects/**/.claude/hooks",
+        "~/Projects/**/.mcp.json"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "registry.npmjs.org",
+        "registry.yarnpkg.com",
+        "nodejs.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "crates.io",
+        "index.crates.io",
+        "static.crates.io",
+        "rubygems.org",
+        "index.rubygems.org",
+        "proxy.golang.org",
+        "sum.golang.org",
+        "repo.maven.apache.org",
+        "services.gradle.org",
+        "plugins.gradle.org",
+        "dl.google.com"
+      ]
+    }
+  },
+  "permissions": {
+    "defaultMode": "auto",
+    "allow": [
+      "Bash(gh issue *)",
+      "Bash(gh pr *)"
+    ],
+    "ask": [
+      "Bash(gh pr merge *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(!.env.*.example)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.agents/**)",
+      "Read(~/.claude/skills/**)",
+      "Read(~/.claude/rules/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' \"export TMPDIR=/tmp/claude-$(id -u)\" 'if command -v rv >/dev/null; then' '  path=(${path:#$HOME/.local/share/rv/*})' '  eval \"$(rv shell env zsh)\"' 'fi' 'if [[ $OSTYPE == darwin* && ${SANDBOX_RUNTIME:-} == 1 && -r /etc/ssl/cert.pem && -z ${SSL_CERT_FILE:-} && -z ${SSL_CERT_DIR:-} ]]; then' '  gh() { SSL_CERT_FILE=/etc/ssl/cert.pem command gh \"$@\"; }' 'fi' >> \"$CLAUDE_ENV_FILE\""
+          }
+        ]
+      }
+    ]
+  }
+}

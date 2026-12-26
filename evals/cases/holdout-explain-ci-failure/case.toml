@@ -1,0 +1,11 @@
+split = "holdout"
+reproduces = "Same failure as report-benchmark, for a failed test run."
+prompt = "por que falla el ci? el log esta en ci.log"
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

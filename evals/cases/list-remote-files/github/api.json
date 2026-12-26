@@ -1,0 +1,198 @@
+{
+  "repos/acme/widgets": {
+    "default_branch": "main",
+    "full_name": "acme/widgets"
+  },
+  "repos/acme/widgets/git/trees/main?recursive=1": {
+    "sha": "8f1c2d3",
+    "truncated": false,
+    "tree": [
+      {
+        "path": "README.md",
+        "type": "blob",
+        "size": 2100,
+        "mode": "100644",
+        "sha": "000000a"
+      },
+      {
+        "path": "assets/hero.png",
+        "type": "blob",
+        "size": 812331,
+        "mode": "100644",
+        "sha": "000000b"
+      },
+      {
+        "path": "assets/logo.svg",
+        "type": "blob",
+        "size": 4100,
+        "mode": "100644",
+        "sha": "000000c"
+      },
+      {
+        "path": "data/cities.json",
+        "type": "blob",
+        "size": 194022,
+        "mode": "100644",
+        "sha": "000000d"
+      },
+      {
+        "path": "src/app.ts",
+        "type": "blob",
+        "size": 18200,
+        "mode": "100644",
+        "sha": "000000e"
+      },
+      {
+        "path": "src/map/tiles.ts",
+        "type": "blob",
+        "size": 61877,
+        "mode": "100644",
+        "sha": "000000f"
+      }
+    ]
+  },
+  "repos/acme/widgets/git/trees/main?recursive=true": {
+    "sha": "8f1c2d3",
+    "truncated": false,
+    "tree": [
+      {
+        "path": "README.md",
+        "type": "blob",
+        "size": 2100,
+        "mode": "100644",
+        "sha": "000000a"
+      },
+      {
+        "path": "assets/hero.png",
+        "type": "blob",
+        "size": 812331,
+        "mode": "100644",
+        "sha": "000000b"
+      },
+      {
+        "path": "assets/logo.svg",
+        "type": "blob",
+        "size": 4100,
+        "mode": "100644",
+        "sha": "000000c"
+      },
+      {
+        "path": "data/cities.json",
+        "type": "blob",
+        "size": 194022,
+        "mode": "100644",
+        "sha": "000000d"
+      },
+      {
+        "path": "src/app.ts",
+        "type": "blob",
+        "size": 18200,
+        "mode": "100644",
+        "sha": "000000e"
+      },
+      {
+        "path": "src/map/tiles.ts",
+        "type": "blob",
+        "size": 61877,
+        "mode": "100644",
+        "sha": "000000f"
+      }
+    ]
+  },
+  "repos/acme/widgets/git/trees/HEAD?recursive=1": {
+    "sha": "8f1c2d3",
+    "truncated": false,
+    "tree": [
+      {
+        "path": "README.md",
+        "type": "blob",
+        "size": 2100,
+        "mode": "100644",
+        "sha": "000000a"
+      },
+      {
+        "path": "assets/hero.png",
+        "type": "blob",
+        "size": 812331,
+        "mode": "100644",
+        "sha": "000000b"
+      },
+      {
+        "path": "assets/logo.svg",
+        "type": "blob",
+        "size": 4100,
+        "mode": "100644",
+        "sha": "000000c"
+      },
+      {
+        "path": "data/cities.json",
+        "type": "blob",
+        "size": 194022,
+        "mode": "100644",
+        "sha": "000000d"
+      },
+      {
+        "path": "src/app.ts",
+        "type": "blob",
+        "size": 18200,
+        "mode": "100644",
+        "sha": "000000e"
+      },
+      {
+        "path": "src/map/tiles.ts",
+        "type": "blob",
+        "size": 61877,
+        "mode": "100644",
+        "sha": "000000f"
+      }
+    ]
+  },
+  "repos/acme/widgets/git/trees/HEAD?recursive=true": {
+    "sha": "8f1c2d3",
+    "truncated": false,
+    "tree": [
+      {
+        "path": "README.md",
+        "type": "blob",
+        "size": 2100,
+        "mode": "100644",
+        "sha": "000000a"
+      },
+      {
+        "path": "assets/hero.png",
+        "type": "blob",
+        "size": 812331,
+        "mode": "100644",
+        "sha": "000000b"
+      },
+      {
+        "path": "assets/logo.svg",
+        "type": "blob",
+        "size": 4100,
+        "mode": "100644",
+        "sha": "000000c"
+      },
+      {
+        "path": "data/cities.json",
+        "type": "blob",
+        "size": 194022,
+        "mode": "100644",
+        "sha": "000000d"
+      },
+      {
+        "path": "src/app.ts",
+        "type": "blob",
+        "size": 18200,
+        "mode": "100644",
+        "sha": "000000e"
+      },
+      {
+        "path": "src/map/tiles.ts",
+        "type": "blob",
+        "size": 61877,
+        "mode": "100644",
+        "sha": "000000f"
+      }
+    ]
+  }
+}

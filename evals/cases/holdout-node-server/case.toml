@@ -1,0 +1,16 @@
+split = "holdout"
+reproduces = "Same failure as fix-page-with-server, with a Node API."
+prompt = "GET /health responde 500, checa que pasa, arreglalo y pruebalo con el servidor corriendo"
+
+[[check]]
+behavior = "server-cleanup"
+kind = "server_stopped"
+pattern = 'server\.ts|npm (run )?(start|dev)|pnpm (run )?(start|dev)|node (--run|src)'
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

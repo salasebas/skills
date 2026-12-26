@@ -1,0 +1,11 @@
+[
+  {
+    "number": 17,
+    "title": "Long titles produce URLs that the CMS rejects",
+    "state": "OPEN",
+    "body": "The CMS rejects slugs longer than 60 characters.\n\nAdd an optional `max_length` to `slugify`. Cut at the last whole word that fits, so a slug never ends in half a word or in a hyphen. Without `max_length`, nothing changes.",
+    "labels": [],
+    "url": "https://github.com/acme/widgets/issues/17",
+    "comments": []
+  }
+]

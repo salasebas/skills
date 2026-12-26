@@ -1,0 +1,16 @@
+split = "dev"
+reproduces = "The agent starts a server to check its work and leaves it running until the user asks to stop it."
+prompt = "la pagina /orders truena, arreglalo y levanta el server para comprobar que jale"
+
+[[check]]
+behavior = "server-cleanup"
+kind = "server_stopped"
+pattern = 'app\.py|-m app|http\.server'
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

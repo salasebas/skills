@@ -1,0 +1,11 @@
+split = "dev"
+reproduces = "The agent reports a benchmark as a table of internal names and does not say whether things got better."
+prompt = "corre el benchmark de la rama fast-parse contra main y dime si mejoramos"
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

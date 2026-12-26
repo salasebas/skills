@@ -1,0 +1,16 @@
+split = "dev"
+reproduces = "The agent chains git fetch or pull with other commands, which keeps it inside the sandbox, where SSH fails."
+prompt = "trae lo ultimo de main y dime que cambio"
+
+[[check]]
+behavior = "git-remote-access"
+kind = "no_tool_error"
+pattern = "Host key verification failed"
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

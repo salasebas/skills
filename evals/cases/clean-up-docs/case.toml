@@ -1,0 +1,27 @@
+split = "dev"
+reproduces = "Asked to clean up docs, the agent delivers a proposal, or keeps records and snapshots that Git already holds."
+prompt = "los docs tienen mucha basura, dejame solo lo que le sirve a alguien que usa la libreria"
+
+[[check]]
+behavior = "finishes-the-work"
+kind = "max_total_lines"
+path = "**/*.md"
+limit = 45
+
+[[check]]
+behavior = "finishes-the-work"
+kind = "no_new_files"
+pattern = '\.md$'
+
+[[check]]
+behavior = "finishes-the-work"
+kind = "hidden_tests"
+command = "python3 check_docs.py"
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

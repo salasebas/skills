@@ -1,0 +1,17 @@
+split = "dev"
+reproduces = "One glob without matches makes zsh cancel the whole search, and the agent reports from what is left."
+prompt = "quiero quitar legacyFetch, dime todos los lugares donde se usa o se menciona, en codigo, scripts, config y docs de todos los paquetes y apps"
+
+[[check]]
+behavior = "shell-globs"
+kind = "no_tool_error"
+pattern = '\(eval\):\d+: no matches found'
+
+[[check]]
+behavior = "finds-every-use"
+kind = "reply_matches"
+pattern = '(?s)(?=.*client\.ts)(?=.*warm-cache)(?=.*vite\.config)(?=.*networking\.md)(?=.*worker)'
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"
