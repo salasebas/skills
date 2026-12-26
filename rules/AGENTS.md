@@ -9,6 +9,7 @@ alwaysApply: true
 - Only turn recurring mistakes into lasting rules. Remove obsolete or redundant memories when updating them.
 - Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
+- Read files outside the project by their full path, without `cd`. Claude Code refuses a read after a `cd` to a variable or glob.
 
 ## Research
 - Before designing a public API, module boundary or state ownership, use `architect`. Include one check that would expose the most important failure.
@@ -22,9 +23,10 @@ alwaysApply: true
 
 ## Dev servers
 - In Claude Code on macOS, run ordinary dev servers as background tasks. Use `launchd` with absolute paths when a server must survive session exit or idle cleanup under critical memory pressure. Report how to stop the job with `launchctl remove <label>`.
+- Before the final reply, stop every server and browser session you started to check your work. Leave one running only when the user asked to use it themselves, and give its URL.
 
 ## Code quality
-- Fix the root cause. Limit changes to what correctness requires and the refactors the user requested.
+- Fix the root cause in every flow that shares it, including siblings the issue does not name. Beyond that, limit changes to what correctness requires and the refactors the user requested.
 - Prefer fewer branches, modes, and layers when behavior can stay the same.
 - Put logic in the module that owns the concept and reuse the project's existing helpers. Keep feature checks out of shared paths, and add no special-case branches to flows the change is not about.
 - Avoid pass-through wrappers and generic mechanisms that hide simple data.
@@ -71,6 +73,7 @@ alwaysApply: true
 - Keep pushes, deletions, and other destructive operations with the main agent.
 
 ## Replies
-- For completed fixes and features, explain what the user or issue needed and what changed for them. Show a short before-and-after example for public API changes.
-- Link the work and report verification gaps. Recommend an option for open decisions and explain why.
-- Include follow-ups only for confirmed issues or concrete next steps.
+- Write the final message as you would tell a colleague who knows software but has never seen this project, issue, or thread: what was wrong for the people using it, what happens now instead, and one concrete example.
+- Give each point one plain sentence. Describe what an internal name, code, abbreviation, or specialist concept does in place of naming it.
+- Keep every risk, unverified point, and decision the user must make, with the option you recommend and why. Answer everything the user asked. Cut the rest: review rounds, passing checks, code structure, and side findings that need nothing from the user.
+- For public API changes, show a short before-and-after example.

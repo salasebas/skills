@@ -22,6 +22,9 @@ GOOD
 > ✅ perf(server): cut websocket frame size by 70%+ with gzipping
 
 Keep scratch files local. Write the description with the `pr` skill.
+When the change resolves an issue, add `Closes #<number>`, even if you were
+told to leave issues alone: GitHub closes it only when the user merges. Use
+`Refs #<number>` when part of the issue remains, and say which part.
 Under Evidence, include check results or before-and-after captures and
 steps to reproduce one-off checks. If you weighed viable alternatives,
 explain why you rejected them under `## Alternatives`.
