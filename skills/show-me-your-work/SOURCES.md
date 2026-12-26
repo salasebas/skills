@@ -2,9 +2,7 @@
 
 | Upstream | Commit |
 | --- | --- |
-| [cursor/plugins: `pstack/skills/show-me-your-work/SKILL.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md) | `6e5454d31229` |
-| [cursor/plugins: `pstack/skills/show-me-your-work/scripts/log.sh`](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/scripts/log.sh) | `6e5454d31229` |
-| [cursor/plugins: `pstack/skills/show-me-your-work/references/decision-log-template.tsv`](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/references/decision-log-template.tsv) | `6e5454d31229` |
+| [cursor/plugins: `pstack/skills/show-me-your-work/`](https://github.com/cursor/plugins/tree/main/pstack/skills/show-me-your-work) | `6e5454d31229` |
 
 ## Ours
 

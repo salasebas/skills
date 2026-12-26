@@ -2,7 +2,7 @@
 
 | Upstream | Commit |
 | --- | --- |
-| [mattpocock/skills: `skills/engineering/code-review/SKILL.md`](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) | `4cf254eb8ad1` |
+| [mattpocock/skills: `skills/engineering/code-review/`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) | `4cf254eb8ad1` |
 
 ## Ours
 

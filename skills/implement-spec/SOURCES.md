@@ -2,16 +2,16 @@
 
 | Upstream | Commit |
 | --- | --- |
-| [mattpocock/skills: `skills/engineering/implement-spec/SKILL.md`](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md) | `4cf254eb8ad1` |
+| [mattpocock/skills: `skills/engineering/implement-spec/`](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement-spec) | `4cf254eb8ad1` |
 
 ## Ours
 
 Keep these when you update.
 
-- It uses `spec-review` where upstream uses `code-review`.
+- It records the starting commit and passes it to `spec-review`, which is upstream's `code-review`.
+- It verifies the review's findings and reruns the affected checks after fixes.
 - Coupled tickets stay together.
 - It posts review reports only when the user asks.
-- The full test suite is left to CI.
 
 ## License
 
