@@ -12,7 +12,7 @@ Run `python3 scripts/check_agent_docs.py` after a change. CI runs the same comma
 
 ## Install or update a machine
 
-The same steps do both. Before you link or install, show each local rules file or skill that differs, ask whether to replace it or keep it, and skip what the user keeps. `npx skills` overwrites edited skills without asking.
+The same steps do both.
 
 1. Download the rules under another name. Claude Code loads any `AGENTS.md` it finds in a parent directory, including `/tmp`.
 
@@ -20,7 +20,7 @@ The same steps do both. Before you link or install, show each local rules file o
    curl -fsSL https://raw.githubusercontent.com/salasebas/skills/main/rules/AGENTS.md -o /tmp/agents-rules.md
    ```
 
-2. If `~/.agents/AGENTS.md` differs, merge in the local rules the user keeps. Leave out rules for tools this machine lacks. Save the result to `~/.agents/AGENTS.md`.
+2. If `~/.agents/AGENTS.md` differs, show the local rules and merge in the ones the user keeps. Leave out rules for tools this machine lacks. Save the result to `~/.agents/AGENTS.md`.
 3. Link the global rules file of each installed harness to `~/.agents/AGENTS.md`.
 4. Install the skills kept here with `npx skills add salasebas/skills -g -s '*' -y`.
 5. Install each skill under Always in the [README](https://github.com/salasebas/skills/blob/main/README.md#installed) with `npx skills add <link> -g -y`. Ask which other groups the user wants, except Per project, which installs inside a project. Use the links, because a repo can hold two skills with the same name.
