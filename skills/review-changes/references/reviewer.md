@@ -18,6 +18,9 @@ Quote the rule for each violation.
   Which prerequisites are known? Is that effect required or forbidden?
 - Configuration or state transition: check whether earlier decisions
   still hold after the transition.
+- New caveat, migration step, or documented limit: follow the normal caller
+  flow without it. If the flow fails and a small fix would remove the need,
+  report it as Important.
 
 When tests or behavior change, load `test-design` and check coverage even
 if the diff contains no tests. Request a test only for a named failure
