@@ -8,8 +8,8 @@
 
 Keep these when you update.
 
-- The `pr` skill writes the description, or `human-writer` for a repo the user does not own.
-- The description lists the alternatives that were ruled out.
+- The `pr` skill writes the description, or `human-writer` for a repo the user does not own or when the user names it.
+- The evidence and the rejected alternatives go only in a description that `pr` writes.
 - Scratch files stay local.
 - Left out: `leaving-pr-comments`, the Verification paragraph with `Tests kept`, and the model attribution.
 
