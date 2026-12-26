@@ -1,62 +1,45 @@
 # AGENTS.md
 
-This repository is one person's setup for coding agents.
+This repository is one person's setup for coding agents. Read this file before you install, update, or change anything.
 
 | Path | What it holds |
 | --- | --- |
 | `rules/AGENTS.md` | The global rules, installed to `~/.agents/AGENTS.md` |
-| `skills/` | The skills kept here |
-| `SOURCES.md` | Everything from other people: the skills installed from their repos, and the credits for the copies in `skills/` |
+| `skills/` | The skills kept here. `SOURCES.md` in a skill's folder credits what it copies |
+| `README.md` | The list of skills, including those installed from other people's repos |
 
-Run `python3 scripts/check_agent_docs.py` from the repo root to check skills, required dependencies, and links locally. CI runs the same command.
+Run `python3 scripts/check_agent_docs.py` after a change. CI runs the same command.
 
-## Set up or update a machine
+## Install or update a machine
 
-Follow these steps when the user asks to install or update this setup. The same steps do both.
+The same steps do both.
 
-1. Fetch the rules:
+1. Download the rules under another name. Claude Code loads any `AGENTS.md` it finds in a parent directory, including `/tmp`.
 
    ```bash
    curl -fsSL https://raw.githubusercontent.com/salasebas/skills/main/rules/AGENTS.md -o /tmp/agents-rules.md
    ```
 
-   The download is not named `AGENTS.md`, because Claude Code loads every `AGENTS.md` in a session's parent directories, so a copy in `/tmp` would reach every session started under it.
+2. If `~/.agents/AGENTS.md` differs, show the local rules and merge in the ones the user keeps. Leave out rules for tools this machine lacks. Save the result to `~/.agents/AGENTS.md`.
+3. Link the global rules file of each installed harness to `~/.agents/AGENTS.md`.
+4. Install the skills kept here with `npx skills add salasebas/skills -g -s '*' -y`.
+5. Install each skill under Always in the [README](https://github.com/salasebas/skills/blob/main/README.md#installed) with `npx skills add <link> -g -y`. Ask which other groups the user wants, except Per project, which installs inside a project. Use the links, because a repo can hold two skills with the same name.
+6. Run `npx skills update -g`.
+7. Compare `npx skills list -g` with the README. Report what is missing, what the README does not list, the local rules you kept, and each missing tool with what it blocks.
 
-   If `~/.agents/AGENTS.md` exists and differs, show the user the differences and ask which local changes to keep. Merge those into the new file. Drop each rule that needs a tool this machine lacks, such as a CLI missing from `PATH`, a harness that is not installed, or `launchctl` off macOS, and drop a section left empty. Then copy the file to `~/.agents/AGENTS.md`.
+An error that says PromptScript does not support global installation is harmless.
 
-   Find the harnesses installed on the machine and where each one reads its global rules, then symlink that file to `~/.agents/AGENTS.md`.
+## Change the skills
 
-2. Install the skills kept here:
+- List a skill from another repo under Installed in the README, linked to its folder on the default branch.
+- When you copy or adapt someone else's skill into `skills/`, remove it from Installed and add a `SOURCES.md` to its folder. Follow the shape of [`skills/arena/SOURCES.md`](skills/arena/SOURCES.md): every upstream file or folder, the commit you copied, what is ours, and the license. Add a new MIT copyright line to `LICENSES/MIT.txt`.
+- When you edit a skill that has a `SOURCES.md`, update its Ours list in the same change.
 
-   ```bash
-   npx skills add salasebas/skills -g -s '*' -y
-   ```
+## Update a skill from its sources
 
-3. Install the Always group. It contains dependencies of the skills kept here. Ask which other groups under Installed in [`SOURCES.md`](https://github.com/salasebas/skills/blob/main/SOURCES.md) the user wants, except Per project. For each link in the required and selected groups, run `npx skills add <link> -g -y`.
+When the user asks to update a skill that has a `SOURCES.md`:
 
-4. Refresh every installed skill to its source's latest version:
-
-   ```bash
-   npx skills update -g
-   ```
-
-5. Compare the machine with the repo: `diff /tmp/agents-rules.md ~/.agents/AGENTS.md`, and `npx skills list -g` against `skills/` and `SOURCES.md`. An error saying PromptScript does not support global installation is harmless.
-
-6. Report every difference to the user:
-   - rules dropped for a missing tool, and local rules kept
-   - skills from the repo that are not installed, and installed skills the repo does not list
-   - each tool a rule or skill needs that the machine lacks, with what it blocks
-
-## Change the skill lists
-
-A skill from other people lives only under Installed in `SOURCES.md`, as the link to its folder on the source's default branch.
-
-A skill kept here replaces an installed skill with the same name. When you keep a copy here, move its entry from Installed to Copied.
-
-## Update a copied skill
-
-To update a skill under Copied in `SOURCES.md`, read its upstream files on the default branch, bring in the new text, keep the changes its Changes column lists, and set Commit to the upstream commit you copied.
-
-`review-changes` is assembled from several skills. To update it, follow [`skills/review-changes/SOURCES.md`](skills/review-changes/SOURCES.md).
-
-For `prflow`, update both upstream workflows using [its source map](skills/prflow/SOURCES.md).
+1. For each upstream file or folder, compare the recorded commit with the default branch.
+2. Tell the user what changed upstream, what you would bring in, and what conflicts with the Ours list. Wait for their choice.
+3. Bring in only what they chose and keep everything under Ours.
+4. Set the commit to the one you compared, once every change has a decision. Under Ours, note a change they rejected if it would come up again.
