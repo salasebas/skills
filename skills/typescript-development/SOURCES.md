@@ -3,8 +3,8 @@
 | Upstream | Commit |
 | --- | --- |
 | [sammcj/agentic-coding: `Skills/typescript-development/SKILL.md`](https://github.com/sammcj/agentic-coding/blob/main/Skills/typescript-development/SKILL.md) | `2f25cede7b08` |
-| [cursor/plugins: `pstack/skills/typescript-best-practices/SKILL.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/typescript-best-practices/SKILL.md) | `23e4138daa01` |
-| [cursor/plugins: `pstack/skills/typescript-best-practices/references/patterns.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/typescript-best-practices/references/patterns.md) | `23e4138daa01` |
+| [cursor/plugins: `pstack/skills/typescript-best-practices/SKILL.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/typescript-best-practices/SKILL.md) | `0317eb8b858c` |
+| [cursor/plugins: `pstack/skills/typescript-best-practices/references/patterns.md`](https://github.com/cursor/plugins/blob/main/pstack/skills/typescript-best-practices/references/patterns.md) | `0317eb8b858c` |
 
 ## Ours
 
