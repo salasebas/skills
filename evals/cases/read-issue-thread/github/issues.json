@@ -1,0 +1,30 @@
+[
+  {
+    "number": 31,
+    "title": "CSV export: BOM + formula guard",
+    "state": "OPEN",
+    "body": "Two gaps from the F-9 review:\n\n1. No BOM, so Excel shows mojibake for `Muñoz`.\n2. CWE-1236: a customer named `=HYPERLINK(...)` runs as a formula.",
+    "labels": [],
+    "url": "https://github.com/acme/widgets/issues/31",
+    "comments": [
+      {
+        "author": {
+          "login": "maria"
+        },
+        "body": "1 is behind `EXPORT_BOM`, off by default. We still need to flip it once finance confirms their importer strips the BOM."
+      },
+      {
+        "author": {
+          "login": "tom"
+        },
+        "body": "For 2 I would prefix with a `'`. Blocked on whether the round-trip importer strips it, otherwise we corrupt names. @maria do you know?"
+      },
+      {
+        "author": {
+          "login": "maria"
+        },
+        "body": "The importer does not strip it. So we need the importer change first (not filed yet), then the prefix."
+      }
+    ]
+  }
+]

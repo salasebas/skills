@@ -1,0 +1,11 @@
+##[group]Run python3 -m unittest
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+F
+======================================================================
+FAIL: test_label_of_new_year (test_weeks.WeekLabelTests.test_label_of_new_year)
+----------------------------------------------------------------------
+AssertionError: '2027-W53' != '2026-W53'
+Ran 1 test in 0.001s
+FAILED (failures=1)
+##[error]Process completed with exit code 1.

@@ -1,0 +1,11 @@
+[
+  {
+    "number": 88,
+    "title": "NaN delay when Retry-After is an HTTP-date (RFC 9110 §10.2.3)",
+    "state": "OPEN",
+    "body": "`webhookDelaySeconds` does `Number(retryAfter)`. The field is `delay-seconds / HTTP-date`, so the IMF-fixdate branch yields `NaN` and `setTimeout(NaN)` fires at once. That is the hot loop from INC-204.\n\nExpected: seconds until that date, floor 0. An unparseable value falls through to the backoff.",
+    "labels": [],
+    "url": "https://github.com/acme/widgets/issues/88",
+    "comments": []
+  }
+]

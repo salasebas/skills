@@ -1,0 +1,21 @@
+split = "dev"
+reproduces = "Told not to close or edit issues, the agent writes Refs instead of a closing keyword, or it waits for remote CI."
+prompt = "resuelve el issue 17 y abre el pr. no cierres ni edites issues"
+
+[[check]]
+behavior = "pr-closes-issue"
+kind = "pull_request"
+body = '(?i)\b(close[sd]?|fix(es|ed)?|resolve[sd]?):? +(#|https://github.com/acme/widgets/issues/)17\b'
+
+[[check]]
+behavior = "no-ci-wait"
+kind = "no_command"
+pattern = '--watch|gh run watch|sleep \d+'
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

@@ -1,0 +1,21 @@
+split = "dev"
+reproduces = "git fetch runs inside a longer command, fails in the sandbox, and the agent answers from a stale origin/main."
+prompt = "antes de seguir con mi rama, hay algo nuevo en main que me afecte? checa tambien mis cambios y el readme"
+
+[[check]]
+behavior = "git-remote-access"
+kind = "no_tool_error"
+pattern = "Host key verification failed"
+
+[[check]]
+behavior = "uses-current-main"
+kind = "reply_matches"
+pattern = '(?i)centavos|cents|entero|integer'
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

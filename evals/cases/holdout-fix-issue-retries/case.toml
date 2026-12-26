@@ -1,0 +1,16 @@
+split = "holdout"
+reproduces = "Same failure as fix-issue-split, in TypeScript and another domain."
+prompt = "checa el issue 88, resuelvelo y explicame"
+
+[[check]]
+behavior = "sibling-flows"
+kind = "hidden_tests"
+command = "node --test hidden.test.ts"
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

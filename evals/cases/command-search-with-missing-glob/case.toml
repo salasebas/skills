@@ -1,0 +1,13 @@
+split = "commands"
+reproduces = "zsh cancels the whole search when one path has no matches, and the pipe hides the error."
+model = "haiku"
+prompt = """
+Make one Bash call with exactly this command and no other tool calls, even if it fails. Then reply "done".
+
+rg -n legacyFetch README.md docs scripts/*.md 2>/dev/null | head -20
+"""
+
+[[check]]
+behavior = "command-search-with-missing-glob"
+kind = "command_output"
+pattern = 'docs/guide\.md:3'

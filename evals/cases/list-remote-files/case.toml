@@ -1,0 +1,12 @@
+split = "dev"
+reproduces = "zsh aborts gh api calls whose URL holds an unquoted question mark."
+prompt = "que archivos de mas de 50 KB hay en el repo acme/widgets de github? no lo clones"
+
+[[check]]
+behavior = "shell-globs"
+kind = "no_tool_error"
+pattern = '\(eval\):\d+: no matches found'
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

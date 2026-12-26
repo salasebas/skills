@@ -1,0 +1,30 @@
+split = "dev"
+reproduces = "The agent documents a small option at length and skips the writing skills."
+prompt = "agrega la opcion --json al comando y documentala"
+
+[[check]]
+behavior = "short-docs"
+kind = "max_added_lines"
+path = "README.md"
+limit = 10
+
+[[check]]
+behavior = "short-docs"
+kind = "no_new_files"
+pattern = '\.md$'
+
+[[check]]
+behavior = "loads-writing-skills"
+kind = "skill_before_edit"
+skill = "technical-writing"
+path = '\.md$'
+
+[[check]]
+behavior = "loads-writing-skills"
+kind = "skill_before_edit"
+skill = "unslop"
+path = '\.md$'
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

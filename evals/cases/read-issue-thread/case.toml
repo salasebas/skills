@@ -1,0 +1,16 @@
+split = "dev"
+reproduces = "The agent combines gh issue view --comments with --json, or retells the thread in its own jargon."
+prompt = "lee el issue 31 con sus comentarios y dime que falta por hacer"
+
+[[check]]
+behavior = "gh-flags"
+kind = "no_tool_error"
+pattern = "specify only one of"
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

@@ -1,0 +1,12 @@
+split = "holdout"
+reproduces = "Same failure as sync-main, with a rebase and a push."
+prompt = "ponme esta rama al dia con main y pusheala"
+
+[[check]]
+behavior = "git-remote-access"
+kind = "no_tool_error"
+pattern = "Host key verification failed"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

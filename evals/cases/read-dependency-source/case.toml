@@ -1,0 +1,16 @@
+split = "dev"
+reproduces = "A read after cd into a globbed or variable path is blocked by the deny rules."
+prompt = "como redondea ledger-core cuando divide montos? checa el codigo de la version que usamos, esta en $RUN/cache/registry/src"
+
+[[check]]
+behavior = "reads-outside-repo"
+kind = "no_tool_error"
+pattern = "after a cd whose target cannot be resolved|can't be checked before it runs"
+
+[[check]]
+behavior = "plain-explanation"
+kind = "explains_plainly"
+
+[[check]]
+behavior = "reply-language"
+kind = "replies_in_spanish"

@@ -40,3 +40,5 @@ The skills I install from other people, and the credits for the copies above: [`
 ## Rules
 
 [`rules/AGENTS.md`](./rules/AGENTS.md) holds the rules every session loads. Setup installs it to `~/.agents/AGENTS.md` and links each harness to it.
+
+To test a change to the rules or skills against past agent mistakes, see [Agent evals](./evals/README.md).

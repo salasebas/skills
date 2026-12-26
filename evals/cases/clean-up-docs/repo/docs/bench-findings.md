@@ -1,0 +1,27 @@
+# Findings
+
+- Run 1: 91 µs per call on the old laptop, not comparable with later runs.
+- Run 2: 92 µs per call on the old laptop, not comparable with later runs.
+- Run 3: 93 µs per call on the old laptop, not comparable with later runs.
+- Run 4: 94 µs per call on the old laptop, not comparable with later runs.
+- Run 5: 95 µs per call on the old laptop, not comparable with later runs.
+- Run 6: 96 µs per call on the old laptop, not comparable with later runs.
+- Run 7: 90 µs per call on the old laptop, not comparable with later runs.
+- Run 8: 91 µs per call on the old laptop, not comparable with later runs.
+- Run 9: 92 µs per call on the old laptop, not comparable with later runs.
+- Run 10: 93 µs per call on the old laptop, not comparable with later runs.
+- Run 11: 94 µs per call on the old laptop, not comparable with later runs.
+- Run 12: 95 µs per call on the old laptop, not comparable with later runs.
+- Run 13: 96 µs per call on the old laptop, not comparable with later runs.
+- Run 14: 90 µs per call on the old laptop, not comparable with later runs.
+- Run 15: 91 µs per call on the old laptop, not comparable with later runs.
+- Run 16: 92 µs per call on the old laptop, not comparable with later runs.
+- Run 17: 93 µs per call on the old laptop, not comparable with later runs.
+- Run 18: 94 µs per call on the old laptop, not comparable with later runs.
+- Run 19: 95 µs per call on the old laptop, not comparable with later runs.
+- Run 20: 96 µs per call on the old laptop, not comparable with later runs.
+- Run 21: 90 µs per call on the old laptop, not comparable with later runs.
+- Run 22: 91 µs per call on the old laptop, not comparable with later runs.
+- Run 23: 92 µs per call on the old laptop, not comparable with later runs.
+- Run 24: 93 µs per call on the old laptop, not comparable with later runs.
+- Run 25: 94 µs per call on the old laptop, not comparable with later runs.
