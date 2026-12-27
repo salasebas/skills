@@ -47,7 +47,7 @@ alwaysApply: true
 - For CSS, Tailwind, or inline styles, use `good-css`. Add `better-ui` for surfaces or icons, `better-typography` for text styling, and `better-colors` for colors or tokens only when those change.
 - Use `vercel-react-best-practices` for React or Next.js logic and rendering. Use `vercel-composition-patterns` when creating a React component or changing its props.
 - For interaction or component behavior changes, use the relevant specialized skill. If none fits, use `emil-design-eng`.
-- When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
+- Use `emil-design-eng` to build animations and `improve-animations` to review or fix them. Also load `motion` when the project uses the Motion library.
 
 ## Review
 - For code reviews in T3, use Thermos. After fixes, have a fresh reviewer verify the changes.
