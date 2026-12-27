@@ -30,7 +30,8 @@ Follow the user's request first, then the project's evidence rules. For
 anything they leave open, use these defaults.
 
 - Share screenshots in dark mode when available.
-- In chat, send one final screenshot at the size that best shows the change.
+- In chat, send one final screenshot. If it cannot show all changes,
+  combine the distinct final views into one labeled grid image instead.
   Use a Markdown image with an absolute path.
 - In an authorized PR, attach one final screenshot per distinct changed layout
   with `gh pr create --attach` or `gh pr edit --attach`. Include a comparison
