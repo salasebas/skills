@@ -23,8 +23,6 @@ npx skills add salasebas/skills -g -s '*'
 ## My skills
 
 - **[afk-care](./skills/afk-care/SKILL.md)** coordinates busy T3 chats while you are away.
-- **[interrogate](./skills/interrogate/SKILL.md)** has several models try to break a change or design. Run `/interrogate`.
-- **[arena](./skills/arena/SKILL.md)** gives several models the same task and combines the best parts.
 - **[test-design](./skills/test-design/SKILL.md)** helps choose tests, justify expected results, and keep regression coverage.
 - **[file-pr](./skills/file-pr/SKILL.md)** opens a PR with a title that says why, and a body from `pr`.
 - **[implement](./skills/implement/SKILL.md)**, **[implement-spec](./skills/implement-spec/SKILL.md)**, and **[spec-review](./skills/spec-review/SKILL.md)** are Matt Pocock's ticket flow, with his `code-review` renamed `spec-review`.
@@ -34,8 +32,6 @@ npx skills add salasebas/skills -g -s '*'
 - **[web-design-guidelines](./skills/web-design-guidelines/SKILL.md)** applies Vercel's UI rules while you build, and reviews when you ask.
 - **[ui-diff](./skills/ui-diff/SKILL.md)** captures the running UI before and after a change and records interactions.
 - **[human-writer](./skills/human-writer/SKILL.md)** rewrites text so it reads like a person wrote it. Run `/human-writer`.
-- **[no-comments](./skills/no-comments/SKILL.md)** removes the comments from a diff and fixes the code they excused. Run `/no-comments`.
-- **[show-me-your-work](./skills/show-me-your-work/SKILL.md)** logs decisions during long unattended work. Run `/show-me-your-work`.
 
 Some of these adapt other people's skills. Each one credits them in its own `SOURCES.md`, with the commit it was copied from and what I changed. The license texts are in [`LICENSES/`](./LICENSES).
 
@@ -49,16 +45,17 @@ My rules and skills depend on some of these.
 
 | From | Skills |
 | --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | [`ask-matt`](https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt), [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design), [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs), [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling), [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me), [`grill-with-docs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs), [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling), [`handoff`](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff), [`improve-codebase-architecture`](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture), [`pr`](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr), [`research`](https://github.com/mattpocock/skills/tree/main/skills/engineering/research), [`retro`](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills), [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd), [`teach`](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach), [`to-spec`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec), [`to-tickets`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets), [`triage`](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage), [`wait-what`](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what), [`wayfinder`](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder), [`writing-for-agents`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | [`ask-matt`](https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt), [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design), [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs), [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling), [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me), [`grill-with-docs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs), [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling), [`handoff`](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff), [`improve-codebase-architecture`](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture), [`pr`](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr), [`research`](https://github.com/mattpocock/skills/tree/main/skills/engineering/research), [`retro`](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills), [`to-spec`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec), [`to-tickets`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets), [`triage`](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage), [`wait-what`](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what), [`wayfinder`](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder), [`writing-for-agents`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
 | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | [`babysit-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr), [`modernize`](https://github.com/t3dotgg/tstack/tree/main/skills/modernize) |
 
 ### Provided by t3-pstack
 
-Use the [personal plugin](T3.md) for these skills in T3. Install the linked copies only for agents that lack the plugin.
+Use the [personal plugin](T3.md) in T3. Install the alternatives below only without the plugin. Matt Pocock’s versions cover test-first feature work and multi-session lessons. The plugin focuses on regression tests and explaining code.
 
 | From | Skills |
 | --- | --- |
 | [cursor/plugins](https://github.com/cursor/plugins) | [`architect`](https://github.com/cursor/plugins/tree/main/pstack/skills/architect), [`benchmark-checklist`](https://github.com/cursor/plugins/tree/main/pstack/skills/benchmark-checklist), [`blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius), [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop), [`technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing), [`unslop`](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd), [`teach`](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) |
 
 ### Frontend
 
