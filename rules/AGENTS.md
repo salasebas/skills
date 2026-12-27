@@ -31,8 +31,16 @@ alwaysApply: true
 - Make an unclear case explicit instead of covering it with a silent fallback or default.
 - Split a file before a change takes it past about 1,000 lines, unless it is generated, data, or one unit that reads better whole; say which.
 
+## T3 Code with t3-pstack
+
+These rules apply only when the plugin is active.
+
+- Use Poteto Mode and its model sheet for plugin tasks. Use its bundled paths and model choices for those tasks. Load a local equivalent only when the user asks for it. Explicit `review-changes` and `prflow` requests use the local workflow instead. Run one workflow per task.
+- Only open or update a PR when requested. Keep merge authority separate. Only an explicit merge request or `prflow send` permits a merge.
+- For an existing public API, check a valid caller against the base and the change. Compare reviewed revisions before attributing a regression to a fix. Report tests and reviewer approval of the final revision separately.
+
 ## Skills
-- Read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
+- For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills. In T3, use the bundled path for a dependency supplied only by the active plugin.
 - Before coding or reviewing, load the matching skill: `rust-best-practices`, `typescript-development`, or `python-development`.
 - Use `test-design` for tests and coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.
