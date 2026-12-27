@@ -25,6 +25,7 @@ If the user requests the personal T3 plugin or the marketplace already uses its 
 4. Install the skills kept here with `npx skills add salasebas/skills -g -s '*' -y`.
 5. Install [Always](README.md#always) with `npx skills add <link> -g -y`. Without the plugin, also install the [standalone copies](README.md#provided-by-t3-pstack). Use each folder link because a repo can contain several skills with the same name.
    - On first install, ask about Frontend and Other. On update, keep the user's selection.
+   - Install [Matt's ticket workflow](README.md#ticket-workflow) only on request.
    - Install Per project skills only inside their projects.
 6. Run `npx skills update -g`. If you prepared the fork, [install or update the plugin](T3.md#install-and-verify).
 7. Compare `npx skills list -g` and the active plugin with the selected skills. Report missing or extra skills, local rules kept or dropped, and missing tools with what they block.

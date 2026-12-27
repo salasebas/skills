@@ -23,7 +23,6 @@ NOT_SKILLS = {"AGENTS.md", "CLAUDE.md", "~/.agents/skills/<name>/SKILL.md"}
 REQUIRED_SKILLS = {
     "babysit-pr",
     "pr",
-    "tdd",
     "test-design",
 }
 

@@ -25,7 +25,6 @@ npx skills add salasebas/skills -g -s '*'
 - **[afk-care](./skills/afk-care/SKILL.md)** coordinates busy T3 chats while you are away.
 - **[test-design](./skills/test-design/SKILL.md)** helps choose tests, justify expected results, and keep regression coverage.
 - **[file-pr](./skills/file-pr/SKILL.md)** opens a PR with a title that says why, and a body from `pr`.
-- **[implement](./skills/implement/SKILL.md)**, **[implement-spec](./skills/implement-spec/SKILL.md)**, and **[spec-review](./skills/spec-review/SKILL.md)** are Matt Pocock's ticket flow, with his `code-review` renamed `spec-review`.
 - **[python-development](./skills/python-development/SKILL.md)** covers `uv`, type hints, and PEP 723 scripts.
 - **[typescript-development](./skills/typescript-development/SKILL.md)** covers strict mode, `pnpm`, `oxlint`, and type modelling.
 - **[rust-best-practices](./skills/rust-best-practices/SKILL.md)** covers ownership, API design, errors, crates, docs, and tests.
@@ -50,12 +49,20 @@ My rules and skills depend on some of these.
 
 ### Provided by t3-pstack
 
-Use the [personal plugin](T3.md) in T3. Install the alternatives below only without the plugin. Matt Pocock’s versions cover test-first feature work and multi-session lessons. The plugin focuses on regression tests and explaining code.
+Use the [personal plugin](T3.md) in T3. Install the alternatives below only without the plugin. Matt Pocock’s `teach` runs multi-session lessons. The plugin explains code.
 
 | From | Skills |
 | --- | --- |
 | [cursor/plugins](https://github.com/cursor/plugins) | [`architect`](https://github.com/cursor/plugins/tree/main/pstack/skills/architect), [`benchmark-checklist`](https://github.com/cursor/plugins/tree/main/pstack/skills/benchmark-checklist), [`blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius), [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop), [`technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing), [`unslop`](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd), [`teach`](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | [`teach`](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) |
+
+### Ticket workflow
+
+Install Matt Pocock’s [`implement`](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement) and [`implement-spec`](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement-spec) only when you want his ticket workflow. Both call his [`code-review`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) and [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd). The plugin also has a `tdd` skill for bug fixes.
+
+```bash
+npx skills add mattpocock/skills -g -s implement implement-spec code-review tdd -y
+```
 
 ### Frontend
 
