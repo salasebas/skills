@@ -33,10 +33,8 @@ alwaysApply: true
 
 ## T3 Code with t3-pstack
 
-These rules apply only when the plugin is active.
-
-- Use Poteto Mode and its model sheet for plugin tasks. Use its bundled paths and model choices for those tasks. Load a local equivalent only when the user asks for it. Explicit `review-changes` and `prflow` requests use the local workflow instead. Run one workflow per task.
-- Only open or update a PR when requested. Keep merge authority separate. Only an explicit merge request or `prflow send` permits a merge.
+- For plugin tasks, follow the Autonomy and Subagents sections of the bundled `poteto-mode/SKILL.md` even on direct calls. Use its bundled skills and model sheet. Explicit `review-changes` and `prflow` requests keep their local workflow. Run one workflow per task.
+- Only open or update a PR when requested. Only an explicit merge request or `prflow send` permits a merge.
 - For an existing public API, check a valid caller against the base and the change. Compare reviewed revisions before attributing a regression to a fix. Report tests and reviewer approval of the final revision separately.
 
 ## Skills
