@@ -14,7 +14,7 @@ Run `python3 scripts/check_agent_docs.py` from the repo root to check skills, re
 
 Follow these steps when the user asks to install or update this setup. The same steps do both.
 
-If the user requested the personal T3 plugin or the T3 marketplace already points to its local checkout, [prepare the plugin update](T3.md#prepare-the-update) first. Apply its skill selection to steps 2 and 3. Otherwise keep the standard setup.
+If the user requested the personal T3 plugin or the marketplace already uses its checkout, [prepare the plugin](T3.md#prepare-the-update) before selecting skills in steps 2 and 3.
 
 1. Fetch the rules:
 
@@ -42,7 +42,7 @@ If the user requested the personal T3 plugin or the T3 marketplace already point
    npx skills update -g
    ```
 
-   For the personal T3 setup, [install and verify the plugin](T3.md#install-and-verify) separately. The global skills updater does not update the plugin.
+   If you prepared the T3 plugin, [install or update it separately](T3.md#install-and-verify).
 
 5. Compare the machine with the repo: `diff /tmp/agents-rules.md ~/.agents/AGENTS.md`, and `npx skills list -g` against `skills/` and `SOURCES.md`. An error saying PromptScript does not support global installation is harmless.
 

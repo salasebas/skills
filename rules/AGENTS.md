@@ -8,6 +8,7 @@ alwaysApply: true
 - Write code, comments, identifiers, internal docs, commits, issues, and PRs in English.
 - Only turn recurring mistakes into lasting rules. Remove obsolete or redundant memories when updating them.
 - Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
+- Get authorization before publishing, messaging others, updating tickets, starting external jobs or merging.
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
 
 ## Research
@@ -31,15 +32,8 @@ alwaysApply: true
 - Make an unclear case explicit instead of covering it with a silent fallback or default.
 - Split a file before a change takes it past about 1,000 lines, unless it is generated, data, or one unit that reads better whole; say which.
 
-## T3 Code with t3-pstack
-
-- Use the plugin's bundled skills and model sheet. Explicit `review-changes` and `prflow` requests use the local workflow instead.
-- Limit searches to the task and project. Use the current provider or those selected by the user. Ask before sharing transcripts across providers.
-- Only publish, message others, update tickets or start external jobs when authorized. Merging requires an explicit request or `prflow send`. Pass these limits to subagents.
-- For an existing public API, check a valid caller against the base and the change. Compare reviewed revisions before attributing a regression to a fix. Report tests and reviewer approval of the final revision separately.
-
 ## Skills
-- For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills. In T3, use the bundled path for a dependency supplied only by the active plugin.
+- For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
 - Before coding or reviewing, load the matching skill: `rust-best-practices`, `typescript-development`, or `python-development`.
 - Use `test-design` for tests and coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.

@@ -24,8 +24,6 @@ Never push to the default branch. Use `--force-with-lease` only on this task's b
      platform's equivalent core count.
    - For a change to a shared contract, find what else it could break with the
      **blast-radius** skill.
-   - Read each applicable skill's `SKILL.md` under `~/.agents/skills`.
-     If only the active T3 plugin supplies it, read the bundled file instead.
 3. **Review.** Run `deslop` once on your changes only and recheck affected
    behavior. Then run `review-changes loop` with the requested reviewer model,
    if specified. Resolve blockers before continuing.
