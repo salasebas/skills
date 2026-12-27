@@ -50,6 +50,7 @@ alwaysApply: true
 - When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 
 ## Review
+- For code reviews in T3, use Thermos. After fixes, have a fresh reviewer verify the changes.
 - Treat a review finding from any source as a hypothesis: confirm it against the code before you present it or act on it.
 
 ## Verification

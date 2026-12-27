@@ -22,7 +22,7 @@ If the user requests the personal T3 plugin or the marketplace already uses its 
 
 2. If `~/.agents/AGENTS.md` differs, show the local rules and merge in the ones the user keeps. Leave out rules for tools this machine lacks. Save the result to `~/.agents/AGENTS.md`.
 3. Link the global rules file of each installed harness to `~/.agents/AGENTS.md`.
-4. Install the skills kept here with `npx skills add salasebas/skills -g -s '*' -y`.
+4. Install the skills kept here with `npx skills add salasebas/skills -g -s '*' -y`. For the personal T3 setup, append `--exclude review-changes prflow`. Leave both out of the expected skill list.
 5. Install [Always](README.md#always) with `npx skills add <link> -g -y`. Without the plugin, also install the [standalone copies](README.md#provided-by-t3-pstack). Use each folder link because a repo can contain several skills with the same name.
    - On first install, ask about Frontend and Other. On update, keep the user's selection.
    - Install Per project skills only inside their projects.

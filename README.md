@@ -8,9 +8,9 @@ Ask your agent:
 
 > Read `AGENTS.md` in github.com/salasebas/skills and install this setup.
 
-For T3 Code, ask for the [personal plugin](T3.md). Future updates include the fork.
+For T3 Code, ask for the [personal plugin](T3.md). This setup uses Thermos for reviews and skips `review-changes` and `prflow`. Future updates include the fork.
 
-To install only the skills kept here:
+To install every skill kept here, including the two standalone workflows:
 
 ```bash
 npx skills add salasebas/skills -g -s '*'
