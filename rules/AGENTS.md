@@ -25,12 +25,8 @@ alwaysApply: true
 - In Claude Code on macOS, run ordinary dev servers as background tasks. Use `launchd` with absolute paths when a server must survive session exit or idle cleanup under critical memory pressure. Report how to stop the job with `launchctl remove <label>`.
 
 ## Code quality
-- Fix the root cause. Limit changes to what correctness requires and the refactors the user requested.
-- Prefer fewer branches, modes, and layers when behavior can stay the same.
-- Put logic in the module that owns the concept and reuse the project's existing helpers. Keep feature checks out of shared paths, and add no special-case branches to flows the change is not about.
-- Avoid pass-through wrappers and generic mechanisms that hide simple data.
-- Make an unclear case explicit instead of covering it with a silent fallback or default.
-- Split a file before a change takes it past about 1,000 lines, unless it is generated, data, or one unit that reads better whole; say which.
+- Fix the root cause in its owning module. Reuse helpers, keep feature logic local, fail explicitly, and limit changes to the task.
+- Split files before they cross ~1,000 lines. Explain exceptions for generated files, data, or cohesive units.
 
 ## Skills
 - For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
@@ -50,12 +46,11 @@ alwaysApply: true
 - When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 
 ## Review
-- For code reviews in T3, use Thermos. After fixes, have a fresh reviewer verify the changes.
-- Treat a review finding from any source as a hypothesis: confirm it against the code before you present it or act on it.
+- In T3 use Thermos. Verify findings against the code. After fixes, get a fresh reviewer.
 
 ## Verification
-- Run checks for the changed behavior and affected consumers. Honor required project checks. Leave full suites and feature matrices to CI unless requested. Report gaps.
-- For performance fixes, measure the bottleneck before editing. Rerun the same workload, verify equivalent results and link the local before-and-after measurements. Report any missing baseline.
+- Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
+- For performance fixes, measure first, rerun the same workload, verify equivalent output, and link both local measurements. Flag missing baselines.
 
 ## Comments
 - Use names, types, and structure to explain code we control. Reserve comments for legal notices, public API contracts, `// prettier-ignore`, and external constraints the code cannot express. Include issue or RFC links only for those constraints. When unsure, omit the comment.
@@ -63,13 +58,9 @@ alwaysApply: true
 - Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
-- Delegate independent work when it improves speed or quality.
-- Give each subagent fresh context, a focused task, and a clear expected result.
-- Unless the user or skill specifies otherwise, use Sol in Codex or Sonnet in Claude Code for straightforward research and retrieval. Inherit the session model and effort for remaining work except as specified below.
-- In Claude Code, implement directly by default. When parallel work is worthwhile, give Sonnet at medium effort independent tasks with fixed interfaces and acceptance checks. Own integration and verification.
-- In Codex, keep a single short change local. For parallel implementation, agree on interfaces first. Give Sol independent tasks with an established pattern and a clear acceptance check. Keep contract decisions and high-risk changes with the session model. Integrate and verify the result yourself.
-- Keep changes to shared files or interfaces with one owner.
-- Keep pushes, deletions, and other destructive operations with the main agent.
+- Delegate independent work when useful. Keep one owner per shared file. The main agent owns contracts, risk, integration, verification, pushes, deletions, and destructive actions.
+- Unless the user or skill specifies otherwise, use Sol in Codex or Sonnet in Claude Code for routine research. Otherwise inherit the session model and effort, with these exceptions.
+- In Codex, keep small single changes local. In Claude Code, implement directly by default. For parallel work, fix interfaces and acceptance checks first. Use Sol for established patterns in Codex or Sonnet at medium effort in Claude Code.
 
 ## Replies
 - For completed fixes and features, explain what the user or issue needed and what changed for them. Show a short before-and-after example for public API changes.
