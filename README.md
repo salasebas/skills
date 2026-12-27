@@ -8,6 +8,8 @@ Ask your agent:
 
 > Read `AGENTS.md` in github.com/salasebas/skills and install this setup.
 
+For T3 Code, ask for the [personal plugin](T3.md). Future updates include the fork.
+
 To install only the skills kept here:
 
 ```bash
@@ -26,6 +28,7 @@ npx skills add salasebas/skills -g -s review-changes test-design no-comments
 
 ## My skills
 
+- **[afk-care](./skills/afk-care/SKILL.md)** coordinates busy T3 chats while you are away.
 - **[review-changes](./skills/review-changes/SKILL.md)** reviews a change for bugs, broken `AGENTS.md` rules, and tests that catch nothing, and validates each finding.
 - **[interrogate](./skills/interrogate/SKILL.md)** has several models try to break a change or design. Run `/interrogate`.
 - **[arena](./skills/arena/SKILL.md)** gives several models the same task and combines the best parts.
@@ -54,9 +57,16 @@ My rules and skills depend on some of these.
 
 | From | Skills |
 | --- | --- |
-| [cursor/plugins](https://github.com/cursor/plugins) | [`architect`](https://github.com/cursor/plugins/tree/main/pstack/skills/architect), [`benchmark-checklist`](https://github.com/cursor/plugins/tree/main/pstack/skills/benchmark-checklist), [`blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius), [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop) |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | [`ask-matt`](https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt), [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design), [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs), [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling), [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me), [`grill-with-docs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs), [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling), [`handoff`](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff), [`improve-codebase-architecture`](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture), [`pr`](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr), [`research`](https://github.com/mattpocock/skills/tree/main/skills/engineering/research), [`retro`](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills), [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd), [`teach`](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach), [`to-spec`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec), [`to-tickets`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets), [`triage`](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage), [`wait-what`](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what), [`wayfinder`](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder), [`writing-for-agents`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
 | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | [`babysit-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr), [`modernize`](https://github.com/t3dotgg/tstack/tree/main/skills/modernize) |
+
+### Provided by t3-pstack
+
+Use the [personal plugin](T3.md) for these skills in T3. Install the linked copies only for agents that lack the plugin.
+
+| From | Skills |
+| --- | --- |
+| [cursor/plugins](https://github.com/cursor/plugins) | [`architect`](https://github.com/cursor/plugins/tree/main/pstack/skills/architect), [`benchmark-checklist`](https://github.com/cursor/plugins/tree/main/pstack/skills/benchmark-checklist), [`blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius), [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop), [`technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing), [`unslop`](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) |
 
 ### Frontend
 
@@ -70,12 +80,6 @@ My rules and skills depend on some of these.
 | [motiondivision/ai-kit](https://github.com/motiondivision/ai-kit) | [`motion`](https://github.com/motiondivision/ai-kit/tree/main/plugins/motion/skills/motion) |
 | [currents-dev/playwright-best-practices-skill](https://github.com/currents-dev/playwright-best-practices-skill) | [`playwright-best-practices`](https://github.com/currents-dev/playwright-best-practices-skill/tree/main/playwright-best-practices) |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | [`vercel-composition-patterns`](https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns), [`vercel-react-best-practices`](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) |
-
-### Writing
-
-| From | Skills |
-| --- | --- |
-| [cursor/plugins](https://github.com/cursor/plugins) | [`technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing), [`unslop`](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) |
 
 ### Other
 

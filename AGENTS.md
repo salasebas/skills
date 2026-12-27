@@ -12,7 +12,7 @@ Run `python3 scripts/check_agent_docs.py` after a change. CI runs the same comma
 
 ## Install or update a machine
 
-The same steps do both.
+If the user requests the personal T3 plugin or the marketplace already uses its checkout, [prepare the fork](T3.md#prepare-the-update) first.
 
 1. Download the rules under another name. Claude Code loads any `AGENTS.md` it finds in a parent directory, including `/tmp`.
 
@@ -23,9 +23,11 @@ The same steps do both.
 2. If `~/.agents/AGENTS.md` differs, show the local rules and merge in the ones the user keeps. Leave out rules for tools this machine lacks. Save the result to `~/.agents/AGENTS.md`.
 3. Link the global rules file of each installed harness to `~/.agents/AGENTS.md`.
 4. Install the skills kept here with `npx skills add salasebas/skills -g -s '*' -y`.
-5. Install each skill under Always in the [README](https://github.com/salasebas/skills/blob/main/README.md#installed) with `npx skills add <link> -g -y`. Ask which other groups the user wants, except Per project, which installs inside a project. Use the links, because a repo can hold two skills with the same name.
-6. Run `npx skills update -g`.
-7. Compare `npx skills list -g` with the README. Report what is missing, what the README does not list, the local rules you kept, and each missing tool with what it blocks.
+5. Install [Always](README.md#always) with `npx skills add <link> -g -y`. Without the plugin, also install the [standalone copies](README.md#provided-by-t3-pstack). Use each folder link because a repo can contain several skills with the same name.
+   - On first install, ask about Frontend and Other. On update, keep the user's selection.
+   - Install Per project skills only inside their projects.
+6. Run `npx skills update -g`. If you prepared the fork, [install or update the plugin](T3.md#install-and-verify).
+7. Compare `npx skills list -g` and the active plugin with the selected skills. Report missing or extra skills, local rules kept or dropped, and missing tools with what they block.
 
 An error that says PromptScript does not support global installation is harmless.
 

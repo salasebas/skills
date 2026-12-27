@@ -12,7 +12,7 @@ alwaysApply: true
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
 
 ## Research
-- Before designing a public API, module boundary or state ownership, use `architect`. Include one check that would expose the most important failure.
+- When designing a public API, module boundary or state ownership, include a check that exposes the most important failure.
 - Check official docs and types for the installed version before relying on a capability or ruling it out.
 - Prefer existing dependencies. Add a maintained library when it improves reliability or simplifies the solution.
 - For integrations or nontrivial designs, compare how at least two established projects solve the same problem. Cite their sources and official docs. Explain what to keep, change, or reject for our constraints.
@@ -37,7 +37,6 @@ alwaysApply: true
 - Before coding or reviewing, load the matching skill: `rust-best-practices`, `typescript-development`, or `python-development`.
 - Use `test-design` for tests and coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.
-- Before writing or reviewing docs, load `technical-writing` and `unslop`.
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
 
 ### UI
