@@ -1,22 +1,16 @@
 ---
-name: afk
-description: Pause and resume busy T3 chats from a separate chat while you are away from your Mac.
+name: afk-care
+description: Coordinate busy T3 chats from a separate chat while you're away.
 disable-model-invocation: true
 ---
 
-On `$afk`, page through `t3_thread_list` with `allProjects: true`. Track local top-level chats running now, limited to those named if specified. Exclude yourself, moved and read-only chats.
+On `$afk-care`, page through `t3_thread_list` with `allProjects: true`. Track local top-level chats running now, limited to those named if specified. Exclude yourself, moved and read-only chats.
 
-Every 30 seconds, refresh chat status and sample the Mac. Use the one-minute load and second CPU reading. Use memory pressure, never a free RAM target.
+Every 30 seconds, refresh chat status and use the host's read-only tools to check CPU and memory pressure. Look for work waiting for CPU time or memory stalls. High CPU usage or low free RAM alone is fine.
 
-```sh
-sysctl hw.logicalcpu vm.loadavg kern.memorystatus_vm_pressure_level
-top -l 2 -s 1 -n 0 | rg 'CPU usage'
-```
-
-Act once per two consecutive matching samples. Reset counts after acting or missing a reading. Stop after three consecutive invalid samples.
-
-- **Pause one** for memory warning (2) or load above 1.2 times the CPU count with under 5% idle. Critical memory pressure (4) warrants immediate action.
-- **Resume one** with normal memory pressure (1) and either load at or below the CPU count or at least 10% idle.
+- Pause one chat after two consecutive checks show contention, or immediately for critical memory pressure.
+- Resume one after two consecutive checks show both pressures have cleared.
+- Reset counts after acting or missing a reading. Stop and report after three consecutive invalid checks.
 
 Before each `t3_thread_send`, check `t3_thread_read` activity. Use the chat's language and a unique tag per request pair. Stop tracking chats that need user input, receive user instructions or become inaccessible. Expect `steered` with the requested `runId` on pause and `started` on resume. Report any other or unknown outcome and retire that chat.
 
