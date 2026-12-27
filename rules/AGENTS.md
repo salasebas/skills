@@ -33,8 +33,9 @@ alwaysApply: true
 
 ## T3 Code with t3-pstack
 
-- For plugin tasks, follow the Autonomy and Subagents sections of the bundled `poteto-mode/SKILL.md` even on direct calls. Use its bundled skills and model sheet. Explicit `review-changes` and `prflow` requests keep their local workflow. Run one workflow per task.
-- Only open or update a PR when requested. Only an explicit merge request or `prflow send` permits a merge.
+- Use the plugin's bundled skills and model sheet. Explicit `review-changes` and `prflow` requests use the local workflow instead.
+- Limit searches to the task and project. Use the current provider or those selected by the user. Ask before sharing transcripts across providers.
+- Only publish, message others, update tickets or start external jobs when authorized. Merging requires an explicit request or `prflow send`. Pass these limits to subagents.
 - For an existing public API, check a valid caller against the base and the change. Compare reviewed revisions before attributing a regression to a fix. Report tests and reviewer approval of the final revision separately.
 
 ## Skills
