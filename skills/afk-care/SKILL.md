@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 On `$afk-care`, page through `t3_thread_list` with `allProjects: true`. Track local top-level chats running now, limited to those named if specified. Exclude yourself, moved and read-only chats.
 
-Every 30 seconds, refresh chat status and use the host's read-only tools to check CPU and memory pressure. Look for work waiting for CPU time or memory stalls. High CPU usage or low free RAM alone is fine.
+Every 15 seconds, refresh chat status and use the host's read-only tools to check CPU and memory pressure. Look for work waiting for CPU time or memory stalls. High CPU usage or low free RAM alone is fine.
 
 - Pause one chat after two consecutive checks show contention, or immediately for critical memory pressure.
 - Resume one after two consecutive checks show both pressures have cleared.
