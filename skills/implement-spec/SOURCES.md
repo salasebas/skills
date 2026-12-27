@@ -11,7 +11,6 @@ Keep these when you update.
 - It records the starting commit and passes it to `spec-review`, which is upstream's `code-review`.
 - It verifies the review's findings and reruns the affected checks after fixes.
 - Coupled tickets stay together.
-- It describes test-first development directly because the plugin's `tdd` focuses on bug fixes.
 - It posts review reports only when the user asks.
 
 ## License
