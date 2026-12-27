@@ -34,7 +34,7 @@ An error that says PromptScript does not support global installation is harmless
 ## Change the skills
 
 - List a skill from another repo under Installed in the README, linked to its folder on the default branch.
-- When you copy or adapt someone else's skill into `skills/`, remove it from Installed and add a `SOURCES.md` to its folder. Follow the shape of [`skills/arena/SOURCES.md`](skills/arena/SOURCES.md): every upstream file or folder, the commit you copied, what is ours, and the license. Add a new MIT copyright line to `LICENSES/MIT.txt`.
+- When you copy or adapt someone else's skill into `skills/`, remove it from Installed and add a `SOURCES.md` to its folder. Follow the shape of [`skills/rust-best-practices/SOURCES.md`](skills/rust-best-practices/SOURCES.md): every upstream file or folder, the commit you copied, what is ours, and the license. Add a new MIT copyright line to `LICENSES/MIT.txt`.
 - When you edit a skill that has a `SOURCES.md`, update its Ours list in the same change.
 
 ## Update a skill from its sources
