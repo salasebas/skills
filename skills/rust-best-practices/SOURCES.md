@@ -15,7 +15,7 @@ Keep these when you update.
 - Own enums get exhaustive matches, checks return `Err` instead of `bool`, and unvalidated constructors say so in their name.
 - A crate-wide error enum is allowed. `Default` is left out when no default is safe.
 - `--all-features` applies only when features are additive. Verification covers the affected code, and compiling a benchmark is not measuring it.
-- `references/` keeps five upstream digests unchanged. The concurrency, unsafe, and performance rules moved there from `SKILL.md`. `references/review.md` holds the checks from `rust-review`, and `review-changes` owns the report.
+- `references/` keeps five upstream digests unchanged. The concurrency, unsafe, and performance rules moved there from `SKILL.md`. `references/review.md` holds the checks from `rust-review`.
 - Left out: Bevy, the evals, the comment rules, the final checklist, the lint files, and the test-first rules.
 
 ## License
