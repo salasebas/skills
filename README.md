@@ -8,18 +8,12 @@ Ask your agent:
 
 > Read `AGENTS.md` in github.com/salasebas/skills and install this setup.
 
-For T3 Code, ask for the [personal plugin](T3.md). This setup uses Thermos for reviews and skips `review-changes` and `prflow`. Future updates include the fork.
+For T3 Code, ask for the [personal plugin](T3.md). It provides Thermos for reviews. Future updates include the fork.
 
-To install every skill kept here, including the two standalone workflows:
+To install every skill kept here, run
 
 ```bash
 npx skills add salasebas/skills -g -s '*'
-```
-
-To install only `review-changes`, include `test-design`. Loop mode also needs `no-comments`.
-
-```bash
-npx skills add salasebas/skills -g -s review-changes test-design no-comments
 ```
 
 ## Update
@@ -29,12 +23,10 @@ npx skills add salasebas/skills -g -s review-changes test-design no-comments
 ## My skills
 
 - **[afk-care](./skills/afk-care/SKILL.md)** coordinates busy T3 chats while you are away.
-- **[review-changes](./skills/review-changes/SKILL.md)** reviews a change for bugs, broken `AGENTS.md` rules, and tests that catch nothing, and validates each finding.
 - **[interrogate](./skills/interrogate/SKILL.md)** has several models try to break a change or design. Run `/interrogate`.
 - **[arena](./skills/arena/SKILL.md)** gives several models the same task and combines the best parts.
 - **[test-design](./skills/test-design/SKILL.md)** helps choose tests, justify expected results, and keep regression coverage.
 - **[file-pr](./skills/file-pr/SKILL.md)** opens a PR with a title that says why, and a body from `pr`.
-- **[prflow](./skills/prflow/SKILL.md)** takes a change to a PR. Use `$prflow stop` to leave it open or `$prflow send` to merge after checks and required approvals.
 - **[implement](./skills/implement/SKILL.md)**, **[implement-spec](./skills/implement-spec/SKILL.md)**, and **[spec-review](./skills/spec-review/SKILL.md)** are Matt Pocock's ticket flow, with his `code-review` renamed `spec-review`.
 - **[python-development](./skills/python-development/SKILL.md)** covers `uv`, type hints, and PEP 723 scripts.
 - **[typescript-development](./skills/typescript-development/SKILL.md)** covers strict mode, `pnpm`, `oxlint`, and type modelling.

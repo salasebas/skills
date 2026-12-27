@@ -22,10 +22,6 @@ SKILL_PATH = re.compile(r"^~/\.agents/skills/([^/]+)/SKILL\.md$")
 NOT_SKILLS = {"AGENTS.md", "CLAUDE.md", "~/.agents/skills/<name>/SKILL.md"}
 REQUIRED_SKILLS = {
     "babysit-pr",
-    "benchmark-checklist",
-    "blast-radius",
-    "deslop",
-    "no-comments",
     "pr",
     "tdd",
     "test-design",
