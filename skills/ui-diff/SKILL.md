@@ -5,14 +5,17 @@ description: Capture the running UI before an edit and verify the result with ma
 
 # UI diff
 
-1. Identify the affected routes and states. Use `agent-browser` with safe
-   sample data. Store artifacts outside the repository. Label each file
-   with its route, state, width, theme, and revision.
-2. Before editing an existing screen, capture it at 1440 and 390 pixels
-   wide. Capture both light and dark themes when supported. Include the
-   state that exposes the change, such as an open menu or keyboard focus.
+## Verify the change
+
+1. Use the project's viewports. If it specifies none, use 1440 × 900 for
+   desktop and 360 × 800 for mobile. Check light and dark themes when
+   supported. Keep extra breakpoint captures local.
+2. Use `agent-browser` on each affected route in the running app. Show the
+   changed state with safe, representative data, such as a populated product
+   list or an open menu. Capture each viewport and theme before editing.
    For a new screen, capture only the result. For an existing diff, use a
-   separate preview of the base revision. Preserve local edits.
+   separate preview of the base revision. Preserve local edits. Store files
+   outside the repository, labeled by route, state, viewport, theme, and revision.
 3. Repeat each capture after the edit with the same viewport, data, theme,
    and scroll position. Wait for fonts and layout to settle. For each pair,
    run `agent-browser diff screenshot --baseline <before.png> --output <diff.png>`
@@ -20,8 +23,18 @@ description: Capture the running UI before an edit and verify the result with ma
    unexpected differences. Verify the intended behavior in the running app.
 4. For an interaction or animation change, record the changed flow with
    `agent-browser record`. Check the recording for missed input or jumps.
-5. Check artifacts for private data. Show the captures and recordings
-   in the reply as Markdown images with absolute paths. Include diff images
-   where they clarify a change. When publishing an authorized PR, attach
-   the evidence with `gh pr create --attach` or `gh pr edit --attach`.
-   Report missing baselines, blocked states, and failed uploads.
+
+## Share the result
+
+Follow the user's request first, then the project's evidence rules. For
+anything they leave open, use these defaults.
+
+- Share screenshots in dark mode when available.
+- In chat, send one final screenshot at the size that best shows the change.
+  Use a Markdown image with an absolute path.
+- In an authorized PR, attach one final screenshot per distinct changed layout
+  with `gh pr create --attach` or `gh pr edit --attach`. Include a comparison
+  or recording only when a still alone cannot show the change.
+
+Check for private data before sharing. Report missing baselines, blocked
+states, and failed uploads.
