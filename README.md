@@ -18,6 +18,8 @@ npx skills add salasebas/skills -g -s review-changes test-design no-comments
 
 The whole setup, with the rules and the other skills: ask your agent to set up `github.com/salasebas/skills`.
 
+For T3 Code, ask for the [personal T3 setup](T3.md). Subsequent setup updates include the fork. The standard installation works without T3.
+
 ## Skills
 
 - **[review-changes](./skills/review-changes/SKILL.md)**: Review a change for bugs, `AGENTS.md` compliance, and tests that catch nothing, and validate each finding.

@@ -2,6 +2,10 @@
 
 Everything here comes from other people.
 
+## T3 Code
+
+The [personal plugin](https://github.com/salasebas/t3-pstack/tree/personal) tracks [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack). Use the [T3 setup](T3.md) to update the bundle separately.
+
 ## Installed
 
 Each skill links to its folder on GitHub. Install one with `npx skills add <link> -g`.
