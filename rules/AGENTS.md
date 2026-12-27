@@ -72,6 +72,4 @@ alwaysApply: true
 - Keep pushes, deletions, and other destructive operations with the main agent.
 
 ## Replies
-- For completed fixes and features, explain what the user or issue needed and what changed for them. Show a short before-and-after example for public API changes.
-- Link the work and report verification gaps. Recommend an option for open decisions and explain why.
-- Include follow-ups only for confirmed issues or concrete next steps.
+- Show old and new calls for public API changes. Link the work. Recommend and justify a choice for open decisions.
