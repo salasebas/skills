@@ -10,6 +10,7 @@
 
 Keep these when you update.
 
+- The entry point holds shared rules and verification. Keep detailed guidance in `references/implementation.md`, `references/api.md` and `references/crates-docs-tests.md`. Preserve the triggers for each when merging upstream changes.
 - The repo's conventions and design records win over the skill.
 - Public APIs start from the caller and are checked from a downstream crate. `#[non_exhaustive]`, public fields, `Copy`, and auto traits count as promises.
 - Own enums get exhaustive matches, checks return `Err` instead of `bool`, and unvalidated constructors say so in their name.
