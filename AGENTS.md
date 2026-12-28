@@ -24,6 +24,7 @@ If the user requests the personal T3 plugin or the marketplace already uses its 
 3. Link the global rules file of each installed harness to `~/.agents/AGENTS.md`.
 4. Install the skills kept here with `npx skills add salasebas/skills -g -s '*' -y`.
 5. Install [Always](README.md#always) with `npx skills add <link> -g -y`. Use each folder link because a repo can contain several skills with the same name.
+   - If Aside CLI is available, install or update its [bundled browser skill](README.md#aside). Otherwise report that interactive browsing needs Aside.
    - On first install, ask about Frontend and Other. On update, keep the user's selection.
    - Install [Matt's ticket workflow](README.md#ticket-workflow) only on request.
    - Install Per project skills only inside their projects.
