@@ -18,7 +18,7 @@ alwaysApply: true
 
 ## Browser
 - Use `aside-browser` via `aside repl` for browsing, signed-in services, and source verification.
-- For multi-source research, use `aside exec --model openai-codex/gpt-6.3-astra` only with a connected ChatGPT model. Otherwise or on failure, use `aside repl`. Never use Aside's default model.
+- For multi-source research, use `aside exec` with the selected ChatGPT or Claude model. Fall back to `aside repl`.
 - Use `agent-browser` for development, debugging, and UI testing.
 
 ## Dev servers
