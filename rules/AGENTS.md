@@ -17,8 +17,7 @@ alwaysApply: true
 - For integrations or nontrivial designs, compare how at least two established projects solve the same problem. Cite their sources and official docs. Explain what to keep, change, or reject for our constraints.
 
 ## Browser
-- Use `aside-browser` via `aside repl` for browsing, signed-in services, and source verification.
-- For multi-source research, use `aside exec` with the selected ChatGPT or Claude model. Fall back to `aside repl`.
+- When built-in search and fetch cannot read the original source, open it with `aside-browser` instead of relying on secondhand reports.
 - Use `agent-browser` for development, debugging, and UI testing.
 
 ## Dev servers
