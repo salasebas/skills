@@ -1,41 +1,23 @@
 ---
 name: ui-diff
-description: Capture the running UI before an edit and verify the result with matching screenshots. Use for visual changes, interactions, animations, or a visual review of an existing diff.
+description: Verify visual changes, interactions and animations in the running UI. Capture before editing or review an existing visual diff.
 ---
 
 # UI diff
 
-## Verify the change
+Use `agent-browser` on each affected route with safe, representative data. Use project viewports or default to 1440×900 and 360×800.
 
-1. Use the project's viewports. If it specifies none, use 1440 × 900 for
-   desktop and 360 × 800 for mobile. Check light and dark themes when
-   supported. Keep extra breakpoint captures local.
-2. Use `agent-browser` on each affected route in the running app. Show the
-   changed state with safe, representative data, such as a populated product
-   list or an open menu. Capture each viewport and theme before editing.
-   For a new screen, capture only the result. For an existing diff, use a
-   separate preview of the base revision. Preserve local edits. Store files
-   outside the repository, labeled by route, state, viewport, theme, and revision.
-3. Repeat each capture after the edit with the same viewport, data, theme,
-   and scroll position. Wait for fonts and layout to settle. For each pair,
-   run `agent-browser diff screenshot --baseline <before.png> --output <diff.png>`
-   while the matching result is visible. Inspect both images and explain
-   unexpected differences. Verify the intended behavior in the running app.
-4. For an interaction or animation change, record the changed flow with
-   `agent-browser record`. Check the recording for missed input or jumps.
+1. Screenshot each affected state before and after editing at every viewport in both light and dark modes when supported. Wait for fonts and layout to settle before each capture. For existing diffs, preview the base separately without disturbing local edits. New screens need only final captures.
+2. Match viewport, theme, data, state and scroll. For each pair, run `agent-browser diff screenshot --baseline <before.png> --output <diff.png>` with the result visible. Inspect both screenshots and the diff. Explain unexpected changes.
+3. Verify behavior in the app. For interaction or animation changes, use `agent-browser record` and check playback for missed input or jumps.
 
-## Share the result
+Store artifacts outside the repo. Label by route, state, viewport, theme and revision.
 
-Follow the user's request first, then the project's evidence rules. For
-anything they leave open, use these defaults.
+## Sharing
 
-- Share screenshots in dark mode when available.
-- In chat, send one final screenshot. If it cannot show all changes,
-  combine the distinct final views into one labeled grid image instead.
-  Use a Markdown image with an absolute path.
-- In an authorized PR, attach one final screenshot per distinct changed layout
-  with `gh pr create --attach` or `gh pr edit --attach`. Include a comparison
-  or recording only when a still alone cannot show the change.
+Follow user instructions, then project rules. By default, share dark mode when available and keep extra breakpoints local.
 
-Check for private data before sharing. Report missing baselines, blocked
-states, and failed uploads.
+- Chat: one final screenshot or one labeled grid if multiple views are needed. Use a Markdown image with an absolute path.
+- Authorized PR: one final screenshot per distinct changed layout via `gh pr create --attach` or `gh pr edit --attach`. Add comparisons or recordings only when a still cannot show the change.
+
+Check for private data before sharing. Report missing baselines, blocked states and failed uploads.
