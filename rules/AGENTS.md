@@ -59,9 +59,9 @@ alwaysApply: true
 - Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
-- Delegate independent work when useful. Keep one owner per shared file. The main agent owns contracts, risk, integration, verification, pushes, deletions, and destructive actions.
-- Unless the user or skill specifies otherwise, use Sol in Codex or Sonnet in Claude Code for routine research. Otherwise inherit the session model and effort, with these exceptions.
-- In Codex, keep small single changes local. In Claude Code, implement directly by default. For parallel work, fix interfaces and acceptance checks first. Use Sol for established patterns in Codex or Sonnet at medium effort in Claude Code.
+- Delegate independent work when it improves speed or quality.
+- Agree on interfaces before parallel implementation. Keep one owner per shared file or interface.
+- Keep pushes, deletions, and other destructive operations with the main agent.
 
 ## Replies
 - For completed fixes and features, explain what the user or issue needed and what changed for them. Show a short before-and-after example for public API changes.
