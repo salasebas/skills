@@ -35,13 +35,14 @@ alwaysApply: true
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
 
 ### UI
-- First read and follow project design guidance, DESIGN.md, and tokens for color, typography, spacing, and component styles.
-- Design, critique, audits, or polish → user or project choice, otherwise `impeccable`. With it, offer `impeccable document` for existing UIs lacking guidance.
-- Visual changes → `ui-diff` before edits for baseline and verification.
-- New interfaces, component behavior or accessibility changes, UI audits → `web-design-guidelines`.
-- CSS, Tailwind, inline styles → `good-css`. Add by change: surfaces/icons → `better-ui`, text styling → `better-typography`, colors/tokens → `better-colors`.
-- React or Next.js logic and rendering → `vercel-react-best-practices`. New React components or prop changes → `vercel-composition-patterns`.
-- Build animations with `emil-design-eng`, review or fix with `improve-animations`. Add `motion` for Motion projects.
+- Before UI work, read and follow the project's design guidance, including DESIGN.md and design tokens.
+- For design, critique, audits, or polish, use the design skill chosen by the user or project. Default to `impeccable`. When using it on an existing UI without guidance, offer `impeccable document`.
+- For visual changes, use `ui-diff` to capture existing states before editing and verify the result afterward.
+- For new interfaces, changes to component behavior or accessibility, and UI audits, use `web-design-guidelines`.
+- For CSS, Tailwind, or inline styles, use `good-css`. Add `better-ui` when changing surfaces or icons, `better-typography` for text styling, and `better-colors` for color or token changes.
+- For React or Next.js logic and rendering, use `vercel-react-best-practices`.
+- When creating React components or changing their props, use `vercel-composition-patterns`.
+- For animations, use `emil-design-eng` to build and `improve-animations` to review or fix. Add `motion` if the project uses Motion.
 
 ## Review
 - In T3, run Thermos before you open a PR or report a code change as done. Skip it for docs and one-line edits.
