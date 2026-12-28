@@ -28,11 +28,11 @@ alwaysApply: true
 - Split files before they cross ~1,000 lines. Explain exceptions for generated files, data, or cohesive units.
 
 ## Skills
-- For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
-- Before writing or reviewing Rust or Python, load `rust-best-practices` or `python-development` respectively.
-- Use `test-design` for tests and coverage.
-- When you write or change Playwright tests, load `playwright-best-practices`.
-- Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
+Before work, read applicable local skills directly from `~/.agents/skills/<name>/SKILL.md` and follow them.
+
+- Writing or reviewing Rust → `rust-best-practices`. Python → `python-development`.
+- Tests and coverage → `test-design`. Writing or editing Playwright tests → also `playwright-best-practices`.
+- Creating or editing skills, `AGENTS.md`, or `CLAUDE.md` → `writing-for-agents`.
 
 ### UI
 - Before UI work, read the project's design guidance, including DESIGN.md and tokens. Follow its colors, typography, spacing, and component styles.
