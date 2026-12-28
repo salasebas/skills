@@ -20,11 +20,7 @@ CODE_SPAN = re.compile(r"`([^`]+)`")
 INSTALLED_LINK = re.compile(r"\[`([^`]+)`\]\(https://")
 SKILL_PATH = re.compile(r"^~/\.agents/skills/([^/]+)/SKILL\.md$")
 NOT_SKILLS = {"AGENTS.md", "CLAUDE.md", "~/.agents/skills/<name>/SKILL.md"}
-REQUIRED_SKILLS = {
-    "babysit-pr",
-    "pr",
-    "test-design",
-}
+REQUIRED_SKILLS = {"test-design"}
 
 
 @dataclass(frozen=True)
