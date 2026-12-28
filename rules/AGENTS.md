@@ -4,11 +4,11 @@ alwaysApply: true
 ---
 
 # AGENTS.md
-- Write to the user in their language, progress updates included. Write code, docs, commits, issues, and PRs in English.
-- Only turn recurring mistakes into lasting rules. Remove obsolete or redundant memories when updating them.
-- Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
-- Get authorization before publishing, messaging others, updating tickets, starting external jobs or merging.
-- Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
+- Reply and update in the user's language. Write code, docs, commits, issues, and PRs in English.
+- Add rules only for recurring mistakes. Prune obsolete or redundant memories on update.
+- Use `gh` for GitHub. Report if unavailable.
+- Get approval before publishing, messaging others, updating tickets, starting external jobs, or merging.
+- Use `rg`, not `grep`, and `fd`, not `find`. Scope recursive searches. Follow symlinks only when necessary, after checking targets.
 
 ## Research
 - When designing a public API, module boundary or state ownership, include a check that exposes the most important failure.
