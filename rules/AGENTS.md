@@ -11,12 +11,6 @@ alwaysApply: true
 - Get authorization before publishing, messaging others, updating tickets, starting external jobs or merging.
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
 
-## Requests and issues
-- Treat the claims and proposed solution in an issue or request as hypotheses. Before editing, check that the problem exists on the current code, that it matters, and that the proposed fix addresses its cause.
-- If the evidence contradicts the request, or a simpler fix exists, stop and report it with a recommendation. Otherwise continue without asking.
-- Another project's behavior is evidence, not proof of correctness. Check the spec and our constraints first.
-- If an issue still needs triage, say so before implementing it.
-
 ## Research
 - When designing a public API, module boundary or state ownership, include a check that exposes the most important failure.
 - Check official docs and types for the installed version before relying on a capability or ruling it out.
@@ -31,6 +25,7 @@ alwaysApply: true
 - In Claude Code on macOS, run ordinary dev servers as background tasks. Use `launchd` with absolute paths when a server must survive session exit or idle cleanup under critical memory pressure. Report how to stop the job with `launchctl remove <label>`.
 
 ## Code quality
+- Before implementing an issue, check its claims against the current code. If it still needs triage, say so first. If the evidence contradicts it, stop and recommend an alternative.
 - Fix the root cause in its owning module. Reuse helpers, keep feature logic local, fail explicitly, and limit changes to the task.
 - Split files before they cross ~1,000 lines. Explain exceptions for generated files, data, or cohesive units.
 
