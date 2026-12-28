@@ -30,7 +30,7 @@ alwaysApply: true
 
 ## Skills
 - For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
-- Before coding or reviewing, load the matching skill: `rust-best-practices`, `typescript-development`, or `python-development`.
+- Before writing or reviewing Rust or Python, load `rust-best-practices` or `python-development` respectively.
 - Use `test-design` for tests and coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.

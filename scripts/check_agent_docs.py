@@ -129,12 +129,9 @@ def main() -> int:
     groups = section(README.read_text(), "## Installed")
     installed = listed_skills(groups)
     always = listed_skills(section(groups, "### Always"))
-    bundled = listed_skills(section(groups, "### Provided by t3-pstack"))
     problems: list[Problem] = []
-    for name in sorted(always & bundled):
-        problems.append(Problem(README, f"`{name}` is both in Always and provided by t3-pstack"))
-    for name in sorted(REQUIRED_SKILLS - kept - always - bundled):
-        problems.append(Problem(README, f"required skill `{name}` must be in skills/, Always or Provided by t3-pstack"))
+    for name in sorted(REQUIRED_SKILLS - kept - always):
+        problems.append(Problem(README, f"required skill `{name}` must be in skills/ or Always"))
     for skill_dir in sorted(SKILLS.iterdir()):
         if skill_dir.is_dir():
             problems += check_skill(skill_dir)
