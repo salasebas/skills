@@ -17,7 +17,8 @@ alwaysApply: true
 - For integrations or nontrivial designs, compare solutions from 2+ established projects. Cite sources and official docs. Justify what fits, needs adapting, or doesn't.
 
 ## Browser
-- Use `aside-browser` via `aside repl` for everyday browsing and signed-in services.
+- Use `aside-browser` via `aside repl` for browsing, signed-in services, and source verification.
+- For multi-source research, use `aside exec --model openai-codex/<model>` only with a connected ChatGPT model. Otherwise or on failure, use `aside repl`. Never use Aside's default model.
 - Use `agent-browser` for development, debugging, and UI testing.
 
 ## Dev servers
