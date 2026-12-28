@@ -56,6 +56,7 @@ alwaysApply: true
 - Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
+- Delegate independent work when it improves speed or quality.
 - Agree on interfaces before parallel implementation. Keep one owner per shared file or interface.
 - Keep pushes, deletions, and other destructive operations with the main agent.
 
