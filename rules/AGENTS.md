@@ -46,8 +46,8 @@ alwaysApply: true
 - Use `emil-design-eng` to build animations and `improve-animations` to review or fix them. Also load `motion` when the project uses the Motion library.
 
 ## Review
-- For code reviews in T3, use Thermos. After fixes, get a fresh reviewer.
-- Verify every finding against the code before reporting or acting on it.
+- In T3, run Thermos before you open a PR or report a code change as done. Skip it for docs and one-line edits.
+- Fix only the findings you confirm in the code, then have a fresh reviewer check the fixes. After two rounds, report what remains.
 
 ## Verification
 - Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
