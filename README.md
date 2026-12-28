@@ -25,7 +25,6 @@ npx skills add salasebas/skills -g -s '*'
 - **[afk-care](./skills/afk-care/SKILL.md)** coordinates busy T3 chats while you are away.
 - **[test-design](./skills/test-design/SKILL.md)** helps choose tests, justify expected results, and keep regression coverage.
 - **[python-development](./skills/python-development/SKILL.md)** covers `uv`, type hints, and PEP 723 scripts.
-- **[typescript-development](./skills/typescript-development/SKILL.md)** covers strict mode, `pnpm`, `oxlint`, and type modelling.
 - **[rust-best-practices](./skills/rust-best-practices/SKILL.md)** covers ownership, API design, errors, crates, docs, and tests.
 - **[web-design-guidelines](./skills/web-design-guidelines/SKILL.md)** applies Vercel's UI rules while you build, and reviews when you ask.
 - **[ui-diff](./skills/ui-diff/SKILL.md)** captures the running UI before and after a change and records interactions.
@@ -52,7 +51,7 @@ Use the [personal plugin](T3.md) in T3. Install the alternatives below only with
 
 | From | Skills |
 | --- | --- |
-| [cursor/plugins](https://github.com/cursor/plugins) | [`architect`](https://github.com/cursor/plugins/tree/main/pstack/skills/architect), [`benchmark-checklist`](https://github.com/cursor/plugins/tree/main/pstack/skills/benchmark-checklist), [`blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius), [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop), [`technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing), [`unslop`](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) |
+| [cursor/plugins](https://github.com/cursor/plugins) | [`architect`](https://github.com/cursor/plugins/tree/main/pstack/skills/architect), [`benchmark-checklist`](https://github.com/cursor/plugins/tree/main/pstack/skills/benchmark-checklist), [`blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius), [`deslop`](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop), [`principle-boundary-discipline`](https://github.com/cursor/plugins/tree/main/pstack/skills/principle-boundary-discipline), [`principle-type-system-discipline`](https://github.com/cursor/plugins/tree/main/pstack/skills/principle-type-system-discipline), [`technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing), [`typescript-best-practices`](https://github.com/cursor/plugins/tree/main/pstack/skills/typescript-best-practices), [`unslop`](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | [`teach`](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) |
 
 ### Ticket workflow
