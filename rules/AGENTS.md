@@ -11,10 +11,10 @@ alwaysApply: true
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
 
 ## Research
-- When designing a public API, module boundary or state ownership, include a check that exposes the most important failure.
-- Check official docs and types for the installed version before relying on a capability or ruling it out.
-- Prefer existing dependencies. Add a maintained library when it improves reliability or simplifies the solution.
-- For integrations or nontrivial designs, compare how at least two established projects solve the same problem. Cite their sources and official docs. Explain what to keep, change, or reject for our constraints.
+- For public APIs, module boundaries, or state ownership, include a check exposing the main failure.
+- Check official docs and types for the installed version before assuming or ruling out capabilities.
+- Prefer existing dependencies. Add maintained libraries for reliability or simplicity.
+- For integrations or nontrivial designs, compare solutions from 2+ established projects. Cite sources and official docs. Justify what fits, needs adapting, or doesn't.
 
 ## Browser
 - Use `aside-browser` via `aside repl` for everyday browsing and signed-in services.
