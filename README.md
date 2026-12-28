@@ -40,7 +40,7 @@ Install GitHub skills with `npx skills add <link> -g`, using the link on the ski
 
 Run `aside skills install --path "$HOME/.agents/skills"` to install or update the [official `aside-browser` skill](https://docs.aside.com/help/developers).
 
-Create a dedicated work profile in Aside and sign in only to sites you want agents to use. Find its ID with `aside host profiles --host local`. Pass that ID to `aside repl --host local --profile <work-id>` instead of relying on the default profile.
+In Aside, sign in only to sites you want agents to use.
 
 ### Always
 
