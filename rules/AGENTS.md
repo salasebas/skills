@@ -18,11 +18,8 @@ alwaysApply: true
 - For integrations or nontrivial designs, compare how at least two established projects solve the same problem. Cite their sources and official docs. Explain what to keep, change, or reject for our constraints.
 
 ## Browser
-- Use `agent-browser` for every browser task, over built-in browser automation and other browser tools, and to read a page that a web fetch could not. Use Aside only when the user asks for it.
-- Use a fresh session per task. Pass `--session <name> --idle-timeout 10m` on every command. Close it when done.
-- Keep public browsing temporary. For signed-in work, use a separate session and add `--profile "$HOME/.agent-browser/work" --headed` to every command. Wait if the profile is busy. Reopen the site after a timeout.
-- Reuse saved logins. If the site requires sign-in or verification, stop recording, ask the user to complete it in that window, and pause until they confirm.
-- Never attach to personal Chrome, copy profiles, import logins, enable sync, or load a password manager.
+- Use `aside-browser` via `aside repl` for everyday browsing and signed-in services.
+- Use `agent-browser` for development, debugging, and UI testing.
 
 ## Dev servers
 - In Claude Code on macOS, run ordinary dev servers as background tasks. Use `launchd` with absolute paths when a server must survive session exit or idle cleanup under critical memory pressure. Report how to stop the job with `launchctl remove <label>`.

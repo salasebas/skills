@@ -34,7 +34,13 @@ Some of these adapt other people's skills. Each one credits them in its own `SOU
 
 ## Installed
 
-These skills come from other people's repos. Install one with `npx skills add <link> -g`, using the link on its name.
+Install GitHub skills with `npx skills add <link> -g`, using the link on the skill name.
+
+### Aside
+
+Run `aside skills install --path "$HOME/.agents/skills"` to install or update the [official `aside-browser` skill](https://docs.aside.com/help/developers).
+
+In Aside, sign in only to sites you want agents to use.
 
 ### Always
 
