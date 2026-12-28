@@ -19,7 +19,10 @@ alwaysApply: true
 
 ## Browser
 - Use `agent-browser` for every browser task, over built-in browser automation and other browser tools, and to read a page that a web fetch could not. Use Aside only when the user asks for it.
-- For a site behind a login, launch with `--state ~/.agent-browser/auth.json.enc`. When that login is missing or expired, ask the user to sign in to the site in Chrome, then run `agent-browser-import-logins`, which copies Chrome's logins there, encrypted, without the password manager's cookies.
+- Use a fresh session per task. Pass `--session <name> --idle-timeout 10m` on every command. Close it when done.
+- Keep public browsing temporary. For signed-in work, use a separate session and add `--profile "$HOME/.agent-browser/work" --headed` to every command. Wait if the profile is busy. Reopen the site after a timeout.
+- Reuse saved logins. If the site requires sign-in or verification, stop recording, ask the user to complete it in that window, and pause until they confirm.
+- Never attach to personal Chrome, copy profiles, import logins, enable sync, or load a password manager.
 
 ## Dev servers
 - In Claude Code on macOS, run ordinary dev servers as background tasks. Use `launchd` with absolute paths when a server must survive session exit or idle cleanup under critical memory pressure. Report how to stop the job with `launchctl remove <label>`.
