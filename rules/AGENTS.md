@@ -13,12 +13,14 @@ alwaysApply: true
 ## Research
 - When designing a public API, module boundary or state ownership, include a check that exposes the most important failure.
 - Check official docs and types for the installed version before relying on a capability or ruling it out.
+- When a repository's docs and existing code disagree on a convention, follow the code and report the mismatch.
 - Prefer existing dependencies. Add a maintained library when it improves reliability or simplifies the solution.
 - For integrations or nontrivial designs, compare how at least two established projects solve the same problem. Cite their sources and official docs. Explain what to keep, change, or reject for our constraints.
 
 ## Browser
-- Use `aside-browser` via `aside repl` for browsing, signed-in services, and source verification.
-- For multi-source research, use `aside exec` with the selected ChatGPT or Claude model. Fall back to `aside repl`.
+- Use built-in web search and fetch for docs, papers, and quick lookups.
+- Use `aside-browser` via `aside repl` for X, signed-in services, and pages the built-in tools cannot open.
+- For multi-source research that needs those sites, use `aside exec` with the selected ChatGPT or Claude model. Fall back to `aside repl`.
 - Use `agent-browser` for development, debugging, and UI testing.
 
 ## Dev servers
