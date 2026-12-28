@@ -51,7 +51,7 @@ alwaysApply: true
 
 ## Verification
 - Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
-- For performance fixes, measure first, rerun the same workload, verify equivalent output, and link both local measurements. Flag missing baselines.
+- For performance fixes, link both local before-and-after measurements.
 
 ## Comments
 - Use names, types, and structure to explain code we control. Reserve comments for legal notices, public API contracts, `// prettier-ignore`, and external constraints the code cannot express. Include issue or RFC links only for those constraints. When unsure, omit the comment.
