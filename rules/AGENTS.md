@@ -6,6 +6,7 @@ alwaysApply: true
 # AGENTS.md
 - Write to the user in their language, progress updates included. Write code, docs, commits, issues, and PRs in English.
 - Only turn recurring mistakes into lasting rules. Remove obsolete or redundant memories when updating them.
+- Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
 - Get authorization before publishing, messaging others, updating tickets, starting external jobs or merging.
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
 
@@ -36,7 +37,7 @@ alwaysApply: true
 ### UI
 - Before UI work, read the project's design guidance, including DESIGN.md and tokens. Follow its colors, typography, spacing, and component styles.
 - For design, critique, audits, or polish, use the design skill the user or project selects. Default to `impeccable`. When using it on an existing UI without design guidance, offer `impeccable document`.
-- For visual changes, load `ui-diff` before editing to capture the baseline and verify the result. Use `web-design-guidelines` for new interfaces, accessibility changes, and UI audits.
+- For visual changes, load `ui-diff` before editing to capture the baseline and verify the result. Use `web-design-guidelines` for new interfaces, component behavior or accessibility changes, and UI audits.
 - For CSS, Tailwind, or inline styles, use `good-css`. Add `better-ui` for surfaces or icons, `better-typography` for text styling, and `better-colors` for colors or tokens only when those change.
 - Use `vercel-react-best-practices` for React or Next.js logic and rendering. Use `vercel-composition-patterns` when creating a React component or changing its props.
 - Use `emil-design-eng` to build animations and `improve-animations` to review or fix them. Also load `motion` when the project uses the Motion library.
