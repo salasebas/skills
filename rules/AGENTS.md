@@ -45,18 +45,16 @@ alwaysApply: true
 - Use `vercel-react-best-practices` for React or Next.js logic and rendering. Use `vercel-composition-patterns` when creating a React component or changing its props.
 - Use `emil-design-eng` to build animations and `improve-animations` to review or fix them. Also load `motion` when the project uses the Motion library.
 
-## Review
-- In T3, run Thermos before you open a PR or report a code change as done. Skip it for docs and one-line edits.
-- Fix only the findings you confirm in the code, then have a fresh reviewer check the fixes. After two rounds, report what remains.
-
-## Verification
-- Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
-- For performance fixes, link both local before-and-after measurements.
-
 ## Subagents
 - Delegate independent work when it improves speed or quality.
-- Agree on interfaces before parallel implementation. Keep one owner per shared file or interface.
-- Keep pushes, deletions, and other destructive operations with the main agent.
+- Agree on interfaces before parallel implementation. Assign one owner per shared file or interface.
+- Only the main agent pushes, deletes, or performs other destructive operations.
+
+## Review and verification
+- In T3, run Thermos before opening PRs or reporting code done, except for docs or one-line edits.
+- Fix only code-confirmed findings. Have a fresh reviewer verify fixes. Report leftovers after two rounds.
+- Run required checks. Cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
 
 ## Replies
-- Show old and new calls for public API changes. Link the work. Recommend and justify a choice for open decisions.
+- Link the work. Recommend and justify a choice for open decisions.
+- For public API changes, show old and new calls. For performance fixes, link local measurements before and after.
