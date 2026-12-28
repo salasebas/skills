@@ -36,12 +36,14 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
 
 ### UI
-- Before UI work, read the project's design guidance, including DESIGN.md and tokens. Follow its colors, typography, spacing, and component styles.
-- For design, critique, audits, or polish, use the design skill the user or project selects. Default to `impeccable`. When using it on an existing UI without design guidance, offer `impeccable document`.
-- For visual changes, load `ui-diff` before editing to capture the baseline and verify the result. Use `web-design-guidelines` for new interfaces, component behavior or accessibility changes, and UI audits.
-- For CSS, Tailwind, or inline styles, use `good-css`. Add `better-ui` for surfaces or icons, `better-typography` for text styling, and `better-colors` for colors or tokens only when those change.
-- Use `vercel-react-best-practices` for React or Next.js logic and rendering. Use `vercel-composition-patterns` when creating a React component or changing its props.
-- Use `emil-design-eng` to build animations and `improve-animations` to review or fix them. Also load `motion` when the project uses the Motion library.
+- Before UI work, read and follow the project's design guidance, including DESIGN.md and design tokens.
+- For design, critique, audits, or polish, use the design skill chosen by the user or project. Default to `impeccable`. When using it on an existing UI without guidance, offer `impeccable document`.
+- For visual changes, use `ui-diff` to capture existing states before editing and verify the result afterward.
+- For new interfaces, changes to component behavior or accessibility, and UI audits, use `web-design-guidelines`.
+- For CSS, Tailwind, or inline styles, use `good-css`. Add `better-ui` when changing surfaces or icons, `better-typography` for text styling, and `better-colors` for color or token changes.
+- For React or Next.js logic and rendering, use `vercel-react-best-practices`.
+- When creating React components or changing their props, use `vercel-composition-patterns`.
+- For animations, use `emil-design-eng` to build and `improve-animations` to review or fix. Add `motion` if the project uses Motion.
 
 ## Review
 - In T3, run Thermos before you open a PR or report a code change as done. Skip it for docs and one-line edits.
