@@ -46,7 +46,8 @@ alwaysApply: true
 - When you write or change an animation, load `animate`, plus `motion` when the project uses the Motion library.
 
 ## Review
-- In T3 use Thermos. Verify findings against the code. After fixes, get a fresh reviewer.
+- For code reviews in T3, use Thermos. After fixes, get a fresh reviewer.
+- Verify every finding against the code before reporting or acting on it.
 
 ## Verification
 - Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
