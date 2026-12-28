@@ -23,9 +23,12 @@ alwaysApply: true
 ## Dev servers
 - In Claude Code on macOS, run ordinary dev servers as background tasks. Use `launchd` with absolute paths when a server must survive session exit or idle cleanup under critical memory pressure. Report how to stop the job with `launchctl remove <label>`.
 
-## Code quality
-- Fix the root cause in its owning module. Reuse helpers, keep feature logic local, fail explicitly, and limit changes to the task.
-- Split files before they cross ~1,000 lines. Explain exceptions for generated files, data, or cohesive units.
+## Code
+- Stay on task. Fix root causes in the owning module. Reuse helpers, keep feature logic local, and fail explicitly.
+- Split before ~1,000 lines. Justify exceptions for generated files, data, or cohesive units.
+- Prefer names, types, and structure. Comment only for legal notices, public API contracts, `// prettier-ignore`, or external constraints code can't express. Reserve issue and RFC links for those constraints. If unsure, omit the comment.
+- Explain why each Rust `unsafe` block is sound in `// SAFETY:`.
+- Check rules before suppressing diagnostics. Fix correctness and safety issues. Suppress only faulty, pedantic, or style-only rules.
 
 ## Skills
 - For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
@@ -49,11 +52,6 @@ alwaysApply: true
 ## Verification
 - Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
 - For performance fixes, link both local before-and-after measurements.
-
-## Comments
-- Use names, types, and structure to explain code we control. Reserve comments for legal notices, public API contracts, `// prettier-ignore`, and external constraints the code cannot express. Include issue or RFC links only for those constraints. When unsure, omit the comment.
-- Explain why each Rust `unsafe` block is sound in a `// SAFETY:` comment.
-- Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
 - Delegate independent work when it improves speed or quality.
