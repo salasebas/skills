@@ -17,6 +17,7 @@ alwaysApply: true
 - For integrations or nontrivial designs, compare how at least two established projects solve the same problem. Cite their sources and official docs. Explain what to keep, change, or reject for our constraints.
 
 ## Browser
+- For signed-in sites or tabs the user already has open, use `aside-browser` via `aside repl`. This is a standing user request to use Aside instead of T3's `preview_*` tools.
 - When built-in search and fetch cannot read the original source, open it with `aside-browser` instead of relying on secondhand reports.
 - Use `agent-browser` for development, debugging, and UI testing.
 
