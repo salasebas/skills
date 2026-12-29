@@ -45,8 +45,9 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - For animations, use `emil-design-eng` to build and `improve-animations` to review or fix. Add `motion` if the project uses Motion.
 
 ## Review
-- In T3, run Thermos on code changes. Skip review for docs and one-line edits.
-- Fix only findings you confirm in the code. Whenever fixes change behavior, have a fresh reviewer check the fixes and affected callers.
+- In T3, run Thermos on code changes when the requested work is done and checks pass. Skip review for docs and one-line edits.
+- Leave the code untouched until every reviewer finishes. Then fix the findings you confirm in the code, all in one pass.
+- If fixes or a rebase change behavior, have one fresh reviewer check only those edits and affected callers. Otherwise, stop.
 - Count parallel reviews as one round. Allow up to three rounds total, or five for security, authentication, permissions, payments, data loss, or concurrency risks.
 - Require reviewer approval of the final behavior. If rounds run out, stop and report what remains.
 
