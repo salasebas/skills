@@ -25,11 +25,12 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 
 ## Code quality
 - Fix the root cause in its owning module. Reuse helpers, keep feature logic local, fail explicitly, and limit changes to the task.
+- For new Python projects and standalone scripts, use `uv` and Python 3.14.
 - Split files before they cross ~1,000 lines. Explain exceptions for generated files, data, or cohesive units.
 
 ## Skills
 - For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
-- Before writing or reviewing Rust or Python, load `rust-best-practices` or `python-development` respectively.
+- Before writing or reviewing Rust, load `rust-best-practices`.
 - Use `test-design` for tests and coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.

@@ -24,7 +24,6 @@ npx skills add salasebas/skills -g -s '*'
 
 - **[afk-care](./skills/afk-care/SKILL.md)** coordinates busy T3 chats while you are away.
 - **[test-design](./skills/test-design/SKILL.md)** helps choose tests, justify expected results, and keep regression coverage.
-- **[python-development](./skills/python-development/SKILL.md)** covers `uv`, type hints, and PEP 723 scripts.
 - **[rust-best-practices](./skills/rust-best-practices/SKILL.md)** covers ownership, API design, errors, crates, docs, and tests.
 - **[web-design-guidelines](./skills/web-design-guidelines/SKILL.md)** applies Vercel's UI rules while you build, and reviews when you ask.
 - **[ui-diff](./skills/ui-diff/SKILL.md)** captures the running UI before and after a change and records interactions.
