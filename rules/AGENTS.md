@@ -45,10 +45,8 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - For animations, use `emil-design-eng` to build and `improve-animations` to review or fix. Add `motion` if the project uses Motion.
 
 ## Claude Code with `t3-pstack`
-- Read and follow each skill that `poteto-mode` or its playbook requires before the step that uses it. Resolve `../<name>/SKILL.md` from the `poteto-mode` folder.
-- For TypeScript tasks, load `typescript-best-practices` before opening the first `.ts` or `.tsx` file.
-- Use `technical-writing` for docs, PR descriptions, and commit messages.
-- Even for small code changes, use `deslop` before the first commit, `no-comments` before review, and `unslop` before replying.
+- When `poteto-mode` is active, read and follow the plugin skills required for each step before starting it. Resolve `../<name>/SKILL.md` from the `poteto-mode` folder.
+- For TypeScript tasks in `poteto-mode`, load `typescript-best-practices` before opening the first `.ts` or `.tsx` file.
 
 ## Review
 - In T3, run Thermos on code changes when the requested work is done and checks pass. Skip review for docs and one-line edits.
