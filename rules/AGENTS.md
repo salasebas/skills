@@ -51,8 +51,8 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - For TypeScript tasks in `poteto-mode`, load `typescript-best-practices` before opening the first `.ts` or `.tsx` file.
 
 ## Code review
-- In T3, review completed code after checks pass. Skip formatting and comments alone. Green CI is not review approval.
-- Review the full change once. Then review only the diff since the last review, affected callers and open findings. Revisit earlier code if its assumptions changed.
+- In T3, review completed code after checks pass. Skip formatting and comments only when behavior is unchanged. Green CI is not review approval.
+- Review the full change once. Then review only the diff since the last review, affected callers and open findings. Revisit earlier code if its assumptions changed. After a rebase, skip repeat review if the approved patch and its assumptions are unchanged.
 - Choose by risk, including after fixes and rebases. Use Thermos for broad or high-risk changes such as permissions, concurrency or data loss. Otherwise ask one fresh reviewer to find bugs, broken callers and unmet requirements.
 - Wait for all reviewers before editing. Fix confirmed blockers together. Review behavior changes again.
 - If two fixes share an assumption and fail the same check, test that assumption before retrying.
@@ -72,7 +72,6 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
-- Even when a playbook mandates Arena, use it only on user request or when a focused check leaves a material tradeoff. Compare only the disputed part.
 - Delegate independent work when it improves speed or quality.
 - Agree on interfaces before parallel implementation. Keep one owner per shared file or interface.
 - Keep pushes, deletions, and other destructive operations with the main agent.
