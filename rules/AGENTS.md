@@ -7,7 +7,7 @@ alwaysApply: true
 - Write to the user in their language, progress updates included. Write code, docs, commits, issues, and PRs in English.
 - Only turn recurring mistakes into lasting rules. Remove obsolete or redundant memories when updating them.
 - Use GitHub CLI (`gh`) for GitHub operations. If it is unavailable, report the blocker.
-- Publishing, messaging others, updating tickets, starting external jobs and merging require user authorization. Ask only for missing permission needed for the task. A request to open a PR authorizes pushing its branch.
+- Publishing, messaging others, updating tickets, starting external jobs and merging require user authorization. Ask only for missing permission needed for the task.
 - Use `rg` instead of `grep` and `fd` instead of `find`. Scope recursive searches to the relevant directories. Follow symlinks only when needed and after checking their targets.
 
 ## Research
