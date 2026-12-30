@@ -1,6 +1,6 @@
 ---
 name: resolve
-description: Use for "resolve this issue", "resuelve este issue", "resolve feature" or "investígalo y abre un PR". For "assess this issue" or "evalúa este issue", recommend only.
+description: Use for "resolve this issue", "investigate and fix this", or "implement this feature and open a PR". For assessment only, give a recommendation.
 ---
 
 # Resolve
