@@ -53,10 +53,11 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 ## Code review
 - In T3, review completed code after checks pass. Skip formatting and comments only when behavior is unchanged. Green CI is not review approval.
 - Review the full change once. Then review only the diff since the last review, affected callers and open findings. Revisit earlier code if its assumptions changed. After a rebase, skip repeat review if the approved patch and its assumptions are unchanged.
-- Choose by risk, including after fixes and rebases. Use Thermos for broad or high-risk changes such as permissions, concurrency or data loss. Otherwise ask one fresh reviewer to find bugs, broken callers and unmet requirements.
-- Wait for all reviewers before editing. Fix confirmed blockers together. Review behavior changes again.
+- Use Thermos for broad or high-risk changes such as permissions, concurrency or data loss. Otherwise ask one fresh reviewer to find bugs, broken callers and unmet requirements.
+- Wait for all reviewers before editing. Fix confirmed blockers together. Have one fresh reviewer check behavior changes after fixes or rebases. Repeat Thermos only for high-risk changes.
+- For a single Poteto code review, choose the first eligible model in `interrogate reviewers` outside the parent thread's model family. If independent review is blocked, leave the change unapproved.
 - If two fixes share an assumption and fail the same check, test that assumption before retrying.
-- Count parallel reviews as one round. Stop on approval. Reassess the approach after three rounds. Reserve rounds four and five for blockers, then stop and report any that remain.
+- Count parallel reviews as one round. Stop on approval or after two rounds. For high-risk changes with unresolved blockers, reassess and allow up to three more rounds on those blockers. At the limit, report any blockers or unreviewed fixes and leave the change unapproved.
 
 ## Document review
 - For new docs, full rewrites or changes to what readers must do, get one independent review from the reader's perspective. Skip wording tweaks.
@@ -72,7 +73,9 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
+- When asked to start a T3 coding thread without a model preference, use Sol 6.2 medium.
 - Delegate independent work when it improves speed or quality.
+- Keep long logs in files. Return the result, relevant failures and file paths so the parent can check the evidence without reloading the whole log.
 - Agree on interfaces before parallel implementation. Keep one owner per shared file or interface.
 - Keep pushes, deletions, and other destructive operations with the main agent.
 
