@@ -23,6 +23,7 @@ npx skills add salasebas/skills -g -s '*'
 ## My skills
 
 - **[afk-care](./skills/afk-care/SKILL.md)** coordinates busy T3 chats while you are away.
+- **[pr-sweep](./skills/pr-sweep/SKILL.md)** ranks open PRs by benefit and risk. Merging requires permission and two independent reviews.
 - **[test-design](./skills/test-design/SKILL.md)** helps choose tests, justify expected results, and keep regression coverage.
 - **[rust-best-practices](./skills/rust-best-practices/SKILL.md)** covers ownership, API design, errors, crates, docs, and tests.
 - **[web-design-guidelines](./skills/web-design-guidelines/SKILL.md)** applies Vercel's UI rules while you build, and reviews when you ask.
