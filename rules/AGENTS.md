@@ -72,6 +72,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
+- Even when a playbook mandates Arena, use it only on user request or when a focused check leaves a material tradeoff. Compare only the disputed part.
 - Delegate independent work when it improves speed or quality.
 - Agree on interfaces before parallel implementation. Keep one owner per shared file or interface.
 - Keep pushes, deletions, and other destructive operations with the main agent.
