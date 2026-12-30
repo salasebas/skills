@@ -43,7 +43,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - For new design decisions, use `better-ui` for surfaces and icons, `better-typography` for font choices and type scales, and `better-colors` for palettes, contrast and new tokens. Skip these for routine token substitutions.
 - For React or Next.js logic and rendering, use `vercel-react-best-practices`.
 - Use `vercel-composition-patterns` when designing reusable React component APIs or refactoring composition.
-- For animations, use `emil-design-eng` to build and `improve-animations` to review or fix. Add `motion` only when the project uses Motion and its MCP server is available.
+- For animations, use `emil-design-eng` to build and `improve-animations` to review or fix.
 
 ## Claude Code with `t3-pstack`
 - When `poteto-mode` is active, read and follow the plugin skills required for each step before starting it. Resolve `../<name>/SKILL.md` from the `poteto-mode` folder.

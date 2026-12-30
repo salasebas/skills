@@ -85,7 +85,6 @@ Install these inside the project, without `-g`.
 - [`animate-expo`](https://github.com/emilkowalski/skills/tree/main/skills/animate-expo): Expo projects.
 - [`design-taste-frontend`](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill): landing pages where you want Taste. It can activate on its own, so keep Impeccable as the default elsewhere.
 - [`migrate-radix-to-base`](https://github.com/shadcn-ui/ui/tree/main/skills/migrate-radix-to-base): React projects on Radix UI.
-- Install [`motion`](https://github.com/motiondivision/ai-kit/tree/main/plugins/motion/skills/motion) for Motion projects with the [Motion MCP server](https://motion.dev/docs/ai-kit).
 - [`shadcn`](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn): projects with a `components.json`.
 - [`ui-sdk`](https://github.com/vercel-labs/ui/tree/main/packages/core/skills/ui-sdk): projects that use `@ui-sdk/*`.
 
