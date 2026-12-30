@@ -50,12 +50,17 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - When `poteto-mode` is active, read and follow the plugin skills required for each step before starting it. Resolve `../<name>/SKILL.md` from the `poteto-mode` folder.
 - For TypeScript tasks in `poteto-mode`, load `typescript-best-practices` before opening the first `.ts` or `.tsx` file.
 
-## Review
-- In T3, run Thermos on code changes when the requested work is done and checks pass. Skip review for docs and one-line edits.
-- Leave the code untouched until every reviewer finishes. Then fix the findings you confirm in the code, all in one pass.
-- If fixes or a rebase change behavior, have one fresh reviewer check only those edits and affected callers. Otherwise, stop.
-- Count parallel reviews as one round. Allow up to three rounds total, or five for security, authentication, permissions, payments, data loss, or concurrency risks.
-- Require reviewer approval of the final behavior. If rounds run out, stop and report what remains.
+## Code review
+- In T3, run Thermos on completed code changes after checks pass. Skip one-line edits.
+- Leave the code untouched until all reviewers finish. Fix confirmed blockers together, including regressions, unmet requirements and safety risks. Skip optional suggestions and unrelated issues.
+- If fixes or a rebase change behavior, have one fresh reviewer check only those edits and affected callers.
+- If two fixes share an assumption and fail the same check, test that assumption before trying another fix.
+- Count parallel reviews as one round. If blockers remain after round three, reassess the approach. Use rounds four and five only to resolve and verify blockers.
+- Stop as soon as reviewers approve the final behavior. After five rounds without approval, stop and report what still blocks the change.
+
+## Document review
+- For new docs, full rewrites or changes to what readers must do, ask one independent reviewer to read from the audience's perspective. Skip minor wording edits.
+- Request only actionable fixes for factual errors, unclear steps, omissions and unnecessary text. Prefer cuts. Add only what readers need to finish the task. Apply confirmed fixes once.
 
 ## Verification
 - Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
