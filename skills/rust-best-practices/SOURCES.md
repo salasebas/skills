@@ -19,7 +19,8 @@ Keep these when you update.
 - `references/implementation.md` keeps the tests-only `unwrap()` rule from the upstream checklist. Fallible `main` functions use `Result` and `?`.
 - Reviews treat alternatives to documented designs as suggestions. Demonstrable bugs still warrant findings.
 - `--all-features` applies only when features are additive. Verification covers the affected code, and compiling a benchmark is not measuring it.
-- `references/` keeps five upstream digests unchanged. The concurrency, unsafe, and performance rules moved there from `SKILL.md`. `references/review.md` holds the checks from `rust-review`.
+- Keep a short offline index of Rust API guideline identifiers. Verify codes before citing them in reviews. Link to the four other guides and keep local import and module conventions in the topic guides.
+- Keep the concurrency, unsafe and performance rules in `references/`. `references/review.md` holds the checks from `rust-review`.
 - Left out: Bevy, the evals, the comment rules, the final checklist, the lint files, and the test-first rules.
 
 ## License
