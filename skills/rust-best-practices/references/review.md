@@ -1,6 +1,6 @@
 # Reviewing Rust code
 
-Work through these in order. The first two categories are where real bugs live. Cite the rule behind each finding so a reader can look it up: an API Guidelines code such as `C-GETTER`, an Effective Rust item number, a Microsoft guideline code such as `M-PANIC-ON-BUG`, a clippy lint name, or "Google Rust Style Guide".
+Start with correctness and error handling. Cite the applicable project rule, lint or [API guideline](rust-api-guidelines.md). If you cannot verify an identifier, explain the failure without guessing the code.
 
 Hold library code (a `lib.rs`, `pub` items used by other crates, a published `Cargo.toml`) to the API-design rules strictly. Hold application code to the simplicity rules instead: concrete types, `anyhow`-style errors, and no speculative generality. Check the edition and MSRV in `Cargo.toml` before recommending a newer feature.
 
