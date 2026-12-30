@@ -44,6 +44,10 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - When creating React components or changing their props, use `vercel-composition-patterns`.
 - For animations, use `emil-design-eng` to build and `improve-animations` to review or fix. Add `motion` if the project uses Motion.
 
+## Claude Code with `t3-pstack`
+- When `poteto-mode` is active, read and follow the plugin skills required for each step before starting it. Resolve `../<name>/SKILL.md` from the `poteto-mode` folder.
+- For TypeScript tasks in `poteto-mode`, load `typescript-best-practices` before opening the first `.ts` or `.tsx` file.
+
 ## Review
 - In T3, run Thermos on code changes when the requested work is done and checks pass. Skip review for docs and one-line edits.
 - Leave the code untouched until every reviewer finishes. Then fix the findings you confirm in the code, all in one pass.
