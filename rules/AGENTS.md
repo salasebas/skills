@@ -51,16 +51,16 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - For TypeScript tasks in `poteto-mode`, load `typescript-best-practices` before opening the first `.ts` or `.tsx` file.
 
 ## Code review
-- In T3, run Thermos on completed code changes after checks pass. Skip one-line edits.
-- Leave the code untouched until all reviewers finish. Fix confirmed blockers together, including regressions, unmet requirements and safety risks. Skip optional suggestions and unrelated issues.
-- If fixes or a rebase change behavior, have one fresh reviewer check only those edits and affected callers.
-- If two fixes share an assumption and fail the same check, test that assumption before trying another fix.
-- Count parallel reviews as one round. If blockers remain after round three, reassess the approach. Use rounds four and five only to resolve and verify blockers.
-- Stop as soon as reviewers approve the final behavior. After five rounds without approval, stop and report what still blocks the change.
+- In T3, review completed code after checks pass. Skip formatting and comments only when behavior is unchanged. Green CI is not review approval.
+- Review the full change once. Then review only the diff since the last review, affected callers and open findings. Revisit earlier code if its assumptions changed. After a rebase, skip repeat review if the approved patch and its assumptions are unchanged.
+- Choose by risk, including after fixes and rebases. Use Thermos for broad or high-risk changes such as permissions, concurrency or data loss. Otherwise ask one fresh reviewer to find bugs, broken callers and unmet requirements.
+- Wait for all reviewers before editing. Fix confirmed blockers together. Review behavior changes again.
+- If two fixes share an assumption and fail the same check, test that assumption before retrying.
+- Count parallel reviews as one round. Stop on approval. Reassess the approach after three rounds. Reserve rounds four and five for blockers, then stop and report any that remain.
 
 ## Document review
-- For new docs, full rewrites or changes to what readers must do, ask one independent reviewer to read from the audience's perspective. Skip minor wording edits.
-- Request only actionable fixes for factual errors, unclear steps, omissions and unnecessary text. Prefer cuts. Add only what readers need to finish the task. Apply confirmed fixes once.
+- For new docs, full rewrites or changes to what readers must do, get one independent review from the reader's perspective. Skip wording tweaks.
+- Request actionable fixes for errors, unclear steps, omissions and unnecessary text. Prefer cuts. Add only what readers need. Apply confirmed fixes once.
 
 ## Verification
 - Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
