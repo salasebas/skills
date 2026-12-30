@@ -41,7 +41,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - For visual changes, use `ui-diff` to capture existing states before editing and verify the result afterward.
 - For new interfaces, changes to component behavior or accessibility, and UI audits, use `web-design-guidelines`.
 - For CSS, Tailwind, or inline styles, use `good-css` and preserve the project's token format.
-- For new design decisions, use `better-ui` for surfaces and icons, `better-typography` for font choices and type scales, and `better-colors` for palettes, contrast and new tokens. Skip these for routine token substitutions.
+- Use `better-ui` to design or polish surfaces and icons, `better-typography` for font choices, type scales, text rendering, wrapping, truncation and numeric alignment, and `better-colors` for palettes, contrast and new tokens. Skip these three for routine token substitutions.
 - For React or Next.js logic and rendering, use `vercel-react-best-practices`.
 - Use `vercel-composition-patterns` when designing reusable React component APIs or refactoring composition.
 - For animations, use `emil-design-eng` to build and `improve-animations` to review or fix.
