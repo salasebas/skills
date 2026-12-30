@@ -41,7 +41,7 @@ Pick the mechanism by contract:
 
 **Panics are not exceptions.** A panic means "stop now". Report bad input with `Result`. A library lets panics propagate: `catch_unwind` does nothing under `panic = "abort"` and can leave state inconsistent. Where a panicking convenience is justified, pair it with a fallible API (`v[i]` / `v.get(i)`, `new` / `try_new`) and document it under `# Panics`.
 
-**Reserve `unwrap()` for tests.** Give every intentional panic a message with the relevant values, as in `assert!(buf.len() >= HEADER, "buffer too small: {} bytes", buf.len())`. Use `expect` to name the invariant that failed, as in `expect("config should be loaded before workers start")`.
+**Every intentional panic carries a message with the relevant values:** `assert!(buf.len() >= HEADER, "buffer too small: {} bytes", buf.len())`, `expect("config should be loaded before workers start")`. Prefer `expect("reason")` to `unwrap()`. Phrase the `expect` message as the expectation that failed, not a restatement of the condition.
 
 **Pattern-match instead of check-then-unwrap:** `if let Some(v) = opt { .. }` or `let Some(v) = opt else { return .. };`, never `if opt.is_some() { opt.unwrap() }`.
 
@@ -58,7 +58,7 @@ Pick the mechanism by contract:
 - If a fallible function consumes an argument, return it inside the error so the caller can retry without cloning (`FromUtf8Error::into_bytes`).
 - Keep `anyhow::Error` out of a library's public API.
 
-**Application error handling.** Use one app-level error type with `anyhow` or `eyre`. When `main` can fail, return `Result` and propagate errors with `?`. Add context where the failure occurs, as in `.context("opening config")?`.
+**Application error handling:** `anyhow` or `eyre` with `.context("opening config")` is the right tool. Use one app-level error type, not several. `main` may return `Result<(), anyhow::Error>`.
 
 **Destructors never fail, panic, or block.** Provide `close(self) -> Result<()>` for fallible teardown and let `Drop` do best-effort cleanup.
 

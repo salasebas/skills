@@ -4,8 +4,6 @@ Work through these in order. The first two categories are where real bugs live. 
 
 Hold library code (a `lib.rs`, `pub` items used by other crates, a published `Cargo.toml`) to the API-design rules strictly. Hold application code to the simplicity rules instead: concrete types, `anyhow`-style errors, and no speculative generality. Check the edition and MSRV in `Cargo.toml` before recommending a newer feature.
 
-Treat behavior described in the README or rustdoc as intentional. Suggest alternatives as optional design changes. If you can demonstrate a bug, report the failure and its impact even when the design is deliberate.
-
 ## Correctness and soundness
 
 - Undefined behavior: an `unsafe` block without a `// SAFETY:` comment, `transmute` to cast enums or extend lifetimes, `unsafe impl Send`/`Sync` used to silence the compiler, or a safe function that can cause UB through safe calls (unsound).
