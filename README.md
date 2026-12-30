@@ -76,7 +76,6 @@ npx skills add mattpocock/skills -g -s implement implement-spec code-review tdd 
 
 | From | Skills |
 | --- | --- |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | [`code-simplification`](https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification) |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | [`find-skills`](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) |
 
 ### Per project
