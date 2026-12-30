@@ -39,10 +39,11 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - For design, critique, audits, or polish, use the design skill chosen by the user or project. Default to `impeccable`. When using it on an existing UI without guidance, offer `impeccable document`.
 - For visual changes, use `ui-diff` to capture existing states before editing and verify the result afterward.
 - For new interfaces, changes to component behavior or accessibility, and UI audits, use `web-design-guidelines`.
-- For CSS, Tailwind, or inline styles, use `good-css`. Add `better-ui` when changing surfaces or icons, `better-typography` for text styling, and `better-colors` for color or token changes.
+- For CSS, Tailwind, or inline styles, use `good-css` and preserve the project's token format.
+- For new design decisions, use `better-ui` for surfaces and icons, `better-typography` for font choices and type scales, and `better-colors` for palettes, contrast and new tokens. Skip these for routine token substitutions.
 - For React or Next.js logic and rendering, use `vercel-react-best-practices`.
-- When creating React components or changing their props, use `vercel-composition-patterns`.
-- For animations, use `emil-design-eng` to build and `improve-animations` to review or fix. Add `motion` if the project uses Motion.
+- Use `vercel-composition-patterns` when designing reusable React component APIs or refactoring composition.
+- For animations, use `emil-design-eng` to build and `improve-animations` to review or fix. Add `motion` only when the project uses Motion and its MCP server is available.
 
 ## Claude Code with `t3-pstack`
 - When `poteto-mode` is active, read and follow the plugin skills required for each step before starting it. Resolve `../<name>/SKILL.md` from the `poteto-mode` folder.

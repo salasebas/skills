@@ -68,7 +68,6 @@ npx skills add mattpocock/skills -g -s implement implement-spec code-review tdd 
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | [`better-colors`](https://github.com/jakubkrehel/skills/tree/main/skills/better-colors), [`better-typography`](https://github.com/jakubkrehel/skills/tree/main/skills/better-typography), [`better-ui`](https://github.com/jakubkrehel/skills/tree/main/skills/better-ui) |
 | [vojtaholik/good-css](https://github.com/vojtaholik/good-css) | [`good-css`](https://github.com/vojtaholik/good-css/tree/main/skills/good-css) |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | [`impeccable`](https://github.com/pbakaus/impeccable/tree/main/.agents/skills/impeccable) |
-| [motiondivision/ai-kit](https://github.com/motiondivision/ai-kit) | [`motion`](https://github.com/motiondivision/ai-kit/tree/main/plugins/motion/skills/motion) |
 | [currents-dev/playwright-best-practices-skill](https://github.com/currents-dev/playwright-best-practices-skill) | [`playwright-best-practices`](https://github.com/currents-dev/playwright-best-practices-skill/tree/main/playwright-best-practices) |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | [`vercel-composition-patterns`](https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns), [`vercel-react-best-practices`](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) |
 
@@ -86,6 +85,7 @@ Install these inside the project, without `-g`.
 - [`animate-expo`](https://github.com/emilkowalski/skills/tree/main/skills/animate-expo): Expo projects.
 - [`design-taste-frontend`](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill): landing pages where you want Taste. It can activate on its own, so keep Impeccable as the default elsewhere.
 - [`migrate-radix-to-base`](https://github.com/shadcn-ui/ui/tree/main/skills/migrate-radix-to-base): React projects on Radix UI.
+- Install [`motion`](https://github.com/motiondivision/ai-kit/tree/main/plugins/motion/skills/motion) for Motion projects with the [Motion MCP server](https://motion.dev/docs/ai-kit).
 - [`shadcn`](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn): projects with a `components.json`.
 - [`ui-sdk`](https://github.com/vercel-labs/ui/tree/main/packages/core/skills/ui-sdk): projects that use `@ui-sdk/*`.
 
