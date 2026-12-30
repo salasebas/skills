@@ -2,13 +2,13 @@
 
 | Upstream | Commit |
 | --- | --- |
-| [sammcj/agentic-coding: `Skills/python-development/SKILL.md`](https://github.com/sammcj/agentic-coding/blob/main/Skills/python-development/SKILL.md) | `2f25cede7b08` |
+| [sammcj/agentic-coding: `Skills/python-development/SKILL.md`](https://github.com/sammcj/agentic-coding/blob/main/Skills/python-development/SKILL.md) | `47bbe91ef324` |
 
 ## Ours
 
 Keep these when you update.
 
-- The description. The rest matches upstream.
+- Keep the local description so the skill applies whenever you write or change Python. The body matches upstream.
 
 ## License
 
