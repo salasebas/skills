@@ -6,9 +6,9 @@ Hold library code (a `lib.rs`, `pub` items used by other crates, a published `Ca
 
 ## Correctness and soundness
 
-- Undefined behavior: an `unsafe` block without a `// SAFETY:` comment, `transmute` to cast enums or extend lifetimes, `unsafe impl Send`/`Sync` used to silence the compiler, or a safe function that can cause UB through safe calls (unsound).
-- Panics on reachable paths: `unwrap()`, `expect()`, indexing, `as` casts that wrap, or integer overflow, wherever input from outside can reach them.
-- Trait contracts: a hand-written `Ord` with a derived `PartialEq`, or `Hash` that disagrees with `Eq`. These silently corrupt `BTreeMap`, `HashMap`, `sort`, and `dedup`.
+- For unsafe blocks, `transmute` and unsafe trait implementations, identify the invariant and how a caller can violate it. Report a missing `// SAFETY:` explanation separately. Claim unsoundness only when safe callers can trigger undefined behavior.
+- Trace reachable panics from `unwrap()`, `expect()`, indexing and checked overflow. Check numeric casts separately for unintended truncation or changes of sign.
+- Check that ordering agrees with equality and that equal values hash equally. Show a pair of values that violates the contract before reporting a mismatch.
 - Lock hazards: a `MutexGuard` held across `.await` or returned to a caller, user closures called under a lock, or a poisoned lock recovered with `into_inner`.
 - Destructors that panic, block, or can fail.
 

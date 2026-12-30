@@ -38,7 +38,7 @@ Implement `From` / `TryFrom`, never `Into` / `TryInto` directly (blanket impls g
 
 Put trait bounds on the `impl` blocks that need them, not on struct definitions: `#[derive(Clone)] struct Good<T>`, not `struct Bad<T: Clone + Debug>`.
 
-If you hand-write `Ord`, hand-write `PartialEq`, `PartialOrd`, and `Hash` to agree with it (compare the same fields, ignore the same fields). A derived `PartialEq` next to a custom `Ord` breaks the std contract and misbehaves in `BTreeMap` and `sort`/`dedup`. Say in the docs which fields equality ignores.
+When implementing `Ord`, check that `a.cmp(b).is_eq()` exactly matches `a == b` and that `a.partial_cmp(b) == Some(a.cmp(b))`. Equal values must hash equally. Keep derived implementations that satisfy these contracts. Document any fields equality ignores.
 
 ## Constructors, builders, defaults
 
