@@ -46,17 +46,14 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - Use `vercel-composition-patterns` when designing reusable React component APIs or refactoring composition.
 - For animations, use `emil-design-eng` to build and `improve-animations` to review or fix.
 
-## Claude Code with `t3-pstack`
-- When `poteto-mode` is active, read and follow the plugin skills required for each step before starting it. Resolve `../<name>/SKILL.md` from the `poteto-mode` folder.
-- For TypeScript tasks in `poteto-mode`, load `typescript-best-practices` before opening the first `.ts` or `.tsx` file.
+## T3
+- Read and follow relevant t3-pstack skills and playbooks (`skills/<name>/SKILL.md`, `skills/poteto-mode/playbooks/<name>.md`). Before delegating through pstack, read `${XDG_CONFIG_HOME:-$HOME/.config}/t3-pstack/models.md`.
+- In Poteto Mode, read `typescript-best-practices` before opening `.ts` or `.tsx` files.
 
 ## Code review
-- In T3, review completed code after checks pass. Skip formatting and comments only when behavior is unchanged. Green CI is not review approval.
-- Review the full change once. Then review only the diff since the last review, affected callers and open findings. Revisit earlier code if its assumptions changed. After a rebase, skip repeat review if the approved patch and its assumptions are unchanged.
-- Choose by risk, including after fixes and rebases. Use Thermos for broad or high-risk changes such as permissions, concurrency or data loss. Otherwise ask one fresh reviewer to find bugs, broken callers and unmet requirements.
-- Wait for all reviewers before editing. Fix confirmed blockers together. Review behavior changes again.
-- If two fixes share an assumption and fail the same check, test that assumption before retrying.
-- Count parallel reviews as one round. Stop on approval. Reassess the approach after three rounds. Reserve rounds four and five for blockers, then stop and report any that remain.
+- In T3, after checks pass, ask one independent reviewer to check the full diff for bugs, broken callers and unmet requirements. Use Thermos for broad or high-risk diffs. Skip behavior-neutral formatting and comments.
+- Wait for all reviewers, then fix confirmed issues together. If fixes or rebases change behavior or invalidate assumptions, request another review of just the changes, affected code and open findings.
+- Count parallel reviews as one round. Stop on approval or after two rounds (five for high-risk blockers). Report anything unapproved.
 
 ## Document review
 - For new docs, full rewrites or changes to what readers must do, get one independent review from the reader's perspective. Skip wording tweaks.
@@ -64,6 +61,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 
 ## Verification
 - Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
+- When two fixes fail the same check, test any shared assumption before retrying.
 - For performance fixes, link both local before-and-after measurements.
 
 ## Comments
