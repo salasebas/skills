@@ -51,9 +51,9 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - In Poteto Mode, read `typescript-best-practices` before opening `.ts` or `.tsx` files.
 
 ## Code review
-- In T3, after checks pass, ask one independent reviewer to find bugs, broken callers and unmet requirements. Use Thermos for broad or high-risk diffs. Skip behavior-neutral formatting and comments.
-- Wait for all reviewers, then fix confirmed issues together. If behavior changes, request another review of just the new diff, affected callers and open findings.
-- Stop on approval or after two rounds (five for high-risk blockers). Report anything unapproved.
+- In T3, after checks pass, ask one independent reviewer to check the full diff for bugs, broken callers and unmet requirements. Use Thermos for broad or high-risk diffs. Skip behavior-neutral formatting and comments.
+- Wait for all reviewers, then fix confirmed issues together. If fixes or rebases change behavior or invalidate assumptions, request another review of just the changes, affected code and open findings.
+- Count parallel reviews as one round. Stop on approval or after two rounds (five for high-risk blockers). Report anything unapproved.
 
 ## Document review
 - For new docs, full rewrites or changes to what readers must do, get one independent review from the reader's perspective. Skip wording tweaks.
