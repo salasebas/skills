@@ -47,10 +47,10 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - For animations, use `emil-design-eng` to build and `improve-animations` to review or fix.
 
 ## T3
-- Run full Poteto Mode only on request. Read and use relevant t3-pstack skills and playbooks directly (`skills/<name>/SKILL.md`, `skills/poteto-mode/playbooks/<name>.md`). For diagnosis alone, use `investigation`.
-- In Poteto Mode, load `typescript-best-practices` before reading TypeScript. Before choosing pstack delegates, read `${XDG_CONFIG_HOME:-$HOME/.config}/t3-pstack/models.md`.
-- After checks pass, get one independent code review per round. Use Thermos instead when the diff under review is broad or high-risk. Skip behavior-neutral formatting and comments.
-- Wait for all reviewers, then fix confirmed issues together. Repeat review for behavior changes, covering only the delta, affected callers and open findings. Stop on approval or after two rounds (five for high-risk blockers). Report anything unapproved.
+- Read and follow relevant t3-pstack skills and playbooks (`skills/<name>/SKILL.md`, `skills/poteto-mode/playbooks/<name>.md`). Before delegating through pstack, read `${XDG_CONFIG_HOME:-$HOME/.config}/t3-pstack/models.md`.
+- In Claude Code with Poteto Mode, read `typescript-best-practices` before opening `.ts` or `.tsx` files.
+- After checks pass, ask one independent reviewer to find bugs, broken callers and unmet requirements. Use Thermos for broad or high-risk diffs. Skip behavior-neutral formatting and comments.
+- Wait for all reviewers, then fix confirmed issues together. If behavior changes, request another review of just the new diff, affected callers and open findings. Stop on approval or after two rounds (five for high-risk blockers). Report anything unapproved.
 
 ## Document review
 - For new docs, full rewrites or changes to what readers must do, get one independent review from the reader's perspective. Skip wording tweaks.
@@ -58,7 +58,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 
 ## Verification
 - Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
-- If two fixes share an assumption and fail the same check, test that assumption before retrying.
+- When two fixes fail the same check, test any shared assumption before retrying.
 - For performance fixes, link both local before-and-after measurements.
 
 ## Comments
