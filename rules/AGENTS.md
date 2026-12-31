@@ -46,22 +46,11 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - Use `vercel-composition-patterns` when designing reusable React component APIs or refactoring composition.
 - For animations, use `emil-design-eng` to build and `improve-animations` to review or fix.
 
-## T3 with `t3-pstack`
-- Work directly by default. Run the full `poteto-mode` workflow only when the user requests it. UI, verification and review rules always apply.
-- Follow named requests in plain language. Read skills such as Arena from the installed plugin's `skills/<name>/SKILL.md` and playbooks such as Babysit from `skills/poteto-mode/playbooks/<name>.md`. Use lowercase kebab-case names.
-- Consult individual playbooks as references when useful. Reading one alone does not authorize delegation or publishing. When running Poteto, read each required skill before its step.
-- For root-cause requests, use `principle-fix-root-causes` with the `investigation` playbook. Use `runtime-forensics` for live profiling or `trace-forensics` for captured traces. For diagnosis alone, report evidence without changing code.
-- Before dispatching pstack agents, read `${XDG_CONFIG_HOME:-$HOME/.config}/t3-pstack/models.md` if the model sheet is absent from context. Use T3's `delegate_task` with the configured roles.
-- For TypeScript tasks in `poteto-mode`, load `typescript-best-practices` before opening the first `.ts` or `.tsx` file.
-
-## Code review
-- In T3, review completed code after checks pass. Skip formatting and comments only when behavior is unchanged. Green CI is not review approval.
-- Review the full change once. Then review only the diff since the last review, affected callers and open findings. Revisit earlier code if its assumptions changed. After a rebase, skip repeat review if the approved patch and its assumptions are unchanged.
-- Use Thermos for broad or high-risk changes such as permissions, concurrency or data loss. Otherwise ask one fresh reviewer to find bugs, broken callers and unmet requirements.
-- Wait for all reviewers before editing. Fix confirmed blockers together. Have one fresh reviewer check behavior changes after fixes or rebases. Repeat Thermos only for high-risk changes.
-- For a single Poteto code review, choose the first eligible model in `interrogate reviewers` outside the parent thread's model family. If independent review is blocked, leave the change unapproved.
-- If two fixes share an assumption and fail the same check, test that assumption before retrying.
-- Count parallel reviews as one round. Stop on approval or after two rounds. For high-risk changes with unresolved blockers, reassess and allow up to three more rounds on those blockers. At the limit, report any blockers or unreviewed fixes and leave the change unapproved.
+## T3
+- Run full Poteto Mode only on request. Read and use relevant t3-pstack skills and playbooks directly (`skills/<name>/SKILL.md`, `skills/poteto-mode/playbooks/<name>.md`). For diagnosis alone, use `investigation`.
+- In Poteto Mode, load `typescript-best-practices` before reading TypeScript. Before choosing pstack delegates, read `${XDG_CONFIG_HOME:-$HOME/.config}/t3-pstack/models.md`.
+- After checks pass, get one independent code review per round. Use Thermos instead when the diff under review is broad or high-risk. Skip behavior-neutral formatting and comments.
+- Wait for all reviewers, then fix confirmed issues together. Repeat review for behavior changes, covering only the delta, affected callers and open findings. Stop on approval or after two rounds (five for high-risk blockers). Report anything unapproved.
 
 ## Document review
 - For new docs, full rewrites or changes to what readers must do, get one independent review from the reader's perspective. Skip wording tweaks.
@@ -69,6 +58,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 
 ## Verification
 - Run required checks and cover changed behavior and affected consumers. Leave full suites and matrices to CI unless requested. Report gaps.
+- If two fixes share an assumption and fail the same check, test that assumption before retrying.
 - For performance fixes, link both local before-and-after measurements.
 
 ## Comments
@@ -77,9 +67,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - Check the rule before suppressing a diagnostic. Fix correctness and safety problems. Suppress only faulty, pedantic, or style-only rules.
 
 ## Subagents
-- When asked to start a T3 coding thread without a model preference, use Sol 6.2 medium.
 - Delegate independent work when it improves speed or quality.
-- Keep long logs in files. Return the result, relevant failures and file paths so the parent can check the evidence without reloading the whole log.
 - Agree on interfaces before parallel implementation. Keep one owner per shared file or interface.
 - Keep pushes, deletions, and other destructive operations with the main agent.
 
