@@ -46,8 +46,12 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - Use `vercel-composition-patterns` when designing reusable React component APIs or refactoring composition.
 - For animations, use `emil-design-eng` to build and `improve-animations` to review or fix.
 
-## Claude Code with `t3-pstack`
-- When `poteto-mode` is active, read and follow the plugin skills required for each step before starting it. Resolve `../<name>/SKILL.md` from the `poteto-mode` folder.
+## T3 with `t3-pstack`
+- Work directly by default. Run the full `poteto-mode` workflow only when the user requests it. UI, verification and review rules always apply.
+- Follow named requests in plain language. Read skills such as Arena from the installed plugin's `skills/<name>/SKILL.md` and playbooks such as Babysit from `skills/poteto-mode/playbooks/<name>.md`. Use lowercase kebab-case names.
+- Consult individual playbooks as references when useful. Reading one alone does not authorize delegation or publishing. When running Poteto, read each required skill before its step.
+- For root-cause requests, use `principle-fix-root-causes` with the `investigation` playbook. Use `runtime-forensics` for live profiling or `trace-forensics` for captured traces. For diagnosis alone, report evidence without changing code.
+- Before dispatching pstack agents, read `${XDG_CONFIG_HOME:-$HOME/.config}/t3-pstack/models.md` if the model sheet is absent from context. Use T3's `delegate_task` with the configured roles.
 - For TypeScript tasks in `poteto-mode`, load `typescript-best-practices` before opening the first `.ts` or `.tsx` file.
 
 ## Code review
