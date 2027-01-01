@@ -29,7 +29,8 @@ RUNS = CACHE / "workflow-bench" / "runs"
 BASES = CACHE / "workflow-bench" / "bases"
 CHECKOUTS = Path("/tmp").resolve() / "checkouts"
 RUN_LIMIT = 60 * 60
-SKILL = re.compile(r"skills/([a-z0-9-]+)/SKILL\.md")
+# Agents often open several at once, as in `{resolve,quick-review}/SKILL.md`.
+SKILL = re.compile(r"(?:([a-z0-9-]+)|\{([^{}]*)\})/SKILL\.md")
 
 
 # --- Cases
@@ -174,7 +175,7 @@ def observe(state: Path) -> dict:
                     skills.add(block["input"].get("skill", "").rpartition(":")[2])
                 if block["name"] in {"Agent", "Task"}:
                     subagents.append(block["input"].get("description", "native"))
-        skills.update(name for call in calls for name in SKILL.findall(call))
+        skills.update(name for call in calls for one, many in SKILL.findall(call) for name in (one or many).split(","))
         tokens += sum(usage.get("outputTokens", 0) for usage in (event.get("modelUsage") or {}).values())
     for rollout in (state / "home" / ".codex" / "sessions").rglob("*.jsonl"):
         last = 0
