@@ -51,8 +51,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - In Poteto Mode, read `typescript-best-practices` before opening `.ts` or `.tsx` files.
 
 ## Code review
-- After a code change passes its checks, use `quick-review`. Skip it for docs, and for comments or formatting that cannot change behavior.
-- Use Thermos instead only when the user asks for it.
+- Use `quick-review` when the user asks for a review. In Poteto Mode, also use it once the change passes its checks, before you open a PR or finish. Skip it there for prototypes, docs, and comments or formatting that cannot change behavior.
 - Wait for all reviewers, then fix confirmed findings together.
 - If fixes change behavior, review only the fixes, affected code and open findings. Allow three rounds, or five for security, permissions, data loss or concurrency. Stop on approval or when only nits remain. Report anything unapproved.
 
