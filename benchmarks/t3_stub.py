@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-from agent import is_dirty, write_json
+from agent import write_json
 
 STATE = Path(sys.argv[1])
 TASKS = STATE / "tasks"
@@ -86,7 +86,6 @@ def delegate(arguments: dict) -> dict:
     state = TASKS / f"task-{len(list(TASKS.iterdir())) + 1}"
     state.mkdir()
     checkout = Path(parent["cwd"])
-    dirty = is_dirty(checkout)
     if arguments.get("isolation") == "worktree":
         worktree = checkout.with_name(f"{checkout.name}-{state.name}")
         git = ["git", "worktree", "add", "-b", state.name, str(worktree)]
@@ -96,10 +95,8 @@ def delegate(arguments: dict) -> dict:
         "request": arguments,
         "prompt": f"Act as the {arguments.get('role', 'general')} sub-agent for this task.\n\n{arguments['task']}",
         "target": {"provider": provider, "model": model, "effort": effort},
-        "arm": parent["arm"],
+        "setup": parent["setup"],
         "cwd": str(checkout),
-        "dirty": dirty,
-        "at": time.time(),
     }
     write_json(state / "task.json", task)
     child = subprocess.Popen(

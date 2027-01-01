@@ -36,7 +36,7 @@ Some of these adapt other people's skills. Each one credits them in its own `SOU
 
 ## Benchmarks
 
-[`benchmarks/`](./benchmarks/README.md) measures whether a change to the rules, a skill or the review policy improves the work of an agent.
+[`benchmarks/`](./benchmarks/README.md) runs the same four tasks with two versions of the rules or skills and compares the results.
 
 ## Installed
 

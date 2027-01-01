@@ -1,0 +1,11 @@
+title = "Shorten URL paths as the standard says"
+repo = "https://github.com/servo/rust-url"
+base = "ca8e7ca1e0840251799aeae2b9b53ce4a9aba293"
+fix = "4f0f1b9fc0a29929c508df53d78ebba5deefe743"
+tests = ["url/tests/unit.rs"]
+setup = "cargo test -q -p url --no-run"
+
+[checks]
+"paths with a drive letter" = "cargo test -q -p url --test unit issue_1113"
+"web platform tests" = "cargo test -q -p url --test url_wpt"
+"everything else still works" = "cargo test -q -p url --test unit -- --skip issue_1113"
