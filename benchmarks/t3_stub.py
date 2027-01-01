@@ -124,7 +124,7 @@ def cancel(arguments: dict) -> dict:
     state = TASKS / arguments["taskId"]
     if not (state / "result.json").exists():
         os.killpg(int((state / "pid").read_text()), signal.SIGTERM)
-        write_json(state / "result.json", {"status": "cancelled", "summary": "", "seconds": 0})
+        write_json(state / "result.json", {"status": "cancelled", "summary": ""})
     return status(arguments)
 
 

@@ -53,8 +53,15 @@ def git(cwd: Path, *arguments: str) -> str:
     return subprocess.run(["git", *identity, *arguments], cwd=cwd, check=True, capture_output=True, text=True).stdout
 
 
-def shell(command: str, cwd: Path) -> bool:
-    return subprocess.run(command, shell=True, cwd=cwd, env=ENVIRONMENT, capture_output=True, timeout=900).returncode == 0
+def shell(command: str, cwd: Path, *, online: bool = False) -> bool:
+    env = ENVIRONMENT | ({"CARGO_NET_OFFLINE": "false"} if online else {})
+    quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    with subprocess.Popen(command, shell=True, cwd=cwd, env=env, start_new_session=True, **quiet) as process:
+        try:
+            return process.wait(timeout=900) == 0
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            return False
 
 
 def copy_tree(source: Path, target: Path) -> None:
@@ -100,7 +107,9 @@ def prepare(name: str) -> None:
         git(base, "add", "-A")
         git(base, "commit", "-q", "-m", "Initial commit")
         git(base, "update-ref", "refs/start", "HEAD")
-        if "setup" in case and not shell(case["setup"], base):
+        if "repo" in case:
+            fetch(case["repo"], case["fix"])
+        if "setup" in case and not shell(case["setup"], base, online=True):
             raise SystemExit(f"The setup of {name} failed in {base}")
         ready.touch()
 
@@ -139,11 +148,11 @@ def build_setup(arguments: argparse.Namespace) -> Setup:
     rules, skills = root / "AGENTS.md", root / "skills"
     skills.mkdir(parents=True)
     rules.write_text(arguments.rules.read_text())
-    for folder in (HOME / ".agents" / "skills", arguments.skills):
-        for skill in folder.glob("*/SKILL.md"):
-            link = skills / skill.parent.name
-            link.unlink(missing_ok=True)
-            link.symlink_to(skill.parent.resolve())
+    ours = {skill.parent.name for skill in (HERE.parent / "skills").glob("*/SKILL.md")}
+    tested = {skill.parent.name: skill.parent for skill in arguments.skills.glob("*/SKILL.md")}
+    installed = {skill.parent.name: skill.parent for skill in (HOME / ".agents" / "skills").glob("*/SKILL.md")}
+    for name, folder in ({name: folder for name, folder in installed.items() if name not in ours} | tested).items():
+        (skills / name).symlink_to(folder.resolve())
     return Setup(str(rules), str(skills), str(arguments.plugin))
 
 
@@ -162,7 +171,11 @@ def finished_children(state: Path, deadline: float) -> list[Path]:
 
 def observe(state: Path) -> dict:
     """What the agent used: skills it opened, subagents it started and output tokens."""
-    skills, subagents, tokens = set(), [], 0
+    skills, subagents, spawned, tokens = set(), [], {}, 0
+    setup = json.loads((state / "session.json").read_text())["setup"]
+    known = {
+        path.parent.name for root in (setup["skills"], f"{setup['plugin']}/skills") for path in Path(root).glob("*/SKILL.md")
+    }
     for line in (state / "events.jsonl").read_text().splitlines():
         event = json.loads(line)
         item, message = event.get("item") or {}, event.get("message")
@@ -182,7 +195,7 @@ def observe(state: Path) -> dict:
         for line in rollout.read_text().splitlines():
             payload = json.loads(line).get("payload") or {}
             if payload.get("name") == "spawn_agent":
-                subagents.append(json.loads(payload["arguments"]).get("task_name", "native"))
+                spawned[payload["call_id"]] = json.loads(payload["arguments"]).get("task_name", "native")
             if payload.get("type") == "token_count" and payload.get("info"):
                 last = payload["info"]["total_token_usage"]["output_tokens"]
         tokens += last
@@ -192,7 +205,7 @@ def observe(state: Path) -> dict:
         subagents.append(label if result["status"] == "completed" else f"{label} ({result['status']})")
         if (path.parent / "events.jsonl").exists():
             tokens += observe(path.parent)["tokens"]
-    return {"skills": sorted(skills), "subagents": subagents, "tokens": tokens}
+    return {"skills": sorted(skills & known), "subagents": [*spawned.values(), *subagents], "tokens": tokens}
 
 
 def clean_up(state: Path) -> None:
@@ -247,7 +260,6 @@ def command_run(arguments: argparse.Namespace) -> None:
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(prepare, names))
     setup = build_setup(arguments)
-    failed = False
     with ThreadPoolExecutor(arguments.jobs) as pool:
         jobs = {}
         for repetition in range(1, arguments.repeat + 1):
@@ -255,17 +267,19 @@ def command_run(arguments: argparse.Namespace) -> None:
                 state = root / name / str(repetition)
                 state.mkdir(parents=True)
                 jobs[pool.submit(run_case, name, arguments.model, setup, arguments.ask, state)] = state
-        for job in as_completed(jobs):
-            state = jobs[job]
-            try:
-                write_json(state / "result.json", job.result())
-            except Exception as error:
-                failed = True
-                print(f"FAILED {state}: {error!r}", flush=True)
+        try:
+            for job in as_completed(jobs):
+                if error := job.exception():
+                    print(f"FAILED {jobs[job]}: {error!r}", flush=True)
+                else:
+                    write_json(jobs[job] / "result.json", job.result())
+        except KeyboardInterrupt:
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
     shutil.rmtree(Path(setup.skills).parent, ignore_errors=True)
     report([arguments.name])
-    if failed:
-        raise SystemExit("Some sessions failed, so the table leaves them out.")
+    if any(job.exception() for job in jobs):
+        raise SystemExit(1)
 
 
 def report(runs: list[str]) -> None:
@@ -295,7 +309,8 @@ def report(runs: list[str]) -> None:
         started = [label for result in results for label in result["subagents"]]
         lines = [("missed", missed), ("skills", used), ("subagents", started)]
         details += [f"- {case}, {runs[position]}, {name}: {', '.join(values)}" for name, values in lines if values]
-    print("\n" + "\n".join(details))
+    failed = [path for run in runs for path in (RUNS / run).glob("*/*") if not (path / "result.json").exists()]
+    print("\n" + "\n".join([*details, *(f"- FAILED and left out of the table: {path}" for path in failed)]))
 
 
 def command_compare(arguments: argparse.Namespace) -> None:

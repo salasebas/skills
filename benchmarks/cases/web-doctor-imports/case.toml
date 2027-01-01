@@ -1,4 +1,3 @@
-title = "Resolve private imports that a child module reaches through super"
 repo = "https://github.com/salasebas/web-doctor"
 base = "0034660e9de572c24f5ac32448c0f0b0e3368e10"
 fix = "2d2ccd0caf0594cc4d4e9f08c131c46f1899e2c4"

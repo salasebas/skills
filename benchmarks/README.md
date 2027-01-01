@@ -40,7 +40,6 @@ Compare the checks passed first, then minutes and tokens. The list under the tab
 Create `cases/<name>/` with the issue in `prompt.md` and this `case.toml`.
 
 ```toml
-title = "What the task is"
 repo = "https://github.com/owner/project"
 base = "commit before the fix"
 fix = "commit with the fix"

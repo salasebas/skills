@@ -6,7 +6,6 @@ import shutil
 import subprocess
 import sys
 import threading
-import time
 import uuid
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -96,27 +95,28 @@ class Session:
         write_json(state / "session.json", {"target": asdict(target), "setup": asdict(setup), "cwd": str(cwd)})
 
     def _prepare_codex(self, skills: Path) -> None:
-        link = self.state / "home"
-        if link.exists():
-            return
         home = AGENT_HOMES / uuid.uuid4().hex[:8]
         codex = home / ".codex"
         codex.mkdir(parents=True)
-        link.symlink_to(home)
+        (self.state / "home").symlink_to(home)
         (home / ".agents").mkdir()
         (home / ".agents" / "skills").symlink_to(skills)
         (home / ".config" / "t3-pstack").mkdir(parents=True)
         shutil.copy(MODEL_SHEET, home / ".config" / "t3-pstack" / "models.md")
         (codex / "auth.json").symlink_to(HOME / ".codex" / "auth.json")
         (codex / "AGENTS.md").symlink_to(self.instructions)
-        shutil.copytree(HOME / ".codex/plugins/cache/t3-pstack", codex / "plugins/cache/t3-pstack")
+        # Codex loads a plugin from its cache, in a folder named after the installed version.
+        installed = next((HOME / ".codex/plugins/cache/t3-pstack/t3-pstack").iterdir())
+        shutil.copytree(self.setup.plugin, codex / installed.relative_to(HOME / ".codex"))
         marketplace = Path(self.setup.plugin).parents[1]
         config = [
+            # The fix is public, so keep the agent off the web. Codex apps have their own search.
             'web_search = "disabled"',
             # `codex exec resume` takes no sandbox flag and would fall back to read-only.
             'sandbox_mode = "workspace-write"',
             f'[marketplaces.t3-pstack]\nsource_type = "local"\nsource = {json.dumps(str(marketplace))}',
             '[plugins."t3-pstack@t3-pstack"]\nenabled = true',
+            "[features]\napps = false",
         ]
         if not self.child:
             config.append(
@@ -128,8 +128,6 @@ class Session:
 
     def _prepare_claude(self, skills: Path) -> None:
         extra = self.state / "claude" / ".claude"
-        if extra.exists():
-            return
         extra.mkdir(parents=True)
         (extra / "skills").symlink_to(skills)
         write_json(self.state / "mcp.json", {"mcpServers": {} if self.child else {"t3-code": self.stub}})
@@ -218,13 +216,12 @@ class Session:
 def run_child(state: Path) -> None:
     """Entry point of a delegated task. Its prompt and config are already in `state`."""
     task = json.loads((state / "task.json").read_text())
-    started = time.time()
     try:
         session = Session(Target(**task["target"]), Setup(**task["setup"]), Path(task["cwd"]), state, child=True)
         result = {"status": "completed", "summary": session.turn(task["prompt"])}
     except Exception as error:
         result = {"status": "failed", "summary": repr(error)}
-    write_json(state / "result.json", {**result, "seconds": round(time.time() - started)})
+    write_json(state / "result.json", result)
 
 
 if __name__ == "__main__":
