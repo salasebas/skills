@@ -1,0 +1,84 @@
+diff --git a/crates/axum-doctor/src/route_index/names.rs b/crates/axum-doctor/src/route_index/names.rs
+index 760aa51..d9e6ccb 100644
+--- a/crates/axum-doctor/src/route_index/names.rs
++++ b/crates/axum-doctor/src/route_index/names.rs
+@@ -225,7 +225,7 @@ impl<'a> NameResolver<'a> {
+                 binding => binding,
+             };
+             let declared = files.entry(file.as_path()).or_insert(Binding::Unbound);
+-            if self.is_importable(import, owner, viewer) {
++            if index.is_visible(&import.visibility, owner, viewer) {
+                 *declared = declared.or_conflict(binding);
+             }
+         }
+@@ -266,7 +266,7 @@ impl<'a> NameResolver<'a> {
+                 continue;
+             }
+             for import in imports {
+-                if !self.is_importable(import, owner, viewer) {
++                if !self.index.is_visible(&import.visibility, owner, viewer) {
+                     continue;
+                 }
+                 let target = self.resolve(owner, &import.target, Namespace::Module);
+@@ -282,9 +282,4 @@ impl<'a> NameResolver<'a> {
+         }
+         files
+     }
+-
+-    fn is_importable(&self, import: &UseImport, owner: Module, viewer: Option<Module>) -> bool {
+-        self.index.is_visible(&import.visibility, owner, viewer)
+-            && (import.visibility != Visibility::Private || viewer == Some(owner))
+-    }
+ }
+diff --git a/crates/axum-doctor/tests/reexports.rs b/crates/axum-doctor/tests/reexports.rs
+index 1773abd..b4e37e8 100644
+--- a/crates/axum-doctor/tests/reexports.rs
++++ b/crates/axum-doctor/tests/reexports.rs
+@@ -720,6 +720,47 @@ fn a_reexport_cycle_resolves_from_any_module_in_any_order() -> Result<(), Box<dy
+     Ok(())
+ }
+ 
++#[test]
++fn private_imports_are_visible_to_descendants() -> Result<(), Box<dyn std::error::Error>> {
++    assert_handlers(&[
++        (
++            "use self::users::list; mod routes { APP }",
++            "super::list",
++            Some("users::list"),
++        ),
++        (
++            "use self::users::list; mod routes { use super::*; APP }",
++            "list",
++            Some("users::list"),
++        ),
++        (
++            "use self::users::*; mod routes { APP }",
++            "super::list",
++            Some("users::list"),
++        ),
++        (
++            "mod api { use super::users::list; } mod routes { APP }",
++            "super::api::list",
++            None,
++        ),
++    ])
++}
++
++#[test]
++fn private_imports_stay_in_their_cargo_target() -> Result<(), Box<dyn std::error::Error>> {
++    let other = "mod users { pub fn list() {} } use users::list;";
++    assert_eq!(
++        resolved_handlers(&[
++            ("src/lib.rs", "mod routes;"),
++            ("src/routes.rs", &app("super::list")),
++            ("src/main.rs", other),
++            ("tests/api.rs", other),
++        ])?,
++        [("src/routes.rs".to_owned(), None)]
++    );
++    Ok(())
++}
++
+ #[test]
+ fn restricted_reexports_resolve_like_public_ones() -> Result<(), Box<dyn std::error::Error>> {
+     assert_handlers(&[

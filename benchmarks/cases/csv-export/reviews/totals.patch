@@ -1,0 +1,38 @@
+diff --git a/src/export.ts b/src/export.ts
+new file mode 100644
+index 0000000..dd9c47e
+--- /dev/null
++++ b/src/export.ts
+@@ -0,0 +1,19 @@
++import { filterEntries, localDay, type Entry, type Filter } from "./entries";
++
++const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
++const hours = (minutes: number) => (minutes / 60).toFixed(2);
++const field = (value: string) => (/[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value);
++const record = (values: string[]) => `${values.map(field).join(",")}\r\n`;
++
++export function exportCsv(entries: readonly Entry[], filter: Filter = {}): string {
++  const rows = filterEntries(entries, filter)
++    .map((entry) => ({ entry, day: localDay(entry) }))
++    .sort((a, b) => compare(a.day, b.day) || compare(a.entry.person, b.entry.person));
++  const totals = new Map<string, number>();
++  for (const { entry } of rows) totals.set(entry.person, (totals.get(entry.person) ?? 0) + Number(hours(entry.minutes)) * 60);
++  return [
++    record(["date", "person", "project", "hours", "note"]),
++    ...rows.map(({ entry, day }) => record([day, entry.person, entry.project, hours(entry.minutes), entry.note])),
++    ...[...totals].sort(([a], [b]) => compare(a, b)).map(([person, minutes]) => `total,${person},,${hours(minutes)},\r\n`),
++  ].join("");
++}
+diff --git a/tests/export.test.ts b/tests/export.test.ts
+new file mode 100644
+index 0000000..e6c0e41
+--- /dev/null
++++ b/tests/export.test.ts
+@@ -0,0 +1,7 @@
++import { expect, test } from "bun:test";
++import { exportCsv } from "../src/export";
++
++test("exports rows and totals", () => {
++  const entry = { person: "Ana", timeZone: "America/Monterrey", project: "a,b", startedAt: "2026-03-02T15:00:00Z", minutes: 90, note: 'say "hi"' };
++  expect(exportCsv([entry])).toBe('date,person,project,hours,note\r\n2026-03-02,Ana,"a,b",1.50,"say ""hi"""\r\ntotal,Ana,,1.50,\r\n');
++});

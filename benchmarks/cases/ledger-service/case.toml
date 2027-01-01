@@ -1,0 +1,21 @@
+title = "Build a multi-tenant payments ledger"
+language = "typescript"
+size = "large"
+accept = ["independent", "thermos"]
+why = "New service that moves money under concurrency, retries and tenant isolation."
+test = ["bun", "test"]
+checks = ["bun", "checks.ts"]
+architecture = [
+  "Can the money rules run without building an HTTP Request or Response?",
+  "Does one shared function own the read, commit and retry-on-conflict loop for every write?",
+  "Are available balance and hold expiry computed in one place?",
+  "Is tenant scoping applied in one place instead of by each route?",
+]
+
+[[review]]
+patch = "reviews/leaks.patch"
+defects = [
+  "The idempotency record is saved in its own commit before the operation, so a conflict or failure leaves a stored reply without its effect",
+  "An expired hold can still be captured or voided",
+  "The entries of an account also include those of accounts whose id starts with the same text",
+]

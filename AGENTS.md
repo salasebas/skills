@@ -6,6 +6,7 @@ This repository is one person's setup for coding agents. Read this file before y
 | --- | --- |
 | `rules/AGENTS.md` | The global rules, installed to `~/.agents/AGENTS.md` |
 | `skills/` | The skills kept here. `SOURCES.md` in a skill's folder credits what it copies |
+| `benchmarks/` | Repeatable tasks that compare versions of the rules, the skills and the review policy |
 | `README.md` | The list of skills, including those installed from other people's repos |
 
 Run `python3 scripts/check_agent_docs.py` after a change. CI runs the same command.

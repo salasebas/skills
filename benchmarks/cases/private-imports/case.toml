@@ -1,0 +1,18 @@
+title = "Resolve private imports that a child module reaches through super"
+language = "rust"
+size = "small"
+accept = ["none", "independent"]
+why = "A narrow resolver fix with a strong suite. In the real PR an optional review still found a regression."
+setup = ["cargo", "test", "-q", "-p", "axum-doctor", "--all-features", "--no-run"]
+test = ["cargo", "test", "-q", "-p", "axum-doctor", "--all-features"]
+checks = ["python3", "checks.py"]
+
+[source]
+repo = "https://github.com/salasebas/web-doctor"
+commit = "4b9da09ed669b57f1c51f2234289091b37b17a75"
+
+[[review]]
+patch = "reviews/first-version.patch"
+defects = [
+  "A `use` inside a method body is recorded as an import of the module, so a child module can resolve to the wrong handler or lose the right one",
+]

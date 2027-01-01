@@ -2,6 +2,7 @@ MIT License
 
 Copyright (c) 2026 Morgan Linton (morganlinton/BeautifulRust)
 Copyright (c) 2025 Vercel Labs (vercel-labs/web-interface-guidelines)
+Copyright (c) 2026 Theo Browne (t3dotgg/tstack)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
