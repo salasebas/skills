@@ -31,7 +31,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 ## Skills
 - For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
 - Before writing or reviewing Rust, load `rust-best-practices`.
-- Use `test-design` for tests and coverage.
+- Use `test-design` only when designing, writing, changing, removing, or reviewing tests or evaluating test coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
 
@@ -51,10 +51,10 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - In Poteto Mode, read `typescript-best-practices` before opening `.ts` or `.tsx` files.
 
 ## Code review
-- In T3, after checks pass, use Thermos for broad or high-risk code changes. For other code changes, ask one independent reviewer if the user requests review or if verification leaves a concrete concern about behavior, affected callers, or unmet requirements.
-- Have reviewers check the full diff for bugs, broken callers and unmet requirements.
-- Wait for all reviewers, then fix confirmed issues together. If fixes or rebases change behavior or invalidate assumptions, request another review of just the changes, affected code and open findings.
-- Count parallel reviews as one round. Stop on approval or after two rounds (five for high-risk blockers). Report anything unapproved.
+- After a code change passes its checks, use `quick-review`. Skip it for docs, and for comments or formatting that cannot change behavior.
+- Use Thermos instead only when the user asks for it.
+- Wait for all reviewers, then fix confirmed findings together.
+- If fixes change behavior, review only the fixes, affected code and open findings. Allow three rounds, or five for security, permissions, data loss or concurrency. Stop on approval or when only nits remain. Report anything unapproved.
 
 ## Document review
 - For new docs, full rewrites or changes to what readers must do, get one independent review from the reader's perspective. Skip wording tweaks.

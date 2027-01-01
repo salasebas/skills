@@ -29,6 +29,7 @@ npx skills add salasebas/skills -g -s '*'
 - **[web-design-guidelines](./skills/web-design-guidelines/SKILL.md)** applies Vercel's UI rules while you build, and reviews when you ask.
 - **[ui-diff](./skills/ui-diff/SKILL.md)** captures the running UI before and after a change and records interactions.
 - **[human-writer](./skills/human-writer/SKILL.md)** rewrites text so it reads like a person wrote it. Run `/human-writer`.
+- **[quick-review](./skills/quick-review/SKILL.md)** gets a read-only review of a change and fixes what it confirms.
 - **[resolve](./skills/resolve/SKILL.md)** checks whether a proposed fix or feature is needed and carries requested changes through review, with or without an issue.
 
 Some of these adapt other people's skills. Each one credits them in its own `SOURCES.md`, with the commit it was copied from and what I changed. The license texts are in [`LICENSES/`](./LICENSES).
