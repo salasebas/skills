@@ -10,3 +10,4 @@ Read the full diff, then the code it calls and the code that calls it. Report on
 
 Reply with `VERDICT: APPROVE` or `VERDICT: CHANGES`, then one line per finding:
 [blocker|should|nit] file:line. What goes wrong, with the input that triggers it. Fix: the smallest change.
+A blocker breaks the intent. A should is a real problem that callers will hit. Everything else is a nit.
