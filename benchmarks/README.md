@@ -2,7 +2,7 @@
 
 Check whether a change to the rules, a skill or the review policy helps. The tasks and models stay the same, and only the instructions change.
 
-Each run starts Claude Code or Codex in a fresh checkout with its own home. The agent gets one prompt and the rules under test. Hidden checks then grade its change.
+Each run starts Claude Code or Codex in a fresh checkout. Your installed rules stay out, and the agent gets one prompt and the rules under test. Hidden checks then grade its change.
 
 ## Run it
 
@@ -32,6 +32,7 @@ A run is 10 sessions, 5 cases with Astra and Opus. It takes about 15 minutes. Fo
 | --- | --- |
 | No change | The agent never edited anything. The other columns leave these runs out |
 | Expected route | Runs whose review matches `accept` in the case |
+| Reviews done | Delegated reviewers that finished. A failed one never reviewed the change |
 | Core | Hidden checks that the request states |
 | Deep | Hidden checks that a careful reader infers |
 | All checks | Runs that pass every hidden check |
@@ -52,7 +53,12 @@ A change is better when it raises Deep or All checks at a cost you accept. A rev
 
 ## Test only the reviewer
 
-`uv run run.py review --out /tmp/reviews` gives frozen patches with known defects to one reviewer. It compares the briefs in [`reviewers/`](reviewers) by defects found, time and false alarms.
+Give frozen patches with known defects to one reviewer, and compare the briefs in [`reviewers/`](reviewers) by defects found, time and false alarms.
+
+```sh
+uv run run.py review --briefs read-only,open,thermos --repeat 3 --out /tmp/reviews
+uv run run.py report /tmp/reviews
+```
 
 ## Add a case
 
@@ -68,6 +74,8 @@ Run `uv run run.py verify` until it prints `ok`. It uses no model, and fails whe
 
 ## Limits
 
+- The agents work in a sandbox, but grading runs their tests on your machine without one.
+- Claude Code keeps your home and sign-in and skips your settings, rules and skills. Codex gets a separate home.
 - The sessions run outside T3. [`t3.md`](t3.md) and [`t3_stub.py`](t3_stub.py) stand in for its instructions and delegation tools, and the children they start are real. Confirm a surprising result in a T3 thread.
 - Give the prompts to main sessions. A T3 subagent may not start subagents unless its task says so, so it skips the review.
 - Agents solve most synthetic cases without a review. Only `private-imports` has separated the policies so far. Prefer real issues when you add cases.

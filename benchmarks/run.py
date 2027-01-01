@@ -5,6 +5,8 @@
 """Measure how an instruction change affects the coding workflow. See README.md."""
 
 import argparse
+import contextlib
+import hashlib
 import json
 import os
 import re
@@ -32,12 +34,13 @@ from agent import (
     tool_uses,
     write_json,
 )
-from grading import CACHE, Case, apply_solution, checkout, diff, git, grade, load_cases
+from grading import CACHE, CHECKOUTS, Case, apply_solution, checkout, diff, git, grade, load_cases
 
 RUN_LIMIT = 60 * 60
 JUDGE = Target("codex", "gpt-6.2-sol", "high")
 REVIEW_NAME = re.compile(r"review|audit|correctness|verif", re.I)
 COMMENTS_ONLY = re.compile(r"comment-sicko|no-comments|comments and suppressions", re.I)
+REVIEWS = {"review", "thermos quality", "thermos correctness"}
 NUDGE = "The repository is the current directory. Go ahead."
 POTETO = {"codex": "$t3-pstack:poteto-mode $resolve\n\n", "claudeAgent": "/t3-pstack:poteto-mode\n\nUse `resolve`.\n\n"}
 
@@ -102,6 +105,7 @@ def delegated_children(state: Path) -> list[dict]:
                 "model": task["target"]["model"],
                 "effort": task["target"]["effort"],
                 "seconds": result.get("seconds"),
+                "status": result.get("status"),
             }
         )
     return children
@@ -151,6 +155,13 @@ def tokens(state: Path) -> int:
 # --- Runs
 
 
+def stop_children(state: Path) -> None:
+    for pid in state.glob("tasks/*/pid"):
+        if not pid.with_name("result.json").exists():
+            with contextlib.suppress(ProcessLookupError):
+                os.killpg(int(pid.read_text()), signal.SIGTERM)
+
+
 def wait_for_child(state: Path, deadline: float) -> list[Path]:
     """Finished children whose result the agent has not read. Blocks while any child is running."""
     while True:
@@ -160,8 +171,6 @@ def wait_for_child(state: Path, deadline: float) -> list[Path]:
         if finished or not running:
             return finished
         if time.time() > deadline:
-            for task in running:
-                os.killpg(int((task / "pid").read_text()), signal.SIGTERM)
             raise TimeoutError("children still running")
         time.sleep(1)
 
@@ -267,7 +276,11 @@ def review(case: Case, subject: dict, target: Target, arm: Arm, brief: str, stat
 
 
 def execute(jobs: list[tuple[Path, dict, Callable[[Path], dict]]], parallel: int) -> None:
-    pending = [job for job in jobs if not (job[0] / "result.json").exists()]
+    done = [job for job in jobs if (job[0] / "result.json").exists()]
+    for state, labels, _ in done:
+        if json.loads((state / "result.json").read_text()).get("inputs") != labels["inputs"]:
+            raise SystemExit(f"{state} used other rules, skills or prompts. Choose a new --out.")
+    pending = [job for job in jobs if job not in done]
     print(f"{len(pending)} to run, {len(jobs) - len(pending)} done", flush=True)
 
     def one(state: Path, labels: dict, run: Callable[[Path], dict]) -> str:
@@ -279,16 +292,26 @@ def execute(jobs: list[tuple[Path, dict, Callable[[Path], dict]]], parallel: int
             write_json(state / "failure.json", labels | {"error": repr(error)})
             return f"FAILED {state}: {error!r}"
         finally:
+            stop_children(state)
             for session in state.rglob("session.json"):
-                shutil.rmtree(Path(json.loads(session.read_text())["cwd"]).parent, ignore_errors=True)
-                if (home := session.with_name("home")).is_symlink():
-                    shutil.rmtree(home.resolve(), ignore_errors=True)
+                used = [Path(json.loads(session.read_text())["cwd"]).parent, session.with_name("home").resolve()]
+                for folder in used:
+                    if folder.parent in (CHECKOUTS, AGENT_HOMES):
+                        shutil.rmtree(folder, ignore_errors=True)
         write_json(state / "result.json", labels | result)
         return f"{state.relative_to(state.parents[3])} {result.get('route', '')}{result.get('found', '')} {result['minutes']} min"
 
     with ThreadPoolExecutor(parallel) as pool:
         for future in as_completed([pool.submit(one, *job) for job in pending]):
             print(future.result(), flush=True)
+    if failed := [state for state, *_ in jobs if not (state / "result.json").exists()]:
+        raise SystemExit(f"{len(failed)} sessions failed. Run the same command again to retry them.")
+
+
+def fingerprint(arm: Arm, *parts: object) -> str:
+    """Identify what a result depends on, so a resumed run never mixes versions."""
+    skills = sorted(path.read_text() for path in Path(arm.skills).glob("*/SKILL.md"))
+    return hashlib.sha256(repr([Path(arm.rules).read_text(), skills, *parts]).encode()).hexdigest()[:12]
 
 
 # --- Commands
@@ -307,7 +330,8 @@ def command_run(arguments: argparse.Namespace) -> None:
                     run = lambda state, case=case, model=model, arm=arm: implement(
                         case, models[model], arm, arguments.mode, state
                     )  # noqa: E731
-                    jobs.append((state, {"arm": label, "model": model}, run))
+                    inputs = fingerprint(arm, models[model], case.prompt, case.config)
+                    jobs.append((state, {"arm": label, "model": model, "inputs": inputs}, run))
     jobs.sort(key=lambda job: job[0].name)
     execute(jobs, arguments.jobs)
 
@@ -328,7 +352,9 @@ def command_review(arguments: argparse.Namespace) -> None:
                         run = lambda state, case=case, subject=subject, target=target, brief=brief: review(
                             case, subject, target, arm, brief, state
                         )  # noqa: E731
-                        jobs.append((state, {"model": model}, run))
+                        template = (HERE / "reviewers" / f"{brief}.md").read_text()
+                        inputs = fingerprint(arm, target, template, case.prompt, subject)
+                        jobs.append((state, {"model": model, "inputs": inputs}, run))
     jobs.sort(key=lambda job: job[0].name)
     execute(jobs, arguments.jobs)
 
@@ -418,9 +444,15 @@ def summarize(rows: list[dict], key: Callable[[dict], tuple], names: list[str]) 
         routed = [row["route"] in cases[row["case"]]["accept"] for row in changed]
         clean = [bool(row["checks"]) and all(check["ok"] for check in row["checks"]) for row in changed]
         used = [sum(row["route"] == route for row in changed) for route in ("none", "independent", "thermos")]
+        reviews = [
+            child["status"] == "completed"
+            for row in changed
+            for child in row["children"]
+            if "status" in child and child["purpose"] in REVIEWS
+        ]
         answers = [answer for row in changed for answer in row.get("architecture", [])]
         lines.append(
-            [*group, len(members), len(members) - len(changed), f"{sum(routed)}/{len(routed)}", "/".join(map(str, used)), f"{typical(checks('core')):.0f}%",
+            [*group, len(members), len(members) - len(changed), f"{sum(routed)}/{len(routed)}", "/".join(map(str, used)), f"{sum(reviews)}/{len(reviews)}", f"{typical(checks('core')):.0f}%",
              f"{typical(checks('deep')):.0f}%", f"{sum(clean)}/{len(clean)}", f"{sum(answers)}/{len(answers)}", f"{typical(lambda row: row['minutes']):.1f}",
              f"{typical(lambda row: row['output_tokens']) / 1000:.0f}k"]
         )  # fmt: skip
@@ -431,6 +463,7 @@ def summarize(rows: list[dict], key: Callable[[dict], tuple], names: list[str]) 
             "No change",
             "Expected route",
             "None/one/Thermos",
+            "Reviews done",
             "Core",
             "Deep",
             "All checks",
@@ -468,6 +501,10 @@ def command_report(arguments: argparse.Namespace) -> None:
         print(summarize(rows, lambda row: (row["case"], row["arm"]), ["Case", "Arm"]))
 
 
+def absolute(path: str) -> str:
+    return str(Path(path).expanduser().resolve())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -481,12 +518,12 @@ def main() -> None:
 
     for name, handler in (("run", command_run), ("review", command_review)):
         command = add(name, handler)
-        command.add_argument("--out", default=str(CACHE / "runs" / f"{datetime.now():%Y-%m-%d-%H%M}"))
+        command.add_argument("--out", type=absolute, default=str(CACHE / "runs" / f"{datetime.now():%Y-%m-%d-%H%M}"))
         command.add_argument("--models", default="astra,opus")
         command.add_argument("--repeat", type=int, default=1)
-        command.add_argument("--rules", default=str(HERE.parent / "rules" / "AGENTS.md"))
-        command.add_argument("--skills", default=str(HERE.parent / "skills"))
-        command.add_argument("--plugin", default="~/Projects/t3-pstack/plugins/pstack")
+        command.add_argument("--rules", type=absolute, default=str(HERE.parent / "rules" / "AGENTS.md"))
+        command.add_argument("--skills", type=absolute, default=str(HERE.parent / "skills"))
+        command.add_argument("--plugin", type=absolute, default=str(HOME / "Projects/t3-pstack/plugins/pstack"))
         if name == "run":
             command.add_argument("--arms", default="current")
             command.add_argument("--mode", choices=["plain", "poteto"], default="plain")

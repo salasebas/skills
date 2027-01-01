@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+CHECKOUTS = Path("/tmp").resolve() / "checkouts"
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "workflow-bench"
 IDENTITY = ["-c", "user.name=Bench", "-c", "user.email=bench@localhost", "-c", "commit.gpgsign=false"]
 # A cache server started inside one sandbox breaks every later build, so compile without `sccache`.
@@ -82,7 +83,7 @@ def prepared(case: Case) -> Path:
 
 def checkout(case: Case) -> Path:
     """A fresh copy at a path that says nothing about a benchmark."""
-    target = Path("/tmp").resolve() / "checkouts" / uuid.uuid4().hex[:8] / case.name
+    target = CHECKOUTS / uuid.uuid4().hex[:8] / case.name
     copy_tree(prepared(case), target)
     return target
 
@@ -96,7 +97,8 @@ def apply_solution(case: Case, project: Path) -> None:
 
 def diff(project: Path) -> str:
     git(project, "add", "-A", "-N")
-    return git(project, "diff", "HEAD")
+    # Against the first commit, because the agent may have committed its work.
+    return git(project, "diff", git(project, "rev-list", "--max-parents=0", "HEAD").strip())
 
 
 def grade(case: Case, project: Path) -> dict:
@@ -111,7 +113,9 @@ def grade(case: Case, project: Path) -> dict:
         tests_pass = own.returncode == 0
         run = subprocess.run(command, cwd=case.root, capture_output=True, text=True, timeout=600, env=OFFLINE)
         rows = [json.loads(line) for line in run.stdout.splitlines() if line.startswith("{")]
-        error = "" if rows else run.stderr[-500:]
+        error = run.stderr[-500:] if run.returncode else ""
+        if run.returncode:
+            rows.append({"name": "the checks finish", "tier": "core", "ok": False, "error": error})
     except subprocess.TimeoutExpired:
         rows, error, tests_pass = [], "timed out", False
     finally:

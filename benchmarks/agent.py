@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import tomllib
 import uuid
@@ -155,16 +156,17 @@ class Session:
                 "RUSTUP_HOME": os.environ.get("RUSTUP_HOME", str(HOME / ".rustup")),
             }
         final = ""
-        started = time.time()
         with (
             (self.state / "events.jsonl").open("a") as events,
             (self.state / "stderr.log").open("a") as errors,
             subprocess.Popen(
                 self._command(session_id), cwd=self.cwd, env=env, text=True,
-                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors, start_new_session=True,
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors,
             ) as process,
         ):  # fmt: skip
             assert process.stdin and process.stdout
+            timer = threading.Timer(TURN_TIMEOUT, process.terminate)
+            timer.start()
             process.stdin.write(prompt)
             process.stdin.close()
             for line in process.stdout:
@@ -186,8 +188,7 @@ class Session:
                 item = event.get("item") or {}
                 if event.get("type") == "item.completed" and item.get("type") == "agent_message":
                     final = item["text"]
-                if time.time() - started > TURN_TIMEOUT:
-                    os.killpg(process.pid, 15)
+            timer.cancel()
         if process.returncode:
             raise RuntimeError(f"{self.target.model} exited {process.returncode}, see {self.state}")
         return final
@@ -208,8 +209,10 @@ def tool_uses(event: dict) -> list[dict]:
 
 
 def is_dirty(cwd: Path) -> bool:
-    status = subprocess.run(["git", "status", "--porcelain"], cwd=cwd, capture_output=True, text=True)
-    return bool(status.stdout.strip())
+    """Whether the checkout differs from its single starting commit."""
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=cwd, capture_output=True, text=True).stdout
+    commits = subprocess.run(["git", "rev-list", "--count", "HEAD"], cwd=cwd, capture_output=True, text=True).stdout
+    return bool(status.strip()) or commits.strip() != "1"
 
 
 def run_child(state: Path) -> None:
