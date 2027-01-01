@@ -23,7 +23,7 @@ A run is 10 sessions, 5 cases with Astra and Opus. Expect 5 to 10 minutes with t
 | `--cases member-roles,csv-export` | Run only some cases |
 | `--models opus` | Choose from [`models.toml`](models.toml) |
 | `--mode poteto` | Start each prompt with Poteto Mode and `resolve` |
-| `--arms current,quick` | Compare the rules with a review policy from [`arms/`](arms) |
+| `--arms current,thermos` | Compare the rules with a review policy from [`arms/`](arms) |
 | `--skills DIR` | Test the skills in another folder. The default is [`skills/`](../skills) |
 
 ## Read the report
@@ -53,7 +53,7 @@ A change is better when it raises Deep or All checks at a cost you accept. A rev
 
 ## Test only the reviewer
 
-Give frozen patches with known defects to one reviewer, and compare the briefs in [`reviewers/`](reviewers) by defects found, time and false alarms.
+Give frozen patches with known defects to one reviewer, and compare the briefs in [`reviewers/`](reviewers) by defects found, time and false alarms. The read-only brief adapts [sol-loop](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/sol-loop/SKILL.md), under its [MIT license](../LICENSES/MIT.txt).
 
 ```sh
 uv run run.py review --briefs read-only,open,thermos --repeat 3 --out /tmp/reviews
