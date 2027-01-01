@@ -53,6 +53,13 @@ def codex_plugin(arm: Arm) -> tuple[Path, str]:
     return root, "t3-pstack@t3-pstack"
 
 
+def system_temporary() -> list[str]:
+    """macOS `mktemp` uses this folder and ignores `TMPDIR`."""
+    if sys.platform != "darwin":
+        return []
+    return [subprocess.run(["getconf", "DARWIN_USER_TEMP_DIR"], capture_output=True, text=True, check=True).stdout.strip()]
+
+
 class Session:
     """A resumable conversation. `state` holds its config, events and session id."""
 
@@ -62,6 +69,9 @@ class Session:
         skills = Path(arm.skills)
         context = (HERE / ("t3-child.md" if child else "t3.md")).read_text()
         rules = Path(arm.rules).read_text().replace("~/.agents/skills", str(skills))
+        # Without a writable folder, `cd $(mktemp -d)` ends in the user's home and runs tests there.
+        self.temporary = cwd.parent / "tmp"
+        self.temporary.mkdir(exist_ok=True)
         self.instructions = state / "instructions.md"
         self.instructions.write_text(f"{rules}\n{context}")
         self.stub = {"command": sys.executable, "args": [str(HERE / "t3_stub.py"), str(state)]}
@@ -118,7 +128,12 @@ class Session:
         denied = [f"Read(~/{name}/**)" for name in (".ssh", ".aws", ".gnupg")]
         settings = {
             "permissions": {"defaultMode": "acceptEdits", "allow": allowed, "deny": [*denied, "WebFetch", "WebSearch"]},
-            "sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True, "allowUnsandboxedCommands": False},
+            "sandbox": {
+                "enabled": True,
+                "autoAllowBashIfSandboxed": True,
+                "allowUnsandboxedCommands": False,
+                "filesystem": {"allowWrite": [str(self.temporary), *system_temporary()]},
+            },
         }
         write_json(self.state / "settings.json", settings)
 
@@ -143,7 +158,7 @@ class Session:
         """Run one turn and return the final message."""
         saved = self.state / "session-id"
         session_id = saved.read_text() if saved.exists() else None
-        env = dict(OFFLINE)
+        env = OFFLINE | {"TMPDIR": str(self.temporary)}
         for name in ("CLAUDECODE", "CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID"):
             env.pop(name, None)
         if self.target.provider == "codex":
