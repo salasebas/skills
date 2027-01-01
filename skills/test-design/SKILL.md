@@ -1,6 +1,6 @@
 ---
 name: test-design
-description: Use when writing, changing, removing, or reviewing tests, or assessing coverage of changed behavior.
+description: Use only when designing, writing, changing, removing, or reviewing tests or evaluating test coverage.
 ---
 
 # Test design

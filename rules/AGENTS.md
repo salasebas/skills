@@ -31,7 +31,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 ## Skills
 - For local skills, read `~/.agents/skills/<name>/SKILL.md` and follow it. The Skill tool refuses some skills.
 - Before writing or reviewing Rust, load `rust-best-practices`.
-- Use `test-design` for tests and coverage.
+- Use `test-design` only when designing, writing, changing, removing, or reviewing tests or evaluating test coverage.
 - When you write or change Playwright tests, load `playwright-best-practices`.
 - Before you create or edit a skill, `AGENTS.md`, or `CLAUDE.md`, load `writing-for-agents`.
 
