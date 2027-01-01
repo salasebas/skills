@@ -38,13 +38,14 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 ### UI
 - Before UI work, read and follow the project's design guidance, including DESIGN.md and design tokens.
 - For design, critique, audits, or polish, use the design skill chosen by the user or project. Default to `impeccable`. When using it on an existing UI without guidance, offer `impeccable document`.
+- Before building a new UI pattern or flow whose design is still open, use `ui-research`, then build from its recommendation.
 - For visual changes, use `ui-diff` to capture existing states before editing and verify the result afterward.
 - For new interfaces, changes to component behavior or accessibility, and UI audits, use `web-design-guidelines`.
 - For CSS, Tailwind, or inline styles, use `good-css` and preserve the project's token format.
 - Use `better-ui` to design or polish surfaces and icons, `better-typography` for font choices, type scales, text rendering, wrapping, truncation and numeric alignment, and `better-colors` for palettes, contrast and new tokens. Skip these three for routine token substitutions.
 - For React or Next.js logic and rendering, use `vercel-react-best-practices`.
 - Use `vercel-composition-patterns` when designing reusable React component APIs or refactoring composition.
-- For animations, use `emil-design-eng` to build and `improve-animations` to review or fix.
+- For animations, use `emil-design-eng` to build and `improve-animations` to review or fix. Add `choreograph` when several elements move together and `gestures` for drag, swipe, hold or sheets.
 
 ## T3
 - Read and follow relevant t3-pstack skills and playbooks (`skills/<name>/SKILL.md`, `skills/poteto-mode/playbooks/<name>.md`). Before delegating through pstack, read `${XDG_CONFIG_HOME:-$HOME/.config}/t3-pstack/models.md`.
