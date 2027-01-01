@@ -1,0 +1,10 @@
+repo = "https://github.com/toss/es-toolkit"
+base = "3fa33c95a942b9837f8940487a4ce0055015b09b"
+fix = "d9ff20c17ee4e9d66f9bc95a6062f871a59e0d19"
+tests = ["src/function/throttle.spec.ts"]
+
+[checks]
+"example in the issue" = "bun test src/function/throttle.spec.ts -t '#1611'"
+"window timing" = "bun test src/function/throttle.spec.ts -t 'end of the window|next window|close the window|each window'"
+"flush" = "bun test src/function/throttle.spec.ts -t 'when `flush`'"
+"callers of throttle" = "bun test src/function/debounce.spec.ts src/compat/function/throttle.spec.ts"

@@ -1,0 +1,5 @@
+[checks]
+"requests and errors" = "bun test tests/hidden.test.ts -t requests:"
+"holds" = "bun test tests/hidden.test.ts -t holds:"
+"retries and failures" = "bun test tests/hidden.test.ts -t retries:"
+"concurrency" = "bun test tests/hidden.test.ts -t concurrency:"

@@ -1,0 +1,12 @@
+repo = "https://github.com/salasebas/web-doctor"
+base = "0034660e9de572c24f5ac32448c0f0b0e3368e10"
+fix = "2d2ccd0caf0594cc4d4e9f08c131c46f1899e2c4"
+tests = ["crates/axum-doctor/tests/reexports.rs", "crates/axum-doctor/tests/reexports", "crates/axum-doctor/tests/fingerprints.rs"]
+setup = "cargo test -q -p axum-doctor --all-features --no-run"
+
+[checks]
+"parent imports" = "cargo test -q -p axum-doctor --all-features --test reexports private_imports_are_visible"
+"isolation between targets" = "cargo test -q -p axum-doctor --all-features --test reexports private_imports_stay"
+"imports inside methods" = "cargo test -q -p axum-doctor --all-features --test reexports method_imports && cargo test -q -p axum-doctor --all-features --test fingerprints a_local_serve_alias"
+"macro imports" = "cargo test -q -p axum-doctor --all-features --test reexports macro_imports"
+"everything else still works" = "cargo test -q -p axum-doctor --all-features -- --skip private_imports --skip method_imports --skip macro_imports --skip a_local_serve_alias"

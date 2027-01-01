@@ -34,6 +34,10 @@ npx skills add salasebas/skills -g -s '*'
 
 Some of these adapt other people's skills. Each one credits them in its own `SOURCES.md`, with the commit it was copied from and what I changed. The license texts are in [`LICENSES/`](./LICENSES).
 
+## Benchmarks
+
+[`benchmarks/`](./benchmarks/README.md) runs the same four tasks with two versions of the rules or skills and compares the results.
+
 ## Installed
 
 Install GitHub skills with `npx skills add <link> -g`, using the link on the skill name.
