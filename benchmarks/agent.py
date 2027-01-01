@@ -165,7 +165,8 @@ class Session:
             ) as process,
         ):  # fmt: skip
             assert process.stdin and process.stdout
-            timer = threading.Timer(TURN_TIMEOUT, process.terminate)
+            timer = threading.Timer(TURN_TIMEOUT, process.kill)
+            timer.daemon = True
             timer.start()
             process.stdin.write(prompt)
             process.stdin.close()

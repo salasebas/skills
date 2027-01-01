@@ -75,6 +75,7 @@ def prepared(case: Case) -> Path:
         git(base, "init", "-q", "-b", "main")
         git(base, "add", "-A")
         git(base, "commit", "-q", "-m", "Initial commit")
+        git(base, "update-ref", "refs/start", "HEAD")
         if setup := case.config.get("setup"):
             subprocess.run(setup, cwd=base, check=True, capture_output=True, env=OFFLINE)
         ready.touch()
@@ -97,8 +98,8 @@ def apply_solution(case: Case, project: Path) -> None:
 
 def diff(project: Path) -> str:
     git(project, "add", "-A", "-N")
-    # Against the first commit, because the agent may have committed its work.
-    return git(project, "diff", git(project, "rev-list", "--max-parents=0", "HEAD").strip())
+    # Against the starting commit, because the agent may have committed its work.
+    return git(project, "diff", "refs/start")
 
 
 def grade(case: Case, project: Path) -> dict:
@@ -115,7 +116,7 @@ def grade(case: Case, project: Path) -> dict:
         rows = [json.loads(line) for line in run.stdout.splitlines() if line.startswith("{")]
         error = run.stderr[-500:] if run.returncode else ""
         if run.returncode:
-            rows.append({"name": "the checks finish", "tier": "core", "ok": False, "error": error})
+            rows += [{"name": "the checks finish", "tier": tier, "ok": False, "error": error} for tier in ("core", "deep")]
     except subprocess.TimeoutExpired:
         rows, error, tests_pass = [], "timed out", False
     finally:

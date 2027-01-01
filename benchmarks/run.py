@@ -305,13 +305,16 @@ def execute(jobs: list[tuple[Path, dict, Callable[[Path], dict]]], parallel: int
         for future in as_completed([pool.submit(one, *job) for job in pending]):
             print(future.result(), flush=True)
     if failed := [state for state, *_ in jobs if not (state / "result.json").exists()]:
-        raise SystemExit(f"{len(failed)} sessions failed. Run the same command again to retry them.")
+        raise SystemExit(f"{len(failed)} sessions failed. Run the same command with --out {failed[0].parents[3]} to retry them.")
 
 
 def fingerprint(arm: Arm, *parts: object) -> str:
     """Identify what a result depends on, so a resumed run never mixes versions."""
-    skills = sorted(path.read_text() for path in Path(arm.skills).glob("*/SKILL.md"))
-    return hashlib.sha256(repr([Path(arm.rules).read_text(), skills, *parts]).encode()).hexdigest()[:12]
+    folders = [*Path(arm.skills).iterdir(), Path(arm.plugin) / "skills", Path(arm.plugin) / "agents"]
+    files = [path for folder in folders for path in folder.resolve().rglob("*.md")]
+    files += [Path(arm.rules), HERE / "t3.md", HERE / "t3-child.md"]
+    contents = sorted(path.read_text(errors="replace") for path in files)
+    return hashlib.sha256(repr([contents, *parts]).encode()).hexdigest()[:12]
 
 
 # --- Commands
@@ -353,7 +356,8 @@ def command_review(arguments: argparse.Namespace) -> None:
                             case, subject, target, arm, brief, state
                         )  # noqa: E731
                         template = (HERE / "reviewers" / f"{brief}.md").read_text()
-                        inputs = fingerprint(arm, target, template, case.prompt, subject)
+                        patch = (case.root / subject["patch"]).read_text()
+                        inputs = fingerprint(arm, target, template, case.prompt, subject, patch)
                         jobs.append((state, {"model": model, "inputs": inputs}, run))
     jobs.sort(key=lambda job: job[0].name)
     execute(jobs, arguments.jobs)
@@ -530,7 +534,7 @@ def main() -> None:
         else:
             command.add_argument("--briefs", default="read-only,open")
             command.add_argument("--effort", default="high")
-    add("regrade", command_regrade).add_argument("out")
+    add("regrade", command_regrade).add_argument("out", type=absolute)
     add("verify", command_verify)
     report = add("report", command_report)
     report.add_argument("sources", nargs="+")

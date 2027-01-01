@@ -16,7 +16,7 @@ uv run run.py report /tmp/before
 uv run run.py report /tmp/after
 ```
 
-A run is 10 sessions, 5 cases with Astra and Opus. It takes about 15 minutes. For a close result, add `--repeat 3`, which reports medians. Repeat a command with the same `--out` to resume it.
+A run is 10 sessions, 5 cases with Astra and Opus. Expect 5 to 10 minutes with the current rules. For a close result, add `--repeat 3`, which reports medians. Repeat a command with the same `--out` to resume it.
 
 | Option | Use |
 | --- | --- |
