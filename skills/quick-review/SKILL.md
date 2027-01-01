@@ -8,9 +8,9 @@ description: Get an independent, read-only review of a code change and decide wh
 A fresh reviewer reads the change. You decide which findings warrant a fix.
 
 1. Run the required checks first and fix what fails. Fetch, then find the base with `git merge-base HEAD origin/<PR base branch>`, or use `HEAD` when only uncommitted work is in scope. Get the size with `git diff --shortstat {base}`, counting untracked files and leaving out tests and generated files.
-2. Send the brief to one fresh reviewer. Use the reviewer model the user names. If unavailable, report it and ask before substituting. In T3, use `delegate_task` with `role: "review"`. Elsewhere, use a native subagent. Fill in the braces.
+2. Send the brief to one fresh reviewer. In T3 Code, use `delegate_task` with `role: "review"`. Elsewhere, use a native subagent. Fill in the braces.
 
-   In T3, unless the user chose a model, check the `interrogate reviewers` entries in `${XDG_CONFIG_HOME:-$HOME/.config}/t3-pstack/models.md` against `orchestrator_capabilities`. Choose the strongest available entry when user guidance or prior reviews on similar work show a substantial advantage. Otherwise prefer a different family from the model that wrote the change, then use sheet order. If the author is unknown, use sheet order to break ties. Keep the entry's options. Omit `target` if the list is missing or empty. If all listed models are unavailable, ask before substituting.
+   Use the requested model. Otherwise, pick from t3-pstack's `interrogate reviewers` in `models.md` order, preferring a different model family from the author's. Without a list, inherit the parent model.
 
    ```text
    Review only, by reading. Do not edit, commit, push, comment on the PR or start subagents.
