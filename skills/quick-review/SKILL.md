@@ -8,7 +8,7 @@ description: Get an independent, read-only review of a code change and decide wh
 A fresh reviewer reads the change. You decide which findings warrant a fix.
 
 1. Run the required checks first and fix what fails. Fetch, then find the base with `git merge-base HEAD origin/<PR base branch>`, or use `HEAD` when only uncommitted work is in scope. Get the size with `git diff --shortstat {base}`, counting untracked files and leaving out tests and generated files.
-2. Send the brief to one fresh reviewer. In T3 Code, use `delegate_task` with `role: "review"`. Elsewhere, use a native subagent. Fill in the braces.
+2. Send the brief to one fresh reviewer. In T3 Code, use `delegate_task` with `role: "review"` and `title: "General Reviewer"`. Elsewhere, use a native subagent named `general_reviewer` when supported. Fill in the braces.
 
    Use the requested model. Otherwise, pick from t3-pstack's `interrogate reviewers` in `models.md` order, preferring a different model family from the author's. Without a list, inherit the parent model.
 
@@ -30,7 +30,7 @@ A fresh reviewer reads the change. You decide which findings warrant a fix.
    A blocker breaks the requested behavior or risks serious harm, even if rare. A should has a concrete cost worth fixing now. Everything else is a nit.
    ```
 
-3. Above 250 changed lines, start a second reviewer in parallel on the same model. Send the brief with its `Read the full diff` paragraph replaced by this one. `{plugin root}` is the folder that holds the t3-pstack plugin's `skills/`. Without the plugin, skip this step.
+3. Above 250 changed lines, start a second reviewer in parallel on the same model. Use `title: "Structure Reviewer"` in T3 Code or `structure_reviewer` as the native task name when supported. Send the brief with its `Read the full diff` paragraph replaced by this one. `{plugin root}` is the folder that holds the t3-pstack plugin's `skills/`. Without the plugin, skip this step.
 
    ```text
    Read {plugin root}/skills/thermo-nuclear-code-quality-review/SKILL.md and apply it to this change. Another reviewer covers bugs. Report only structural problems in the changed code that are worth fixing now.

@@ -56,6 +56,7 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 
 ## Document review
 - For new docs, full rewrites or changes to what readers must do, get one independent review from the reader's perspective. Skip wording tweaks.
+- Use `title: "Docs Reviewer"` with `delegate_task` or `docs_reviewer` as the native task name when supported.
 - Request actionable fixes for errors, unclear steps, omissions and unnecessary text. Prefer cuts. Add only what readers need. Apply confirmed fixes once.
 
 ## Verification
