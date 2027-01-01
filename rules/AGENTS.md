@@ -51,10 +51,8 @@ In Claude Code on macOS, background dev servers. To survive session exit or memo
 - In Poteto Mode, read `typescript-best-practices` before opening `.ts` or `.tsx` files.
 
 ## Code review
-- In T3, after checks pass, use Thermos for broad or high-risk code changes. For other code changes, ask one independent reviewer if the user requests review or if verification leaves a concrete concern about behavior, affected callers, or unmet requirements.
-- Have reviewers check the full diff for bugs, broken callers and unmet requirements.
-- Wait for all reviewers, then fix confirmed issues together. If fixes or rebases change behavior or invalidate assumptions, request another review of just the changes, affected code and open findings.
-- Count parallel reviews as one round. Stop on approval or after two rounds (five for high-risk blockers). Report anything unapproved.
+- After a code change passes its checks, use `quick-review`. Skip it for docs, comments and formatting.
+- Use Thermos only when the user asks for it.
 
 ## Document review
 - For new docs, full rewrites or changes to what readers must do, get one independent review from the reader's perspective. Skip wording tweaks.
