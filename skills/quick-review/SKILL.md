@@ -8,7 +8,7 @@ description: Get an independent, read-only review of a code change and decide wh
 A fresh reviewer reads the change. You decide which findings warrant a fix.
 
 1. Run the required checks first and fix what fails. Fetch, then find the base with `git merge-base HEAD origin/<PR base branch>`, or use `HEAD` when only uncommitted work is in scope. Get the size with `git diff --shortstat {base}`, counting untracked files and leaving out tests and generated files.
-2. Send the brief to one fresh reviewer. In T3 Code, use `delegate_task` with `role: "review"` and `title: "Quick Reviewer"`. Elsewhere, use a native subagent named `quick_reviewer` when supported. Fill in the braces.
+2. Send the brief to one fresh reviewer. In T3 Code, use `delegate_task` with `role: "review"` and `title: "General Reviewer"`. Elsewhere, use a native subagent named `general_reviewer` when supported. Fill in the braces.
 
    Use the requested model. Otherwise, pick from t3-pstack's `interrogate reviewers` in `models.md` order, preferring a different model family from the author's. Without a list, inherit the parent model.
 
