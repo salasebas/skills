@@ -16,7 +16,7 @@ Keep these when you update.
 - The author weighs impact against added complexity regardless of severity labels. Rare but serious risks still block.
 - An explicit reviewer choice wins. Otherwise prefer a different model family in t3-pstack’s reviewer list, then list order. Upstream defaults to Sol.
 - Fixes go to the root cause with the least code. Upstream asks for the smallest change, which Lauren Tan [warned](https://x.com/poteto/status/2121646643124809848) leaves quick fixes that later agents copy.
-- Use General Reviewer for the main pass and Structure Reviewer for the structural pass.
+- Repeat General Reviewer for behavior changes and both reviewers for substantial restructuring. Compare against the reviewed state, including untracked files. Flag fixes left unreviewed at the round limit.
 - Run a second reviewer for structure by default, except for purely mechanical or content-only changes. It uses the plugin's `thermo-nuclear-code-quality-review` skill by path and copies nothing from it.
 
 ## License
