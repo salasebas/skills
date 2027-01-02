@@ -32,12 +32,12 @@ A fresh reviewer reads the change. You decide which findings warrant a fix.
    Maintainability. Check for duplicated logic, tangled branches and misplaced responsibilities. Apply the structural criteria from {plugin root}/skills/thermo-nuclear-code-quality-review/SKILL.md.
 
    Report all actionable findings in order of impact, grouping by root cause. Skip speculation. Use this format for each finding:
-   [blocker|should] file:line. Trigger and impact. Fix: the simplest root-cause fix.
-   A blocker breaks the requested behavior or risks serious harm, even if rare. A should is any other actionable issue with a concrete consequence, even a small one.
+   [blocker|should|nit] file:line. Trigger and impact. Fix: the simplest root-cause fix.
+   A blocker breaks the requested behavior or risks serious harm, even if rare. A should has a concrete cost worth fixing in this change. A nit is an optional improvement.
    If none, reply "No actionable findings." Flag any gaps in review coverage.
    ```
 
-3. Wait for all reviewers. Before fixing, capture the reviewed state, including untracked files. Reproduce bugs with a test or command. Check structural findings against the code and rule violations against the applicable instructions. Judge each finding independently of its label. Fix confirmed blockers and any explicit rule violations on changed lines. For other findings, weigh the likely impact on callers or maintainers against the complexity the fix adds. Fix only those worth that cost, at the root cause with the least code. Use `test-design` before accepting a test suggestion. Explain dismissals together when they share a reason.
+3. Wait for all reviewers. Before fixing, capture the reviewed state, including untracked files. Reproduce bugs with a test or command. Check structural findings against the code and rule violations against the applicable instructions. Judge each finding independently of its label. Fix confirmed blockers and any explicit rule violations on changed lines. Leave nits alone unless they simplify a fix you already need. For shoulds, weigh the likely impact on callers or maintainers against the complexity the fix adds. Fix only those worth that cost, at the root cause with the least code. Use `test-design` before accepting a test suggestion. Explain dismissals together when they share a reason.
 4. Rerun checks after fixes. If fixes change behavior or substantially restructure the code, repeat the review in the same mode. Replace the brief’s `Diff:` line with changes since that snapshot and review only those changes and their effects. List open findings and summarize fixes and dismissals with reasons, one line per root cause.
 
 Stop when no follow-up is needed or after three rounds total (five for security, permissions, data loss or concurrency). Ask before expanding scope. Report fixes, dismissals, unresolved findings and any fixes left unreviewed at the limit.
